@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prospecting &amp; Lead Flow · Productivity Advisors</title>
+<meta name="description" content="Find the right accounts, qualify what comes in, route it to an owner and open the conversation.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="top"><div class="wrap"><a href="../../index.html"><img src="../../assets/pa-wordmark.png" alt="Productivity Advisors"></a><nav><a href="../../practice/index.html">Practice</a><a href="../../salesforce/index.html" class=on>Salesforce</a><a href="../../research/index.html">Research</a><a href="../../ventures/index.html">Ventures</a><a href="../../skills/index.html">Skills</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="../../index.html">Home</a> / <a href="../index.html">Salesforce</a> / <a href="index.html">Claude Sales Skills</a> / Prospecting &amp; Lead Flow</div>
+<div class="hero"><h1>Prospecting &amp; Lead Flow</h1><p class="lede">Find the right accounts, qualify what comes in, route it to an owner and open the conversation.</p><div class="toc"><a href="#account-research">Account Research</a><a href="#account-tiering">Account Tiering</a><a href="#lead-triage">Lead Triage</a><a href="#route-lead">Route Lead</a><a href="#draft-outreach">Draft Outreach</a><a href="#stakeholder-map">Stakeholder Map</a></div></div>
+<section class="skill" id="account-research">
+<div class="head"><h3>Account Research</h3><code>sales:account-research</code></div>
+<p class="one">Brief on a prospect company and contact, scored against your ICP.</p><p>Checks Salesforce first so you don&#x27;t research an account you already own, then pulls company news, funding, hiring and leadership changes from the web and enrichment tools. Scores fit against your ICP and ends with two or three relevance hooks you can open with.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Research Acme Logistics before I reach out</li><li>Who is Dana Ortiz at Acme?</li><li>Intel on acme.com, are they a fit?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Account</span><span>Contact</span><span>Opportunity (to check for existing deals)</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Web search</span><span>Data enrichment (optional)</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">ICP fit — Acme Logistics<i>DEMO DATA</i></div><table><tr><td>Fit score</td><td>8 / 10</td></tr><tr><td>Why</td><td>Series C, 400 reps, hiring 3 RevOps roles</td></tr><tr><td>Hook</td><td>New CRO from a Northwind customer</td></tr><tr><td>Existing CRM</td><td>No account; one closed-lost lead from 2025</td></tr></table></div>
+</div></div></section><section class="skill" id="account-tiering">
+<div class="head"><h3>Account Tiering</h3><code>sales:account-tiering</code></div>
+<p class="one">Scores a list or a whole book on ICP fit and engagement, then tiers it.</p><p>Pulls the account set, scores each on ICP fit (0–10) and engagement (0–10), then sorts into tiers with a reason and a recommended next move for each. Good for territory planning or deciding where to spend the next quarter.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Tier my accounts</li><li>Which of these 40 accounts should I focus on?</li><li>Score my book</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Account</span><span>Opportunity</span><span>Task / Event (activity recency)</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Email &amp; calendar (engagement)</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Book tiering — 120 accounts<i>DEMO DATA</i></div><table><tr><td>Tier 1</td><td>14 accounts · fit ≥ 8, active in 30 days</td></tr><tr><td>Tier 2</td><td>38 accounts · good fit, gone quiet</td></tr><tr><td>Tier 3</td><td>68 accounts · nurture</td></tr><tr><td>Top move</td><td>Re-engage 6 Tier 2 accounts with open budgets</td></tr></table></div>
+</div></div></section><section class="skill" id="lead-triage">
+<div class="head"><h3>Lead Triage</h3><code>sales:lead-triage</code></div>
+<p class="one">Scores an inbound lead or ranks a backlog, then sets priority and next step.</p><p>Gathers what is known about the lead, scores ICP fit and intent separately, and assigns a priority with the next action. On a backlog it ranks every lead so the hottest get called first.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Triage this lead</li><li>Rank my lead backlog</li><li>Is Brightline Health a good lead?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Lead</span><span>Campaign</span><span>Account (duplicate check)</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Web search</span><span>Data enrichment (optional)</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Lead backlog — 52 leads<i>DEMO DATA</i></div><table><tr><td>P1 — call today</td><td>7 leads · demo request + ICP fit</td></tr><tr><td>P2 — this week</td><td>15 leads</td></tr><tr><td>P3 — nurture</td><td>30 leads</td></tr><tr><td>Flag</td><td>4 leads duplicate existing accounts</td></tr></table></div>
+</div></div></section><section class="skill" id="route-lead">
+<div class="head"><h3>Route Lead</h3><code>sales:route-lead</code></div>
+<p class="one">Applies your routing rules to an unowned lead and manages the handoff.</p><p>Reads your org&#x27;s routing rules (territory, segment, round robin), resolves the lead and shows a routing card with the proposed owner and why. You accept or override; it then sets the owner and drafts the handoff note.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Route this lead</li><li>Who should own the Brightline opp?</li><li>Work the routing queue</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Lead</span><span>Opportunity</span><span>User</span><span>Account</span></div>
+<h5>Writes</h5><div class="tags w"><span>Lead / Opportunity owner</span><span>Task (handoff note)</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Chat (handoff, optional)</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Routing card — Brightline Health<i>DEMO DATA</i></div><table><tr><td>Proposed owner</td><td>J. Patel (West · Mid-Market)</td></tr><tr><td>Rule</td><td>Territory = CA, 200–999 employees</td></tr><tr><td>Alternate</td><td>Round robin → M. Chen</td></tr><tr><td>Action</td><td>Accept · Override</td></tr></table></div>
+</div></div></section><section class="skill" id="draft-outreach">
+<div class="head"><h3>Draft Outreach</h3><code>sales:draft-outreach</code></div>
+<p class="one">Writes a personalized email or multi-touch sequence and saves it as a draft.</p><p>Pulls account and contact context, writes in your voice, and creates the email as a draft for you to review. When asked, it builds a three-touch sequence and adds the contact to your sales engagement tool.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Draft outreach to Dana at Acme</li><li>Write a 3-touch sequence for the CFO</li><li>Re-engage Contoso</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Contact</span><span>Account</span><span>Opportunity</span></div>
+<h5>Writes</h5><div class="tags w"><span>Email draft</span><span>Sequence enrollment (when asked)</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Email</span><span>Sales engagement (optional)</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Draft — Touch 1 of 3<i>DEMO DATA</i></div><table><tr><td>Subject</td><td>Acme&#x27;s new RevOps team</td></tr><tr><td>Opener</td><td>Saw you&#x27;re hiring three RevOps roles…</td></tr><tr><td>Ask</td><td>15 minutes next Tuesday?</td></tr><tr><td>Status</td><td>Saved to Gmail drafts</td></tr></table></div>
+</div></div></section><section class="skill" id="stakeholder-map">
+<div class="head"><h3>Stakeholder Map</h3><code>sales:stakeholder-map</code></div>
+<p class="one">Maps the people in a deal: role, influence, sentiment and who&#x27;s missing.</p><p>Pulls every known contact on the account and deal, classifies each (champion, economic buyer, blocker, user), then finds the gaps and your best access path to the people you haven&#x27;t reached.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Who are the players at Contoso?</li><li>Am I single-threaded on the Fabrikam deal?</li><li>Map the stakeholders</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Contact</span><span>OpportunityContactRole</span><span>Task / Event</span><span>Email history</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Email &amp; calendar</span><span>Call transcripts</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Fabrikam — $180K expansion<i>DEMO DATA</i></div><table><tr><td>Champion</td><td>R. Singh, VP Ops · warm</td></tr><tr><td>Economic buyer</td><td>CFO · not yet met</td></tr><tr><td>Risk</td><td>Single-threaded: 9 of 11 touches with Singh</td></tr><tr><td>Path in</td><td>Ask Singh to intro CFO at QBR</td></tr></table></div>
+</div></div></section><div class="pager"><a href="index.html">← Catalog</a><a href="deals.html">Working Deals →</a></div></main>
+<div class="wrap"><footer>Productivity Advisors · Greg Robin · <a href="https://productivityadvisors.com">productivityadvisors.com</a> · Built with Claude</footer></div>
+</body></html>

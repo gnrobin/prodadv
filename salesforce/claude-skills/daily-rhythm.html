@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Rhythm &amp; Admin · Productivity Advisors</title>
+<meta name="description" content="The bookends of a rep&#x27;s day and week, plus the logging and scheduling in between.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="top"><div class="wrap"><a href="../../index.html"><img src="../../assets/pa-wordmark.png" alt="Productivity Advisors"></a><nav><a href="../../practice/index.html">Practice</a><a href="../../salesforce/index.html" class=on>Salesforce</a><a href="../../research/index.html">Research</a><a href="../../ventures/index.html">Ventures</a><a href="../../skills/index.html">Skills</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="../../index.html">Home</a> / <a href="../index.html">Salesforce</a> / <a href="index.html">Claude Sales Skills</a> / Daily Rhythm &amp; Admin</div>
+<div class="hero"><h1>Daily Rhythm &amp; Admin</h1><p class="lede">The bookends of a rep&#x27;s day and week, plus the logging and scheduling in between.</p><div class="toc"><a href="#setup">Setup</a><a href="#daily-briefing">Daily Briefing</a><a href="#inbox-sweep">Inbox Sweep</a><a href="#log-activity">Log Activity</a><a href="#schedule-meeting">Schedule Meeting</a><a href="#end-of-day">End of Day</a><a href="#weekly-wrap">Weekly Wrap</a><a href="#rep-context">Rep Context</a></div></div>
+<section class="skill" id="setup">
+<div class="head"><h3>Setup</h3><code>sales:setup</code></div>
+<p class="one">First-run setup: checks what&#x27;s connected and learns your writing voice.</p><p>Checks which tools are connected and what each unlocks, learns how you write from your sent email, and shows a starter dashboard right away. Walks you through connecting the CRM, then email, then calendar.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Set me up</li><li>What&#x27;s connected?</li><li>Learn my voice</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Connector status</span><span>Sent email (voice)</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Email</span><span>Calendar</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Setup status<i>DEMO DATA</i></div><table><tr><td>CRM</td><td>Salesforce · connected</td></tr><tr><td>Email</td><td>Gmail · connected</td></tr><tr><td>Calendar</td><td>Not connected</td></tr><tr><td>Voice</td><td>Learned from 40 sent emails</td></tr></table></div>
+</div></div></section><section class="skill" id="daily-briefing">
+<div class="head"><h3>Daily Briefing</h3><code>sales:daily-briefing</code></div>
+<p class="one">Morning rundown: meetings, closing deals, waiting emails and top actions.</p><p>Lists today&#x27;s meetings with account context, opportunities closing soon with stale flags, customer emails waiting on you, and the day&#x27;s top actions. Built to run on a schedule.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Daily briefing</li><li>What&#x27;s my day?</li><li>Prep my day</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Event</span><span>Opportunity</span><span>Email</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Calendar</span><span>Email</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Tuesday<i>DEMO DATA</i></div><table><tr><td>Meetings</td><td>4 · Contoso demo at 2 PM</td></tr><tr><td>Closing soon</td><td>2 deals this week</td></tr><tr><td>Waiting on you</td><td>3 customer emails</td></tr><tr><td>Top action</td><td>Send Fabrikam MAP</td></tr></table></div>
+</div></div></section><section class="skill" id="inbox-sweep">
+<div class="head"><h3>Inbox Sweep</h3><code>sales:inbox-sweep</code></div>
+<p class="one">Classifies unread customer emails, prioritizes them and drafts replies.</p><p>Finds customer emails, classifies each (question, risk, buying signal, FYI), puts them in priority order and drafts replies in your voice. Reads the CRM for context; updates go to other skills.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Sweep my inbox</li><li>What customer emails need a reply?</li><li>Draft replies to my customer emails</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Email</span><span>Contact</span><span>Opportunity</span></div>
+<h5>Writes</h5><div class="tags w"><span>Email drafts</span></div>
+<h5>Uses</h5><div class="tags "><span>Email</span><span>CRM</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Sweep — 18 unread<i>DEMO DATA</i></div><table><tr><td>Reply today</td><td>5 · drafts ready</td></tr><tr><td>Buying signal</td><td>Contoso asked for an order form</td></tr><tr><td>Risk</td><td>Initech mentions a budget freeze</td></tr><tr><td>FYI</td><td>10</td></tr></table></div>
+</div></div></section><section class="skill" id="log-activity">
+<div class="head"><h3>Log Activity</h3><code>sales:log-activity</code></div>
+<p class="one">Logs a call, meeting or email as a completed activity on the right records.</p><p>Checks write access, resolves the account, opportunity and contact, drafts the log entry from your description or a transcript, shows it, writes it when you say so and verifies. Can also list what&#x27;s logged.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Log this call</li><li>Log my meeting with Contoso</li><li>What&#x27;s logged on Wayne Corp?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Account</span><span>Opportunity</span><span>Contact</span></div>
+<h5>Writes</h5><div class="tags w"><span>Task</span><span>Event</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Call transcripts</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Logged — Call with Contoso<i>DEMO DATA</i></div><table><tr><td>Type</td><td>Task · Completed</td></tr><tr><td>Related to</td><td>Contoso · Q4 Expansion</td></tr><tr><td>Who</td><td>Head of Finance</td></tr><tr><td>Notes</td><td>Pricing review; security next</td></tr></table></div>
+</div></div></section><section class="skill" id="schedule-meeting">
+<div class="head"><h3>Schedule Meeting</h3><code>sales:schedule-meeting</code></div>
+<p class="one">Finds a time, books the invite and logs it on the right opportunity.</p><p>Resolves the people and records, finds open time, drafts and books the invite on Google Calendar or Outlook (or sends your booking link), then logs the event in Salesforce.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Schedule a follow-up with Dana</li><li>Book the demo with Contoso</li><li>Get the QBR on the calendar</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Contact</span><span>Account</span><span>Opportunity</span><span>Calendar</span></div>
+<h5>Writes</h5><div class="tags w"><span>Calendar event</span><span>Event</span></div>
+<h5>Uses</h5><div class="tags "><span>Calendar</span><span>CRM</span><span>Email</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Booked — Contoso demo<i>DEMO DATA</i></div><table><tr><td>When</td><td>Thu 10:00–10:45 AM PT</td></tr><tr><td>Who</td><td>3 attendees</td></tr><tr><td>Invite</td><td>Sent from Google Calendar</td></tr><tr><td>CRM</td><td>Event on Q4 Expansion</td></tr></table></div>
+</div></div></section><section class="skill" id="end-of-day">
+<div class="head"><h3>End of Day</h3><code>sales:end-of-day</code></div>
+<p class="one">Closes the day: calls processed, CRM current, commitments captured.</p><p>Reconciles today&#x27;s calls (processed or explicitly skipped), checks the CRM is current, captures commitments you made and tees up tomorrow&#x27;s top three. The bookend to Daily Briefing.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>End of day</li><li>Close out my day</li><li>Process today&#x27;s calls</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Event</span><span>Call transcripts</span><span>Opportunity</span><span>Task</span></div>
+<h5>Writes</h5><div class="tags w"><span>Task (commitments)</span><span>Opportunity updates (via approval)</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Calendar</span><span>Call transcripts</span><span>Email</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Day wrap<i>DEMO DATA</i></div><table><tr><td>Calls</td><td>4 of 4 processed</td></tr><tr><td>CRM</td><td>2 next steps updated</td></tr><tr><td>Commitments</td><td>Send pricing to Contoso by Thu</td></tr><tr><td>Tomorrow</td><td>Fabrikam MAP · Initech check-in · QBR deck</td></tr></table></div>
+</div></div></section><section class="skill" id="weekly-wrap">
+<div class="head"><h3>Weekly Wrap</h3><code>sales:weekly-wrap</code></div>
+<p class="one">End-of-week summary: closed, moved, slipped and Monday&#x27;s lookahead.</p><p>Pulls the week&#x27;s movement in the pipeline, adds calendar and email signal, writes a lookahead for Monday and can draft a post for the team channel.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Weekly wrap</li><li>What happened this week?</li><li>Friday summary</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span><span>OpportunityHistory</span><span>Event</span></div>
+<h5>Writes</h5><div class="tags w"><span>Chat post draft (optional)</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Calendar</span><span>Email</span><span>Chat</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Week of Nov 16<i>DEMO DATA</i></div><table><tr><td>Closed won</td><td>$64K · 2 deals</td></tr><tr><td>Moved forward</td><td>5 deals</td></tr><tr><td>Slipped</td><td>Globex to Q1</td></tr><tr><td>Monday</td><td>Fabrikam legal call</td></tr></table></div>
+</div></div></section><section class="skill" id="rep-context">
+<div class="head"><h3>Rep Context</h3><code>sales:rep-context</code></div>
+<p class="one">Leader&#x27;s prep before a 1:1: a rep&#x27;s pipeline, activity and where to help.</p><p>Takes a snapshot of a rep&#x27;s pipeline and activity, reads what they&#x27;ve been working on from chat and calendar, spots where they may need help and suggests 1:1 questions.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Prep for my 1:1 with Jordan</li><li>How is Jordan doing?</li><li>What&#x27;s Jordan working on?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span><span>User</span><span>Task / Event</span><span>Account</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Calendar</span><span>Chat</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">1:1 — Jordan<i>DEMO DATA</i></div><table><tr><td>Pipeline</td><td>$520K · 2.4× quota</td></tr><tr><td>Activity</td><td>Meetings down 20% vs. last month</td></tr><tr><td>Help</td><td>Two deals stuck at Proposal</td></tr><tr><td>Ask</td><td>What&#x27;s blocking Initech legal?</td></tr></table></div>
+</div></div></section><div class="pager"><a href="customers.html">← Customers &amp; Expansion</a><a href="index.html">Catalog →</a></div></main>
+<div class="wrap"><footer>Productivity Advisors · Greg Robin · <a href="https://productivityadvisors.com">productivityadvisors.com</a> · Built with Claude</footer></div>
+</body></html>

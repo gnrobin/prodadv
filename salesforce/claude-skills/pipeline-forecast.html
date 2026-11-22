@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pipeline &amp; Forecast · Productivity Advisors</title>
+<meta name="description" content="Keep the pipeline honest, call the number and learn from what closed.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="top"><div class="wrap"><a href="../../index.html"><img src="../../assets/pa-wordmark.png" alt="Productivity Advisors"></a><nav><a href="../../practice/index.html">Practice</a><a href="../../salesforce/index.html" class=on>Salesforce</a><a href="../../research/index.html">Research</a><a href="../../ventures/index.html">Ventures</a><a href="../../skills/index.html">Skills</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="../../index.html">Home</a> / <a href="../index.html">Salesforce</a> / <a href="index.html">Claude Sales Skills</a> / Pipeline &amp; Forecast</div>
+<div class="hero"><h1>Pipeline &amp; Forecast</h1><p class="lede">Keep the pipeline honest, call the number and learn from what closed.</p><div class="toc"><a href="#pipeline-review">Pipeline Review</a><a href="#team-pipeline">Team Pipeline</a><a href="#forecast">Forecast</a><a href="#deal-slip-scenario">Deal Slip Scenario</a><a href="#deal-signals">Deal Signals</a><a href="#crm-hygiene-check">CRM Hygiene Check</a><a href="#update-opportunity">Update Opportunity</a><a href="#win-loss-review">Win/Loss Review</a></div></div>
+<section class="skill" id="pipeline-review">
+<div class="head"><h3>Pipeline Review</h3><code>sales:pipeline-review</code></div>
+<p class="one">Stage-by-stage health: coverage, aging, conversion and at-risk deals.</p><p>Pulls your opportunities, rolls them up by stage, flags stale, past-due and single-threaded deals, and checks coverage against your number.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Review my pipeline</li><li>Which deals are stuck?</li><li>Check my coverage against quota</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span><span>OpportunityHistory</span><span>Task / Event</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Q4 pipeline — $1.4M<i>DEMO DATA</i></div><table><tr><td>Coverage</td><td>2.8× quota</td></tr><tr><td>Past close date</td><td>5 deals · $210K</td></tr><tr><td>Stale &gt; 21 days</td><td>8 deals</td></tr><tr><td>Focus</td><td>3 deals decide the quarter</td></tr></table></div>
+</div></div></section><section class="skill" id="team-pipeline">
+<div class="head"><h3>Team Pipeline</h3><code>sales:team-pipeline</code></div>
+<p class="one">Leader view: pipeline by rep and stage, risks and coaching moments.</p><p>Resolves team membership, builds a per-rep scoreboard, names the deals that decide the quarter, flags team-level patterns and suggests questions for Monday&#x27;s meeting.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Show my team&#x27;s pipeline</li><li>Team forecast</li><li>Where does my team need help?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span><span>User</span><span>Account</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">West team — 6 reps<i>DEMO DATA</i></div><table><tr><td>Team coverage</td><td>3.1×</td></tr><tr><td>Below 2×</td><td>2 reps</td></tr><tr><td>Quarter-deciders</td><td>4 deals · $640K</td></tr><tr><td>Coaching</td><td>Multithreading on Mid-Market</td></tr></table></div>
+</div></div></section><section class="skill" id="forecast">
+<div class="head"><h3>Forecast</h3><code>sales:forecast</code></div>
+<p class="one">Commit, best case and pipeline narrative for a forecast call or 1:1.</p><p>Buckets opportunities by forecast category, detects what changed since last time, writes per-deal commentary and the narrative. Optionally applies category changes you agree to.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Write my forecast</li><li>Prep for my forecast call</li><li>Which deals should I commit?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span><span>ForecastCategory</span><span>OpportunityHistory</span></div>
+<h5>Writes</h5><div class="tags w"><span>Forecast category (optional)</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Call transcripts</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Q4 call — vs. $500K quota<i>DEMO DATA</i></div><table><tr><td>Commit</td><td>$420K · 6 deals</td></tr><tr><td>Best case</td><td>$610K</td></tr><tr><td>Changed</td><td>Contoso moved in · Globex deal slipped</td></tr><tr><td>Ask</td><td>Help on Fabrikam legal</td></tr></table></div>
+</div></div></section><section class="skill" id="deal-slip-scenario">
+<div class="head"><h3>Deal Slip Scenario</h3><code>sales:deal-slip-scenario</code></div>
+<p class="one">Models what happens to your number if a deal slips, shrinks or dies.</p><p>Establishes the baseline, applies the scenario, shows the effect on quota and coverage, and finds the substitute pipeline needed to stay on plan.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>What if Fabrikam slips to Q1?</li><li>Can I hit my number without Contoso?</li><li>Model losing the Globex deal</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Scenario — Fabrikam slips<i>DEMO DATA</i></div><table><tr><td>Commit</td><td>$420K → $240K</td></tr><tr><td>Gap to quota</td><td>$260K</td></tr><tr><td>Coverage</td><td>2.8× → 2.1×</td></tr><tr><td>Substitutes</td><td>4 deals could pull in $190K</td></tr></table></div>
+</div></div></section><section class="skill" id="deal-signals">
+<div class="head"><h3>Deal Signals</h3><code>sales:deal-signals</code></div>
+<p class="one">Alert digest of deals gone quiet, slipping dates and champion changes.</p><p>Sweeps your book for signals: no activity, close dates coming up, a champion who changed jobs, renewal windows opening, competitor mentions. Built to run on a schedule.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>What changed in my book?</li><li>Any deals gone quiet?</li><li>Run my deal signals every morning</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span><span>Contact</span><span>Task / Event</span><span>Email</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Email &amp; calendar</span><span>Data enrichment (job changes)</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Signals — Monday<i>DEMO DATA</i></div><table><tr><td>Quiet 14+ days</td><td>Fabrikam, Initech</td></tr><tr><td>Champion left</td><td>R. Singh moved to Umbrella Co</td></tr><tr><td>Close in 7 days</td><td>Contoso</td></tr><tr><td>Renewal window</td><td>Wayne Corp opens in 90 days</td></tr></table></div>
+</div></div></section><section class="skill" id="crm-hygiene-check">
+<div class="head"><h3>CRM Hygiene Check</h3><code>sales:crm-hygiene-check</code></div>
+<p class="one">Read-only audit of opportunities for missing fields and stale data.</p><p>Runs checks for missing amounts, next steps and contacts, past close dates and stage mismatches, suggests values, and outputs a fix list to apply by hand or through Update Opportunity.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Check my CRM hygiene</li><li>Audit my opps</li><li>What&#x27;s missing in Salesforce?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span><span>Account</span><span>OpportunityContactRole</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Hygiene — 64 open opps<i>DEMO DATA</i></div><table><tr><td>No next step</td><td>12</td></tr><tr><td>Past close date</td><td>9</td></tr><tr><td>No contact role</td><td>7</td></tr><tr><td>Stage/age mismatch</td><td>5</td></tr></table></div>
+</div></div></section><section class="skill" id="update-opportunity">
+<div class="head"><h3>Update Opportunity</h3><code>sales:update-opportunity</code></div>
+<p class="one">Guided edits to stage, close date, next steps, amount or forecast category.</p><p>Checks write access, reads the current record, shows the before and after, writes only what you asked for and verifies with a record link. Handles several opportunities at once.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Push Contoso to Proposal</li><li>Move the Fabrikam close date to Jan 15</li><li>Mark Initech commit</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span></div>
+<h5>Writes</h5><div class="tags w"><span>Opportunity (stage, dates, amount, next step, category)</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Change — Contoso<i>DEMO DATA</i></div><table><tr><td>Stage</td><td>Discovery → Proposal</td></tr><tr><td>Close date</td><td>Dec 15 (unchanged)</td></tr><tr><td>Next step</td><td>Security review by Dec 2</td></tr><tr><td>Status</td><td>Written · verified</td></tr></table></div>
+</div></div></section><section class="skill" id="win-loss-review">
+<div class="head"><h3>Win/Loss Review</h3><code>sales:win-loss-review</code></div>
+<p class="one">Patterns in what wins and what loses across recently closed deals.</p><p>Pulls closed opportunities, finds quantitative patterns (stage of loss, deal size, cycle length), adds qualitative signal from transcripts and email, and summarizes for leaders.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Win/loss review for last quarter</li><li>Why are we losing deals?</li><li>What&#x27;s working?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity (closed)</span><span>Account</span><span>Call transcripts</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Call transcripts</span><span>Email</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Q3 closed — 48 deals<i>DEMO DATA</i></div><table><tr><td>Win rate</td><td>35%</td></tr><tr><td>Most losses at</td><td>Proposal stage</td></tr><tr><td>Wins have</td><td>Exec sponsor by stage 2</td></tr><tr><td>Top loss reason</td><td>No decision</td></tr></table></div>
+</div></div></section><div class="pager"><a href="deals.html">← Working Deals</a><a href="customers.html">Customers &amp; Expansion →</a></div></main>
+<div class="wrap"><footer>Productivity Advisors · Greg Robin · <a href="https://productivityadvisors.com">productivityadvisors.com</a> · Built with Claude</footer></div>
+</body></html>

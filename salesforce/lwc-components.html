@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LWC Productivity Components · Productivity Advisors</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<meta name="author" content="Productivity Advisors">
+<meta name="description" content="Six Lightning Web Components that add in-place productivity to a standard Sales Cloud org: what each one does, where it sits, and what it takes to build.">
+<style>
+  /* Layout idea: the resources-page column, recolored in the Lightning palette of the components themselves */
+  :root {
+    color-scheme: light;
+    --deep: #014486;
+    --brand: #0176D3;
+    --link: #0B5CAB;
+    --accent-bg: #F3F3F3;
+    --tint: #EEF4FF;
+    --border: #E5E5E5;
+    --line: #C9C9C9;
+    --text: #181818;
+    --muted: #5C5C5C;
+    --ok-bg: #E6F6E2; --ok: #1D6A34;
+    --warn-bg: #FDEFD5; --warn: #8C4B02;
+    --risk-bg: #FDE4E1; --risk: #B0050F;
+    --info-bg: #D8E6FE;
+    --violet: #5A1BA9; --teal: #0B827C;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Google Sans", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text); margin: 0; background: #fff;
+    font-size: 16px; line-height: 1.55;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 28px 24px 64px; }
+  .kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  h1 { color: var(--deep); font-size: 32px; line-height: 1.2; margin: 0 0 18px; text-wrap: balance; }
+  h2 { color: var(--deep); font-size: 22px; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+  h3 { color: var(--deep); font-size: 18px; margin: 0; }
+  p { margin: 10px 0; }
+  a { color: var(--link); }
+  .hero { background: var(--deep); color: #fff; border-radius: 6px; padding: 26px 30px; margin: 0 0 28px; font-size: 19px; line-height: 1.5; }
+  .callout { background: var(--tint); border-left: 4px solid var(--brand); padding: 14px 18px; margin: 16px 0; font-size: 15px; }
+  .callout strong { color: var(--deep); }
+  .tw { overflow-x: auto; }
+  table.idx { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+  table.idx th { background: var(--deep); color: #fff; text-align: left; padding: 9px 14px; font-weight: 600; }
+  table.idx td { padding: 8px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.idx tr:nth-child(even) td { background: var(--accent-bg); }
+  table.idx td.n { width: 1%; color: var(--muted); font-variant-numeric: tabular-nums; }
+  table.idx td.sz { white-space: nowrap; }
+  table.idx td:nth-child(2) { white-space: nowrap; }
+  .legend-note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+  .jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 18px 0 8px; }
+  .jump a { display: block; text-decoration: none; border: 1px solid var(--border); border-top: 4px solid var(--brand); border-radius: 4px; padding: 10px 12px; color: var(--deep); font-weight: 600; font-size: 14px; }
+  .jump a small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+  .jump a:hover { background: var(--tint); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .footnote { margin-top: 40px; font-size: 13px; color: var(--muted); }
+
+  /* one component = one block that never splits across printed pages */
+  .comp { margin: 26px 0 0; padding-top: 22px; border-top: 1px solid var(--border); display: grid; gap: 16px; }
+  .group > .comp:first-of-type { border-top: 0; padding-top: 6px; }
+  .comp.side { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; }
+  .comp-h { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--deep); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .facts { margin: 12px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; font-size: 14px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .size { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--info-bg); color: var(--deep); font-size: 12px; font-weight: 600; }
+
+  /* mockups, in the Lightning record-page look */
+  .mock { background: var(--accent-bg); border: 1px solid var(--border); border-radius: 6px; padding: 14px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; line-height: 1.4; color: var(--text); }
+  .mock.phone { background: #fff; border-color: var(--line); border-radius: 18px; padding: 18px 16px; display: grid; gap: 14px; font-size: 15px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .ch { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .ico { flex: none; width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; background: var(--brand); }
+  .ct { font-size: 15px; font-weight: 700; flex: 1 1 auto; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .b { font-weight: 600; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .g { background: var(--ok-bg); color: var(--ok); }
+  .a { background: var(--warn-bg); color: var(--warn); }
+  .r { background: var(--risk-bg); color: var(--risk); }
+  .i { background: var(--info-bg); color: var(--deep); }
+  .n { background: #ECECEC; color: #444; }
+  .solid { background: var(--deep); color: #fff; }
+  .dash { background: #fff; color: #444; border: 1px dashed var(--muted); padding: 1px 10px; }
+  .btn { height: 32px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); background: #fff; color: var(--link); font: inherit; font-weight: 600; cursor: pointer; }
+  .btn.pri { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.out { border-color: var(--brand); }
+  .btn[disabled] { background: var(--border); color: var(--muted); cursor: default; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+  .row > .grow { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+  .row.flag { background: #FEF7EC; }
+  .row:last-child { border-bottom: 0; }
+  .score { display: flex; align-items: center; gap: 16px; padding: 16px; border-bottom: 1px solid var(--border); }
+  .score .big { font-size: 40px; font-weight: 700; line-height: 1; }
+  .bar { height: 8px; border-radius: 999px; background: var(--border); margin-top: 6px; }
+  .bar > span { display: block; height: 8px; border-radius: 999px; background: #A96404; }
+  .bar.ok > span { background: #2E844A; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); background: #F8F8F8; }
+  .foot .sub { flex: 1 1 auto; }
+  .band { padding: 8px 16px; background: #F8F8F8; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .tile { padding: 14px 16px; display: grid; gap: 4px; align-content: start; border-right: 1px solid var(--border); }
+  .tile:last-child { border-right: 0; }
+  .tile .v { font-size: 20px; font-weight: 700; }
+  .tile.mine { background: #F3EFFB; }
+  .scroll { overflow-x: auto; }
+  table.t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  table.t th { background: #F8F8F8; color: var(--muted); font-size: 12px; font-weight: 600; text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  table.t td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.t tr:last-child td { border-bottom: 0; }
+  table.t th:first-child, table.t td:first-child { padding-left: 16px; }
+  table.t th:last-child, table.t td:last-child { padding-right: 16px; }
+  table.t .num-c { text-align: right; white-space: nowrap; }
+  table.t tr.flag td { background: #FEF7EC; }
+  table.t tr.late td { background: #FDF3F2; }
+  table.t tr.total td { background: #F8F8F8; font-weight: 700; }
+  .cell { width: 68px; height: 30px; border: 1px solid #747474; border-radius: 4px; padding: 0 8px; text-align: right; font: inherit; background: #fff; color: var(--text); }
+  .cell.on { border: 2px solid var(--brand); }
+  .cell.ovr { border-color: var(--violet); background: #F3EFFB; }
+  .fld { height: 32px; border: 1px solid #747474; border-radius: 4px; padding: 0 8px; font: inherit; background: #fff; color: var(--text); width: 100%; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .chip { height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid #747474; background: #fff; color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
+  .chip.on { background: var(--deep); border-color: var(--deep); color: #fff; font-weight: 600; }
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; padding: 16px; }
+  .role { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+  .role.gap { border: 1px dashed var(--warn); background: #FEF7EC; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .role.gap .eyebrow { color: var(--warn); }
+  .who { display: flex; align-items: center; gap: 10px; }
+  .av { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--info-bg); color: var(--deep); font-weight: 700; display: grid; place-items: center; }
+  .between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .tl { padding: 8px 16px 12px; }
+  .ev { display: grid; grid-template-columns: 48px 12px minmax(0, 1fr); column-gap: 10px; padding: 7px 0; }
+  .ev .when { color: var(--muted); font-size: 12px; text-align: right; }
+  .ev .dot { width: 10px; height: 10px; border-radius: 50%; margin: 4px auto 0; background: var(--c); }
+  .ev .eyebrow { color: var(--c); }
+  .edit { display: grid; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .edit-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+  .edit-row label { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tap { min-height: 44px; border-radius: 8px; border: 1px solid #747474; background: #fff; color: var(--text); font: inherit; font-size: 14px; padding: 0 10px; cursor: pointer; }
+  .tap.on { border: 2px solid var(--deep); background: var(--info-bg); color: var(--deep); font-weight: 600; }
+  .tap.go { min-height: 48px; background: var(--brand); border-color: var(--brand); color: #fff; font-size: 16px; font-weight: 700; }
+  .phone .lbl { font-size: 13px; font-weight: 600; color: #444; display: grid; gap: 8px; }
+  .phone textarea, .phone input { border: 1px solid #747474; border-radius: 8px; padding: 10px 12px; font: inherit; width: 100%; color: var(--text); background: #fff; }
+  /* My Pipeline Changes: matches the built component (navy tiles, SLDS button groups) */
+  .pcm { --navy: #1E2761; }
+  .pcm .ch { border-bottom: 0; padding-bottom: 6px; }
+  .pcm .opp-ico { flex: none; width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; background: #FF5D2D; }
+  .pcm .body { padding: 0 16px 16px; display: grid; gap: 10px; }
+  .pcm .ctrls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .pcm .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pcm .lab { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #706E6B; }
+  .bgroup { display: inline-flex; }
+  .bgroup .sb { height: 30px; padding: 0 12px; border: 1px solid var(--line); background: #fff; color: var(--link); font: inherit; font-size: 12px; font-weight: 600; margin-left: -1px; cursor: pointer; }
+  .bgroup .sb:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+  .bgroup .sb:last-child { border-radius: 0 6px 6px 0; }
+  .bgroup .sb.on { background: var(--brand); border-color: var(--brand); color: #fff; position: relative; }
+  .pcm .since { color: #706E6B; font-size: 12px; margin: 0; }
+  .pcm .ptiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 8px; font-variant-numeric: tabular-nums; }
+  .pcm .pt { border: 1px solid #DDDBDA; border-top: 3px solid var(--navy); border-radius: 4px; padding: 8px 10px; background: #fff; display: grid; gap: 2px; }
+  .pcm .pt .l, .pcm .pt .s { font-size: 12px; color: #706E6B; }
+  .pcm .pt .v { font-size: 18px; font-weight: 700; color: var(--navy); }
+  .pcm .pt .s.down { color: #BA0517; }
+  .pcm table.t { border: 1px solid #DDDBDA; }
+  .pcm table.t th { background: #F3F3F3; }
+  .pcm table.t th button { all: unset; cursor: pointer; color: var(--link); font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
+  .pcm table.t td { padding: 8px 12px; }
+  .pcm .opp { color: var(--link); text-decoration: none; }
+  .pc-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .pc-good { background: #E3F3E8; color: #22683E; }
+  .pc-info { background: #E5ECF9; color: #1E2761; }
+  .pc-warn { background: #FDF0E0; color: #8C4B02; }
+  .pc-bad { background: #FBE7E7; color: #BA0517; }
+  .pc-neutral { background: #F3F3F3; color: #514F4D; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .caption { font-family: "Google Sans", "Helvetica Neue", Arial, sans-serif; font-size: 13px; color: var(--muted); margin: 8px 2px 0; }
+
+  @media (max-width: 760px) {
+    .container { padding: 20px 16px 48px; }
+    h1 { font-size: 26px; }
+    .hero { padding: 20px; font-size: 17px; }
+    .comp.side { grid-template-columns: minmax(0, 1fr); }
+    .jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile { border-right: 0; border-bottom: 1px solid var(--border); }
+  }
+  @page { size: letter portrait; margin: 0.6in; }
+  @media print {
+    .jump { display: none; }
+    .container { max-width: none; padding: 0; }
+    h2, .group > p { break-after: avoid; }
+    .comp, table.idx, .callout { break-inside: avoid; }
+    .group { break-before: page; }
+    .mock, .hero, .num, table.idx th, .pill, .pc-badge, .tile.mine, .btn.pri, .bgroup .sb.on, .pcm .pt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<!-- Productivity Advisors brand bar (hidden when the page is shown inside the site's viewer) -->
+<style>
+html.pa-framed .pa-bar{display:none}
+html:not(.pa-framed) body{padding-top:0!important}
+.pa-bar{width:100vw;margin-left:calc(50% - 50vw);background:#FFFFFF;font-family:"Google Sans","Product Sans",-apple-system,"Segoe UI",sans-serif;position:relative;z-index:5;margin-bottom:24px}
+.pa-bar .pa-stripe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:3px}
+.pa-bar .pa-row{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid #ECEDE8}
+.pa-bar a{color:#3B3B3D;text-decoration:none;font-size:14px;line-height:1.2}
+.pa-bar .pa-home{display:flex;align-items:center;gap:10px;font-weight:500}
+.pa-bar .pa-home img{height:24px;width:auto;display:block}
+.pa-bar .pa-home b{color:#5D8A25;font-weight:600}
+.pa-bar .pa-back{margin-left:auto;font-size:13px;color:#55574F;border:1px solid #E6E7E1;border-radius:20px;padding:6px 14px}
+.pa-bar .pa-back:hover{border-color:#A9C584;color:#3F6118}
+.pa-bar a:focus-visible{outline:2px solid #5D8A25;outline-offset:2px;border-radius:6px}
+@media print{.pa-bar .pa-back{display:none}}
+</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add('pa-framed');</script>
+<div class="pa-bar"><div class="pa-stripe" aria-hidden="true"><span style="background:#5D8A25"></span><span style="background:#CA4F2E"></span><span style="background:#3B3B3D"></span><span style="background:#D4B42B"></span></div>
+<div class="pa-row"><a class="pa-home" href="../index.html"><img src="../assets/pa-wordmark.png" alt="Productivity Advisors"></a><a class="pa-back" href="index.html">Back to Salesforce</a></div></div>
+
+<div class="container">
+
+  <div class="kicker">Component library · Sales Cloud</div>
+  <h1>LWC Productivity Components</h1>
+
+  <div class="hero">
+    Most Sales Cloud orgs make reps leave the record to get anything done. These six Lightning Web Components put the answer, and the next action, <strong>in place</strong> on the page a rep or manager is already looking at. Each one is built on standard objects, drops onto a Lightning page, and takes a week or less to build.
+  </div>
+
+  <nav class="jump" aria-label="Component groups">
+    <a href="#pipeline">Pipeline<small>Components 1 and 2</small></a>
+    <a href="#relationships">Relationships<small>Components 3 and 4</small></a>
+    <a href="#capture">Capture and quality<small>Components 5 and 6</small></a>
+  </nav>
+
+  <h2>What In-Place Means</h2>
+  <p>A standard record page shows fields and related lists. It rarely tells a rep whether the deal is healthy, what is missing, or what to do next, so that work moves to reports, spreadsheets and side tools. An in-place component answers one question and offers one action right where the question comes up.</p>
+  <p>Every component below follows the same rules: it reads data the org already has, it writes back to standard fields so reports keep working, and its thresholds live in settings an admin can change without a developer.</p>
+
+  <div class="tw"><table class="idx">
+    <thead><tr><th>#</th><th>Component</th><th>The question it answers</th><th>Where it sits</th><th>Build size</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>My Pipeline Changes</td><td>What moved in my pipeline this week?</td><td>Home page</td><td class="sz">Medium · Built</td></tr>
+      <tr><td class="n">2</td><td>Deal Health Scorecard</td><td>Is this deal healthy, and what do I fix?</td><td>Opportunity sidebar</td><td class="sz">Medium</td></tr>
+      <tr><td class="n">3</td><td>Buying Committee Map</td><td>Who is engaged, and who is missing?</td><td>Opportunity Contacts tab</td><td class="sz">Small</td></tr>
+      <tr><td class="n">4</td><td>Account 360 Header</td><td>Where do we stand with this customer?</td><td>Top of the Account page</td><td class="sz">Small</td></tr>
+      <tr><td class="n">5</td><td>Quick-Log Activity</td><td>How do I log a call in under a minute?</td><td>Mobile quick action</td><td class="sz">Small</td></tr>
+      <tr><td class="n">6</td><td>Data Quality Badge</td><td>Is this record complete enough to trust?</td><td>Any record sidebar</td><td class="sz">Small</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><strong>Build size</strong> is a rough guide for a standard org. Small is one to three days and Medium is about a week, including tests. All figures and names in the previews are sample data.</div>
+
+  <!-- ================= PIPELINE ================= -->
+  <section class="group" id="pipeline">
+  <h2>Pipeline</h2>
+  <p>See what moved across the pipeline, then judge each deal on its own.</p>
+
+  <article class="comp">
+    <div>
+      <div class="comp-h"><div class="num">1</div><h3>My Pipeline Changes</h3></div>
+      <p>What moved in the pipeline since a start date: deals that advanced or moved back, slipped or pulled in, grew or shrank, and deals that were added, reopened, won or lost. It replaces the Monday ritual of comparing two report exports. A deal can show more than one row, so a slip and a stage drop on the same deal both appear.</p>
+      <p>Admin and integration edits are left out by default, so a data cleanup or a bulk load doesn't show up as pipeline movement. Columns sort, and each deal opens in a new tab.</p>
+      <dl class="facts">
+        <dt>Reads</dt><dd>Opportunity and the standard Opportunity History. No field history tracking needed.</dd>
+        <dt>Writes</dt><dd>Nothing</dd>
+        <dt>Tuned by</dt><dd>App Builder settings: default scope, My/All toggle, record type, and which profiles count as admin edits</dd>
+        <dt>Build size</dt><dd><span class="size">Medium</span> <span class="size" style="background:var(--ok-bg);color:var(--ok)">Built</span></dd>
+      </dl>
+      <p class="legend-note">The ten change types it reports. Green is good news, blue is new or reopened, grey is a close date pulled in, amber needs a look, and red is lost.</p>
+      <div class="legend" aria-label="Change types">
+        <span class="pc-badge pc-good">Advanced</span><span class="pc-badge pc-good">Won</span><span class="pc-badge pc-good">Grew</span><span class="pc-badge pc-info">New</span><span class="pc-badge pc-info">Reopened</span><span class="pc-badge pc-neutral">Pulled in</span><span class="pc-badge pc-warn">Slipped</span><span class="pc-badge pc-warn">Moved back</span><span class="pc-badge pc-warn">Shrank</span><span class="pc-badge pc-bad">Lost</span>
+      </div>
+    </div>
+    <div class="mock"><div class="card pcm">
+      <div class="ch"><div class="opp-ico"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5l2.5 2 3-4 3 4 2.500-2-1 6.500h-9z"/></svg></div><div class="ct" style="font-weight:600">My Pipeline Changes</div><button type="button" class="btn"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-1px;margin-right:6px"><path d="M13.500 8a5.500 5.500 0 1 1-1.600-3.900M13.500 2v3h-3"/></svg>Refresh</button></div>
+      <div class="body">
+        <div class="ctrls">
+          <div class="ctl"><span class="lab">Since</span><div class="bgroup"><button type="button" class="sb on" aria-pressed="true">Last 7 days</button><button type="button" class="sb" aria-pressed="false">Start of month</button><button type="button" class="sb" aria-pressed="false">Start of quarter</button></div></div>
+          <div class="bgroup"><button type="button" class="sb on" aria-pressed="true">My deals</button><button type="button" class="sb" aria-pressed="false">All deals</button></div>
+        </div>
+        <p class="since">Changes since Thu, Nov 12, 2026</p>
+        <div class="ptiles">
+          <div class="pt"><div class="l">Open pipeline now</div><div class="v">$1,420,000</div><div class="s down">Down $101,000</div></div>
+          <div class="pt"><div class="l">Added</div><div class="v">+$60,000</div><div class="s">1 new deal</div></div>
+          <div class="pt"><div class="l">Closed out</div><div class="v">−$141,000</div><div class="s">1 won, 1 lost</div></div>
+          <div class="pt"><div class="l">Amount changes</div><div class="v">−$20,000</div><div class="s">2 deals changed</div></div>
+        </div>
+        <div class="scroll"><table class="t" style="min-width:640px">
+          <thead><tr><th><button type="button">Change</button></th><th><button type="button">Opportunity</button></th><th><button type="button">What moved</button></th><th class="num-c"><button type="button">Amount</button></th></tr></thead>
+          <tbody>
+            <tr><td><span class="pc-badge pc-good">Advanced</span></td><td><a class="opp" href="#pipeline">Northwind Traders - Integration Hub</a></td><td>Proposal to Negotiation</td><td class="num-c">$64,000</td></tr>
+            <tr><td><span class="pc-badge pc-good">Won</span></td><td><a class="opp" href="#pipeline">Harbor Freightways - Support</a></td><td>Negotiation to Closed Won</td><td class="num-c">$91,000</td></tr>
+            <tr><td><span class="pc-badge pc-info">New</span></td><td><a class="opp" href="#pipeline">Lumen Foods - Analytics</a></td><td>Created in Discovery</td><td class="num-c">$60,000</td></tr>
+            <tr><td><span class="pc-badge pc-good">Grew</span></td><td><a class="opp" href="#pipeline">Pinecrest Bank - Training</a></td><td>$25,000 to $35,000</td><td class="num-c">$35,000</td></tr>
+            <tr><td><span class="pc-badge pc-neutral">Pulled in</span></td><td><a class="opp" href="#pipeline">Brightwater Logistics - Platform</a></td><td>Close Jan 30, 2027 to Dec 15, 2026</td><td class="num-c">$96,000</td></tr>
+            <tr><td><span class="pc-badge pc-warn">Slipped</span></td><td><a class="opp" href="#pipeline">Kestrel Robotics - Platform</a></td><td>Close Dec 15 to Dec 22</td><td class="num-c">$180,000</td></tr>
+            <tr><td><span class="pc-badge pc-warn">Slipped</span></td><td><a class="opp" href="#pipeline">Alder Health - Renewal Uplift</a></td><td>Close Nov 30, 2026 to Jan 15, 2027</td><td class="num-c">$120,000</td></tr>
+            <tr><td><span class="pc-badge pc-warn">Moved back</span></td><td><a class="opp" href="#pipeline">Kestrel Robotics - Platform</a></td><td>Negotiation to Proposal</td><td class="num-c">$180,000</td></tr>
+            <tr><td><span class="pc-badge pc-warn">Shrank</span></td><td><a class="opp" href="#pipeline">Tidewater Energy - Renewal Uplift</a></td><td>$150,000 to $120,000</td><td class="num-c">$120,000</td></tr>
+            <tr><td><span class="pc-badge pc-bad">Lost</span></td><td><a class="opp" href="#pipeline">Solstice Media - Pilot</a></td><td>Discovery to Closed Lost</td><td class="num-c">$50,000</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div></div>
+  </article>
+
+  <article class="comp side">
+    <div>
+      <div class="comp-h"><div class="num">2</div><h3>Deal Health Scorecard</h3></div>
+      <p>One card that scores the deal and shows why. Five signals are each rated on track, watch or at risk, so a rep sees what to fix and a manager can scan a deal in seconds.</p>
+      <p>Scoring is simple on purpose: on track is worth 20 points, watch 10 and at risk 0, for a score out of 100. Under 40 is at risk, 40 to 69 is watch, and 70 or more is healthy. Activity is left out because emails and meetings are often logged to the contact or account, not the deal.</p>
+      <dl class="facts">
+        <dt>Reads</dt><dd>Opportunity, Opportunity History and contact roles. Next Step age needs a "Next Step updated" date, set by a small flow.</dd>
+        <dt>Writes</dt><dd>Nothing. The action button opens the standard dialog.</dd>
+        <dt>Tuned by</dt><dd>Thresholds per signal and stage in Custom Metadata</dd>
+        <dt>Build size</dt><dd><span class="size">Medium</span></dd>
+      </dl>
+    </div>
+    <div class="mock"><div class="card">
+      <div class="ch"><div class="ico"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h3l2-5 3 10 2-5h4"/></svg></div><div class="ct">Deal Health</div><span class="pill a">Watch</span></div>
+      <div class="score"><div class="big">50</div><div style="flex:1"><div class="sub">Health score, out of 100. Down 10 since last week.</div><div class="bar"><span style="width:50%"></span></div></div></div>
+      <div class="row"><div class="grow"><div class="b">Days in stage</div><div class="sub">34 days in Negotiation. Stage average is 21.</div></div><span class="pill r">At risk</span></div>
+      <div class="row"><div class="grow"><div class="b">Next step</div><div class="sub">Not updated in 19 days.</div></div><span class="pill a">Watch</span></div>
+      <div class="row"><div class="grow"><div class="b">Contact roles</div><div class="sub">2 of 4 key roles filled. No Economic Buyer.</div></div><span class="pill a">Watch</span></div>
+      <div class="row"><div class="grow"><div class="b">Close date</div><div class="sub">Pushed once, by 3 weeks. Now Dec 18, 2026.</div></div><span class="pill a">Watch</span></div>
+      <div class="row"><div class="grow"><div class="b">Amount</div><div class="sub">$184,000. Unchanged since Proposal.</div></div><span class="pill g">On track</span></div>
+      <div class="foot"><div class="sub">Biggest lift: add an Economic Buyer.</div><button type="button" class="btn out">Add role</button></div>
+    </div></div>
+  </article>
+  </section>
+
+  <!-- ================= RELATIONSHIPS ================= -->
+  <section class="group" id="relationships">
+  <h2>Relationships</h2>
+  <p>Know who you are selling to on the deal, and where you stand with the customer overall.</p>
+
+  <article class="comp">
+    <div>
+      <div class="comp-h"><div class="num">3</div><h3>Buying Committee Map</h3></div>
+      <p>Turns the Contact Roles related list into a picture of the deal team: who is engaged, who has gone quiet, and which roles nobody has filled yet. The Add contact role button makes it quick for reps to fill the gaps.</p>
+      <p>Works best as a Contacts tab on the Opportunity, with the map sitting above the Contact Roles related list. Agree on the role values first: the standard Role picklist is editable, and the map only helps if everyone uses the same roles.</p>
+      <dl class="facts">
+        <dt>Reads</dt><dd>Opportunity contact roles, last activity per contact, account contacts for suggestions</dd>
+        <dt>Writes</dt><dd>New contact roles</dd>
+        <dt>Tuned by</dt><dd>Required roles per stage and engagement windows in Custom Metadata</dd>
+        <dt>Placement</dt><dd>Contacts tab on the Opportunity, above the Contact Roles list</dd>
+        <dt>Build size</dt><dd><span class="size">Small</span></dd>
+      </dl>
+    </div>
+    <div class="mock"><div class="card">
+      <div class="ch"><div class="ico" style="background:var(--violet)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="5.5" r="2.5"/><path d="M1 14c0-2.500 2-4 4.500-4s4.500 1.500 4.500 4"/><circle cx="11.5" cy="5" r="2"/><path d="M12 9.500c2 .2 3 1.600 3 3.500"/></svg></div><div class="ct">Buying Committee</div><span class="sub">4 of 6 roles covered</span><button type="button" class="btn out">Add contact role</button></div>
+      <div class="roles">
+        <div class="role"><div class="eyebrow">Economic buyer</div><div class="who"><div class="av">DW</div><div><div class="b">Dana Whitfield</div><div class="sub">CFO</div></div></div><div class="between"><span class="pill a">Cooling</span><span class="sub">16 days ago</span></div></div>
+        <div class="role"><div class="eyebrow">Champion</div><div class="who"><div class="av">ML</div><div><div class="b">Marcus Lee</div><div class="sub">VP Operations</div></div></div><div class="between"><span class="pill g">Engaged</span><span class="sub">2 days ago</span></div></div>
+        <div class="role"><div class="eyebrow">Technical evaluator</div><div class="who"><div class="av">PR</div><div><div class="b">Priya Raman</div><div class="sub">Director, IT Systems</div></div></div><div class="between"><span class="pill g">Engaged</span><span class="sub">5 days ago</span></div></div>
+        <div class="role"><div class="eyebrow">End user</div><div class="who"><div class="av">JO</div><div><div class="b">Jamie Okafor</div><div class="sub">Sales Ops Manager</div></div></div><div class="between"><span class="pill r">Silent</span><span class="sub">41 days ago</span></div></div>
+        <div class="role gap"><div class="eyebrow">Procurement</div><div class="b">No contact yet</div><div class="sub">3 contacts on the account have a purchasing title.</div><a href="#relationships" class="sub b" style="color:var(--link)">See suggestions</a></div>
+        <div class="role gap"><div class="eyebrow">Legal</div><div class="b">No contact yet</div><div class="sub">Needed before the Negotiation stage.</div><a href="#relationships" class="sub b" style="color:var(--link)">Add a contact</a></div>
+      </div>
+      <div class="foot"><div class="sub">Engaged: touched in the last 7 days. Cooling: 8 to 30 days. Silent: over 30 days.</div></div>
+    </div></div>
+  </article>
+
+  <article class="comp">
+    <div>
+      <div class="comp-h"><div class="num">4</div><h3>Account 360 Header</h3></div>
+      <p>The five numbers anyone opening an account wants first, in one strip at the top of the page. Each tile links to the records behind it.</p>
+      <p>This one is built to fit each org. ARR might come from Contracts, Assets or a renewal opportunity, depending on what the org tracks, so the tiles and their sources are chosen during the build.</p>
+      <dl class="facts">
+        <dt>Reads</dt><dd>Open opportunities, cases and events, plus whichever object holds ARR and renewal dates</dd>
+        <dt>Writes</dt><dd>Nothing</dd>
+        <dt>Tuned by</dt><dd>Tiles and their sources, set per org; which tiles show, per record type</dd>
+        <dt>Build size</dt><dd><span class="size">Small</span></dd>
+      </dl>
+    </div>
+    <div class="mock"><div class="card">
+      <div class="ch"><div class="ico" style="background:#5867E8;width:36px;height:36px;border-radius:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14V3h7v11M9 7h5v7M1 14h14M4.500 5.500h2M4.500 8h2M4.500 10.500h2"/></svg></div><div style="flex:1 1 auto"><div class="sub">Account</div><div style="font-size:18px;font-weight:700">Northwind Traders</div></div><span class="pill i">Customer · Tier 1</span><span class="sub">Owner: Alex Morgan</span><button type="button" class="btn">New opportunity</button></div>
+      <div class="tiles" style="border-bottom:0">
+        <div class="tile"><div class="sub">Open pipeline</div><div class="v">$412,000</div><a href="#relationships" class="sub" style="color:var(--link)">3 open opportunities</a></div>
+        <div class="tile"><div class="sub">Current ARR</div><div class="v">$268,000</div><div class="sub b" style="color:var(--ok)">Up 12% year over year</div></div>
+        <div class="tile"><div class="sub">Renewal date</div><div class="v" style="font-size:18px;line-height:30px;white-space:nowrap">Mar 31, 2027</div><div class="sub">139 days away</div></div>
+        <div class="tile"><div class="sub">Open cases</div><div class="v">2 <span class="pill r" style="vertical-align:middle">1 high</span></div><a href="#relationships" class="sub" style="color:var(--link)">Oldest open 9 days</a></div>
+        <div class="tile"><div class="sub">Last meeting</div><div class="v">Nov 5</div><div class="sub">7 days ago, with Marcus Lee</div></div>
+      </div>
+    </div></div>
+  </article>
+  </section>
+
+  <!-- ================= CAPTURE ================= -->
+  <section class="group" id="capture">
+  <h2>Capture and Quality</h2>
+  <p>Make it easy to get good data in, and easy to see what is missing.</p>
+
+  <article class="comp side">
+    <div>
+      <div class="comp-h"><div class="num">5</div><h3>Quick-Log Activity</h3></div>
+      <p>Built for the phone, in the minute after a call. A few taps log the activity, record the outcome, set the next step on the deal and create the follow-up task.</p>
+      <dl class="facts">
+        <dt>Reads</dt><dd>The record it was opened from</dd>
+        <dt>Writes</dt><dd>A completed task, Next Step on the opportunity, a follow-up task</dd>
+        <dt>Tuned by</dt><dd>Outcome lists per activity type</dd>
+        <dt>Build size</dt><dd><span class="size">Small</span></dd>
+      </dl>
+    </div>
+    <div class="mock phone">
+      <div><div style="font-size:20px;font-weight:700">Log activity</div><div class="sub" style="font-size:13px">Northwind Traders, Integration Hub</div></div>
+      <div class="seg"><button type="button" class="tap on" aria-pressed="true">Call</button><button type="button" class="tap" aria-pressed="false">Meeting</button><button type="button" class="tap" aria-pressed="false">Email</button></div>
+      <div class="lbl">Outcome<div class="seg"><button type="button" class="tap on" aria-pressed="true">Connected</button><button type="button" class="tap" aria-pressed="false">Voicemail</button><button type="button" class="tap" aria-pressed="false">No answer</button></div></div>
+      <label class="lbl">Notes<textarea rows="3">Marcus confirmed budget. Legal review starts next week.</textarea></label>
+      <label class="lbl">Next step<input value="Send redline-ready MSA to legal"></label>
+      <div class="lbl">Follow up<div class="seg"><button type="button" class="tap" aria-pressed="false">Tomorrow</button><button type="button" class="tap on" aria-pressed="true">In 3 days</button><button type="button" class="tap" aria-pressed="false">Next week</button></div></div>
+      <button type="button" class="tap go">Log call and set next step</button>
+    </div>
+  </article>
+
+  <article class="comp side">
+    <div>
+      <div class="comp-h"><div class="num">6</div><h3>Data Quality Badge</h3></div>
+      <p>A completeness score on any record, with the missing fields grouped by why they matter and a link to fix each one. Works on Accounts, Contacts, Leads and Opportunities from one component.</p>
+      <dl class="facts">
+        <dt>Reads</dt><dd>The record's own fields. No Apex needed.</dd>
+        <dt>Writes</dt><dd>Field fixes, through the standard record form</dd>
+        <dt>Tuned by</dt><dd>Key fields and their reasons, per object, in Custom Metadata</dd>
+        <dt>Build size</dt><dd><span class="size">Small</span></dd>
+      </dl>
+    </div>
+    <div class="mock"><div class="card">
+      <div class="ch"><div class="ico" style="background:var(--teal)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.500l5 2v4c0 3.500-2.200 5.800-5 7-2.800-1.200-5-3.500-5-7v-4z"/><path d="M5.500 8l2 2 3-3.500"/></svg></div><div class="ct">Record Completeness</div><span class="pill a">Needs work</span></div>
+      <div class="score"><div class="big">72%</div><div style="flex:1"><div class="sub">13 of 18 key fields filled. Team average is 84%.</div><div class="bar"><span style="width:72%"></span></div></div></div>
+      <div class="band">Needed for lead routing</div>
+      <div class="row"><div class="grow b">Industry</div><span class="sub">Empty</span><a href="#capture" class="sub b" style="color:var(--link)">Fix</a></div>
+      <div class="row" style="border-bottom:1px solid var(--border)"><div class="grow b">Billing Country</div><span class="sub">Empty</span><a href="#capture" class="sub b" style="color:var(--link)">Fix</a></div>
+      <div class="band">Needed for forecasting</div>
+      <div class="row" style="border-bottom:1px solid var(--border)"><div class="grow b">Renewal Date</div><span class="sub">Empty</span><a href="#capture" class="sub b" style="color:var(--link)">Fix</a></div>
+      <div class="band">Good to have</div>
+      <div class="row"><div class="grow b">Annual Revenue</div><span class="sub">Empty</span><a href="#capture" class="sub b" style="color:var(--link)">Fix</a></div>
+      <div class="row"><div class="grow b">Primary Contact</div><span class="sub" style="color:var(--warn)">Has left the company</span><a href="#capture" class="sub b" style="color:var(--link)">Fix</a></div>
+      <div class="foot"><div class="sub">Fixing the 3 needed fields takes this to 89%.</div><button type="button" class="btn pri">Fix all</button></div>
+    </div></div>
+  </article>
+  </section>
+
+  <h2>Want These in Your Org?</h2>
+  <p>Productivity Advisors builds these components to fit your stages, products and data model, with tests and admin-editable settings. Most teams start with the pipeline pair: My Pipeline Changes for the weekly view and the Deal Health Scorecard for each deal. Reach out at <strong>greg@productivityadvisors.com</strong></p>
+
+  <p class="footnote">Productivity Advisors &middot; November 2026 &middot; Previews are design mockups with sample data. Salesforce, Sales Cloud and Lightning are trademarks of Salesforce, Inc.</p>
+
+</div>
+</body>
+</html>

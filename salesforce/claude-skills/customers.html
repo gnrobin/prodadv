@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customers &amp; Expansion · Productivity Advisors</title>
+<meta name="description" content="Know each account, watch its health, protect the renewal and find the next sale.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="top"><div class="wrap"><a href="../../index.html"><img src="../../assets/pa-wordmark.png" alt="Productivity Advisors"></a><nav><a href="../../practice/index.html">Practice</a><a href="../../salesforce/index.html" class=on>Salesforce</a><a href="../../research/index.html">Research</a><a href="../../ventures/index.html">Ventures</a><a href="../../skills/index.html">Skills</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="../../index.html">Home</a> / <a href="../index.html">Salesforce</a> / <a href="index.html">Claude Sales Skills</a> / Customers &amp; Expansion</div>
+<div class="hero"><h1>Customers &amp; Expansion</h1><p class="lede">Know each account, watch its health, protect the renewal and find the next sale.</p><div class="toc"><a href="#account-context">Account Context</a><a href="#account-plan">Account Plan</a><a href="#customer-health">Customer Health</a><a href="#renewal-radar">Renewal Radar</a><a href="#expansion-whitespace">Expansion Whitespace</a><a href="#customer-voice">Customer Voice</a></div></div>
+<section class="skill" id="account-context">
+<div class="head"><h3>Account Context</h3><code>sales:account-context</code></div>
+<p class="one">360° view of a customer from CRM, email, docs, transcripts and chat.</p><p>Pulls the core record, recent email threads, docs and call transcripts, and internal chat, then synthesizes one brief so you can get up to speed on an account in a minute.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Tell me about Wayne Corp</li><li>Catch me up on Contoso</li><li>What&#x27;s going on with Initech?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Account</span><span>Opportunity</span><span>Contact</span><span>Case</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Email</span><span>Docs</span><span>Call transcripts</span><span>Chat</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Wayne Corp — customer since 2024<i>DEMO DATA</i></div><table><tr><td>ARR</td><td>$240K · renews Mar 1</td></tr><tr><td>Recent</td><td>Support escalation closed last week</td></tr><tr><td>Sentiment</td><td>Positive with Ops, cooler with IT</td></tr><tr><td>Open</td><td>Expansion opp in Stage 2</td></tr></table></div>
+</div></div></section><section class="skill" id="account-plan">
+<div class="head"><h3>Account Plan</h3><code>sales:account-plan</code></div>
+<p class="one">Strategic plan: current state, goals, stakeholders, opportunities and risks.</p><p>Gathers the account picture, drafts a plan with goals, stakeholder coverage, an opportunity map, risks and actions, writes it to a doc and syncs key fields to Salesforce.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Build an account plan for Wayne Corp</li><li>Update the Contoso plan</li><li>Account planning before QBR</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Account</span><span>Opportunity</span><span>Contact</span></div>
+<h5>Writes</h5><div class="tags w"><span>Doc</span><span>Account (plan fields)</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Docs</span><span>Email &amp; calendar</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Plan — Wayne Corp FY27<i>DEMO DATA</i></div><table><tr><td>Goal</td><td>$240K → $400K ARR</td></tr><tr><td>Plays</td><td>Add Finance team · 2nd region</td></tr><tr><td>Risk</td><td>IT sponsor unengaged</td></tr><tr><td>Next</td><td>Exec dinner in January</td></tr></table></div>
+</div></div></section><section class="skill" id="customer-health">
+<div class="head"><h3>Customer Health</h3><code>sales:customer-health</code></div>
+<p class="one">Health check and QBR prep: engagement, risk signals and value delivered.</p><p>Pulls usage, support, engagement and relationship signals, scores health with the reasons behind it, and builds a QBR agenda that&#x27;s worth the customer&#x27;s time.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>How healthy is Wayne Corp?</li><li>Prep the Contoso QBR</li><li>Are we at risk with Initech?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Account</span><span>Case</span><span>Task / Event</span><span>Opportunity</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Email &amp; calendar</span><span>Call transcripts</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Wayne Corp — health 72 / 100<i>DEMO DATA</i></div><table><tr><td>Engagement</td><td>Steady, 2 meetings / month</td></tr><tr><td>Risk</td><td>3 P2 cases in 60 days</td></tr><tr><td>Value</td><td>Admin time down 30%</td></tr><tr><td>QBR</td><td>Lead with value, then the roadmap</td></tr></table></div>
+</div></div></section><section class="skill" id="renewal-radar">
+<div class="head"><h3>Renewal Radar</h3><code>sales:renewal-radar</code></div>
+<p class="one">Upcoming renewals with timing, risk and uplift, plus renewal opportunity records.</p><p>Pulls the renewal calendar, scores each renewal for risk and uplift potential, and flags missing renewal opportunities so nothing comes due unnoticed.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>What renewals are coming up?</li><li>Is Wayne Corp going to renew?</li><li>Which renewals are at risk?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Contract</span><span>Opportunity (renewal)</span><span>Account</span></div>
+<h5>Writes</h5><div class="tags w"><span>Renewal opportunity (when missing)</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Next 120 days — 9 renewals<i>DEMO DATA</i></div><table><tr><td>At risk</td><td>2 · $310K</td></tr><tr><td>Uplift candidates</td><td>3 · +$85K</td></tr><tr><td>Missing renewal opp</td><td>1</td></tr><tr><td>First due</td><td>Wayne Corp · Mar 1</td></tr></table></div>
+</div></div></section><section class="skill" id="expansion-whitespace">
+<div class="head"><h3>Expansion Whitespace</h3><code>sales:expansion-whitespace</code></div>
+<p class="one">What a customer owns vs. what they could own, with evidence for each play.</p><p>Establishes what the account has bought, maps the whitespace by product and team, ranks the plays by evidence and creates the open opportunities you approve.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>What&#x27;s the whitespace at Wayne Corp?</li><li>Where can I expand Contoso?</li><li>Upsell opportunities in my book</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Account</span><span>Opportunity</span><span>OpportunityLineItem</span><span>Product2</span></div>
+<h5>Writes</h5><div class="tags w"><span>Opportunity (new expansion opps)</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Call transcripts</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Wayne Corp whitespace<i>DEMO DATA</i></div><table><tr><td>Owns</td><td>Sales Hub · 120 seats</td></tr><tr><td>Play 1</td><td>Finance module · asked on last call</td></tr><tr><td>Play 2</td><td>EMEA region · 60 seats</td></tr><tr><td>Est. value</td><td>+$160K ARR</td></tr></table></div>
+</div></div></section><section class="skill" id="customer-voice">
+<div class="head"><h3>Customer Voice</h3><code>sales:customer-voice</code></div>
+<p class="one">Direct, attributed customer quotes on a topic across calls and email.</p><p>Scopes the topic, gathers sources, and extracts real quotes with who said them and when. It never paraphrases or invents. Useful for product feedback, objections and case studies.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>What are customers saying about onboarding?</li><li>Pull quotes on pricing</li><li>Voice of customer on reporting</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Call transcripts</span><span>Email</span><span>Account / Contact (attribution)</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>Call transcripts</span><span>Email</span><span>CRM</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Topic — onboarding<i>DEMO DATA</i></div><table><tr><td>Quotes found</td><td>23 from 14 accounts</td></tr><tr><td>Theme 1</td><td>Setup faster than expected (9)</td></tr><tr><td>Theme 2</td><td>Want admin training (6)</td></tr><tr><td>Sample</td><td>Ops lead at a demo customer, Nov 4</td></tr></table></div>
+</div></div></section><div class="pager"><a href="pipeline-forecast.html">← Pipeline &amp; Forecast</a><a href="daily-rhythm.html">Daily Rhythm &amp; Admin →</a></div></main>
+<div class="wrap"><footer>Productivity Advisors · Greg Robin · <a href="https://productivityadvisors.com">productivityadvisors.com</a> · Built with Claude</footer></div>
+</body></html>

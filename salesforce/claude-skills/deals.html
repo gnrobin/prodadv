@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Working Deals · Productivity Advisors</title>
+<meta name="description" content="Prepare for calls, capture what happened, find the gaps and build the path to signature.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body>
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="top"><div class="wrap"><a href="../../index.html"><img src="../../assets/pa-wordmark.png" alt="Productivity Advisors"></a><nav><a href="../../practice/index.html">Practice</a><a href="../../salesforce/index.html" class=on>Salesforce</a><a href="../../research/index.html">Research</a><a href="../../ventures/index.html">Ventures</a><a href="../../skills/index.html">Skills</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="../../index.html">Home</a> / <a href="../index.html">Salesforce</a> / <a href="index.html">Claude Sales Skills</a> / Working Deals</div>
+<div class="hero"><h1>Working Deals</h1><p class="lede">Prepare for calls, capture what happened, find the gaps and build the path to signature.</p><div class="toc"><a href="#call-prep">Call Prep</a><a href="#call-summary">Call Summary</a><a href="#deal-review">Deal Review</a><a href="#deal-advance-gap">Deal Advance Gap</a><a href="#close-plan">Close Plan</a><a href="#handle-objection">Handle Objection</a><a href="#competitive-intelligence">Competitive Intelligence</a><a href="#create-an-asset">Create an Asset</a></div></div>
+<section class="skill" id="call-prep">
+<div class="head"><h3>Call Prep</h3><code>sales:call-prep</code></div>
+<p class="one">Pre-call brief: attendees, history, prior calls and discovery questions.</p><p>Resolves the meeting from your calendar, profiles each attendee, pulls account history and what was said on prior calls, and suggests a call plan with discovery questions.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Prep me for my 2pm with Contoso</li><li>Get me ready for the Fabrikam demo</li><li>What do I need to know before my next call?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Event</span><span>Account</span><span>Contact</span><span>Opportunity</span><span>Call transcripts</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Calendar</span><span>Call transcripts</span><span>Web search</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Brief — Contoso, Tue 2:00 PM<i>DEMO DATA</i></div><table><tr><td>Attendees</td><td>3 · one new (Head of Finance)</td></tr><tr><td>Last call</td><td>Pricing concern on seat count</td></tr><tr><td>Open opp</td><td>Stage 3 · $96K · close Dec 15</td></tr><tr><td>Ask</td><td>Confirm decision process and timeline</td></tr></table></div>
+</div></div></section><section class="skill" id="call-summary">
+<div class="head"><h3>Call Summary</h3><code>sales:call-summary</code></div>
+<p class="one">Turns a transcript or notes into a follow-up email, internal recap and CRM updates.</p><p>Extracts decisions, objections and next steps from the call, drafts the customer follow-up and the internal summary, then proposes CRM updates. You approve, it applies them and verifies.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Summarize my call with Contoso</li><li>Process this transcript</li><li>Write the recap</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Call transcript</span><span>Opportunity</span><span>Contact</span></div>
+<h5>Writes</h5><div class="tags w"><span>Opportunity (next step, stage)</span><span>Task</span><span>Email draft</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Call transcripts</span><span>Email</span><span>Chat</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Proposed CRM updates<i>DEMO DATA</i></div><table><tr><td>Next step</td><td>Security review by Dec 2</td></tr><tr><td>Stage</td><td>3 → 4 (Proposal)</td></tr><tr><td>New contact</td><td>Head of Finance added</td></tr><tr><td>Status</td><td>Waiting for your OK</td></tr></table></div>
+</div></div></section><section class="skill" id="deal-review">
+<div class="head"><h3>Deal Review</h3><code>sales:deal-review</code></div>
+<p class="one">Deep dive on one opportunity with a signal-adjusted health score.</p><p>Gathers activity, contacts and call signals, checks qualification gaps, adjusts the win probability for what the evidence shows, and checks whether the stage is real.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Review the Fabrikam deal</li><li>Is the Contoso opp going to close?</li><li>What&#x27;s the risk on this deal?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span><span>OpportunityHistory</span><span>Task / Event</span><span>OpportunityContactRole</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Call transcripts</span><span>Email</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Fabrikam — health 58 / 100<i>DEMO DATA</i></div><table><tr><td>CRM probability</td><td>60%</td></tr><tr><td>Signal-adjusted</td><td>40%</td></tr><tr><td>Gap</td><td>No economic buyer engaged</td></tr><tr><td>Stage check</td><td>Says Proposal; evidence says Discovery</td></tr></table></div>
+</div></div></section><section class="skill" id="deal-advance-gap">
+<div class="head"><h3>Deal Advance Gap</h3><code>sales:deal-advance-gap</code></div>
+<p class="one">Exactly what&#x27;s missing to move a deal to the next stage, with who and when.</p><p>Reads the deal state, maps it against your stage exit criteria, and sequences the path forward with owners and dates. It reads only; changes are handed to Update Opportunity.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>What&#x27;s missing to advance Contoso?</li><li>Why is this deal stuck?</li><li>What&#x27;s between Fabrikam and a close?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span><span>Stage definitions</span><span>Task / Event</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Email &amp; calendar</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Contoso — Stage 3 → 4<i>DEMO DATA</i></div><table><tr><td>Missing</td><td>Mutual action plan · pricing approval</td></tr><tr><td>Who</td><td>You · Sales Ops</td></tr><tr><td>By</td><td>Dec 1</td></tr><tr><td>Then</td><td>Proposal stage is earned</td></tr></table></div>
+</div></div></section><section class="skill" id="close-plan">
+<div class="head"><h3>Close Plan</h3><code>sales:close-plan</code></div>
+<p class="one">Business case plus a dated mutual action plan to signature.</p><p>Drafts the why-buy and why-now story with ROI framing, then a step-by-step mutual action plan shared with the buyer, and writes key dates back to the opportunity.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Build a close plan for Contoso</li><li>Mutual action plan for Fabrikam</li><li>What&#x27;s the path to signature?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity</span><span>Account</span><span>Contact</span></div>
+<h5>Writes</h5><div class="tags w"><span>Opportunity (close plan fields)</span><span>Doc</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Docs</span><span>Call transcripts</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Mutual action plan — Contoso<i>DEMO DATA</i></div><table><tr><td>Dec 2</td><td>Security review complete</td></tr><tr><td>Dec 6</td><td>Legal redlines returned</td></tr><tr><td>Dec 12</td><td>CFO approval</td></tr><tr><td>Dec 15</td><td>Signature</td></tr></table></div>
+</div></div></section><section class="skill" id="handle-objection">
+<div class="head"><h3>Handle Objection</h3><code>sales:handle-objection</code></div>
+<p class="one">Works a live objection using your own win/loss history and customer quotes.</p><p>Classifies what is really being said (price, timing, risk, competitor), pulls evidence from your won deals and customer calls, and builds a response with proof points.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>They said we&#x27;re too expensive</li><li>How do I respond to &#x27;we&#x27;ll build it ourselves&#x27;?</li><li>A competitor is in the deal</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity (closed won/lost)</span><span>Call transcripts</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Call transcripts</span><span>Email</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Objection — &#x27;Too expensive&#x27;<i>DEMO DATA</i></div><table><tr><td>Really means</td><td>Value not tied to their metric</td></tr><tr><td>Proof</td><td>3 similar wins cut admin time 30%</td></tr><tr><td>Response</td><td>Reframe on cost per rep per month</td></tr><tr><td>Avoid</td><td>Discounting before the CFO call</td></tr></table></div>
+</div></div></section><section class="skill" id="competitive-intelligence">
+<div class="head"><h3>Competitive Intelligence</h3><code>sales:competitive-intelligence</code></div>
+<p class="one">In-deal plays against a competitor, plus battlecards and win/loss patterns.</p><p>Two modes: an in-deal play for beating a named competitor in one opportunity, or a book-wide view of competitor mentions, win/loss rates and refreshed battlecards, which can run weekly.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>How do we beat Globex in the Contoso deal?</li><li>Battlecard for Globex</li><li>Where are we losing to Globex?</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Opportunity (competitor fields)</span><span>Call transcripts</span><span>Email</span></div>
+<h5>Writes</h5><div class="tags w"><span class="none">Read-only — nothing written</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Call transcripts</span><span>Web search</span><span>Competitive intelligence (optional)</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">Globex — last 2 quarters<i>DEMO DATA</i></div><table><tr><td>Head-to-head</td><td>11 deals · won 6</td></tr><tr><td>We win on</td><td>Time to value</td></tr><tr><td>We lose on</td><td>Bundled pricing</td></tr><tr><td>Play</td><td>Lead with a 30-day pilot</td></tr></table></div>
+</div></div></section><section class="skill" id="create-an-asset">
+<div class="head"><h3>Create an Asset</h3><code>sales:create-an-asset</code></div>
+<p class="one">Builds a deck, one-pager or leave-behind from real account data.</p><p>Picks the shape and audience, gathers content from account data, call notes and approved materials, renders it and runs a quality pass. It never makes up numbers.</p>
+<div class="body"><div>
+<h5>Ask it like this</h5><ul class="prompts"><li>Make a one-pager for Contoso</li><li>Leave-behind for the Fabrikam CFO</li><li>Create an asset for this prospect</li></ul>
+<h5>Reads from Salesforce &amp; tools</h5><div class="tags "><span>Account</span><span>Opportunity</span><span>Call notes</span><span>Approved content</span></div>
+<h5>Writes</h5><div class="tags w"><span>Doc / deck</span></div>
+<h5>Uses</h5><div class="tags "><span>CRM</span><span>Docs</span><span>Call transcripts</span></div>
+</div><div><h5>Example output</h5>
+<div class="sample"><div class="st">One-pager — Contoso<i>DEMO DATA</i></div><table><tr><td>Audience</td><td>CFO</td></tr><tr><td>Sections</td><td>Problem · Plan · ROI · Timeline</td></tr><tr><td>Numbers</td><td>All from their own discovery call</td></tr><tr><td>Format</td><td>Print-ready, 1 page</td></tr></table></div>
+</div></div></section><div class="pager"><a href="prospecting.html">← Prospecting &amp; Lead Flow</a><a href="pipeline-forecast.html">Pipeline &amp; Forecast →</a></div></main>
+<div class="wrap"><footer>Productivity Advisors · Greg Robin · <a href="https://productivityadvisors.com">productivityadvisors.com</a> · Built with Claude</footer></div>
+</body></html>
