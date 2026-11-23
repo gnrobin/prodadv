@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snowflake (NYSE: SNOW) Tearsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2545; --navy-2:#13315C; --accent:#1B8FC0; --accent-soft:#E6F3F9;
+  --ink:#1B2430; --muted:#5A6573; --line:#DCE2EA; --zebra:#F5F7FA; --page:#FFFFFF;
+  --pos:#1F7A4D; --neg:#B23A3A;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#E6EBF2; --muted:#A7B2C0; --line:#2C3A4D; --zebra:#16202D; --page:#0E1621;
+    --accent-soft:#12303F; --navy-2:#9FC3E8;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#E6EBF2; --muted:#A7B2C0; --line:#2C3A4D; --zebra:#16202D; --page:#0E1621;
+  --accent-soft:#12303F; --navy-2:#9FC3E8;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"Google Sans",Arial,Helvetica,sans-serif;font-size:15.5px;line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.band{background:var(--navy);color:#fff;padding:28px 0 24px}
+.wrap{max-width:980px;margin:0 auto;padding:0 28px}
+.band h1{margin:0 0 4px;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.band .sub{font-size:17px;color:#C9D6E8;margin:0 0 14px}
+.band .meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:#C9D6E8}
+.band .meta strong{color:#fff;font-weight:500}
+main{padding:22px 0 40px}
+h2{color:var(--navy);font-size:21px;margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--navy);font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:var(--navy-2);border-color:var(--navy-2)}}
+:root[data-theme="dark"] h2{color:var(--navy-2);border-color:var(--navy-2)}
+h3{font-size:16px;margin:0 0 6px;color:var(--ink);font-weight:700}
+p{margin:0 0 10px}
+.note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;margin:0 0 10px;border-radius:0 4px 4px 0}
+.note strong{color:var(--ink)}
+.lede{font-size:16.5px;line-height:1.6}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 4px}
+.kpi{border:1px solid var(--line);border-top:3px solid var(--accent);padding:12px 14px;border-radius:4px;break-inside:avoid}
+.kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line);border-radius:4px;padding:14px 16px;break-inside:avoid}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:0 0 6px}
+.swot .box h3{padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.swot .s h3,.swot .o h3{color:var(--pos)}
+.swot .w h3,.swot .t h3{color:var(--neg)}
+.tbl{overflow-x:auto;margin:8px 0 14px;break-inside:avoid}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:500;padding:9px 11px;font-size:13.5px;vertical-align:bottom}
+td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.k{font-weight:500}
+tr.hl td{background:var(--accent-soft)!important}
+sup{font-size:10.5px;line-height:0}
+sup a{text-decoration:none;font-weight:500}
+.dev{list-style:none;margin:0;padding:0}
+.dev li{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.dev .d{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;font-weight:500}
+.risks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.src{padding-left:22px;font-size:13.5px}
+.src li{margin:0 0 6px;word-break:break-word}
+.disc{margin-top:26px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .grid2,.risks{grid-template-columns:1fr}
+  .dev li{grid-template-columns:1fr;gap:2px}
+  .band h1{font-size:25px}
+  .wrap{padding:0 18px}
+}
+@media (max-width:420px){.kpis{grid-template-columns:1fr}}
+@page{size:letter portrait;margin:0.5in}
+@media print{
+  :root{--ink:#1B2430;--muted:#5A6573;--line:#DCE2EA;--zebra:#F5F7FA;--page:#fff;--accent-soft:#E6F3F9;padding:0}
+  body{font-size:11pt;background:#fff}
+  .band{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:16px 0}
+  th,.kpi,tr.hl td,tbody tr:nth-child(even) td,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2{color:#0B2545;border-color:#0B2545;break-after:avoid;margin-top:22px}
+  .tbl,.box,.kpi,table,tr,.dev li{break-inside:avoid;page-break-inside:avoid}
+  .wrap{max-width:none;padding:0}
+  a{color:#0B2545}
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Equity Research Tearsheet</h1>
+    <p class="sub">Snowflake Inc. (NYSE: SNOW) — AI Data Cloud</p>
+    <div class="meta">
+      <span>As of <strong>September 24, 2026</strong></span>
+      <span>Latest reported period: <strong>Q2 FY27 (ended Jul 31, 2026)</strong></span>
+      <span>Prepared with AI-assisted research</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<p class="note"><strong>Assumptions.</strong> Snowflake's fiscal year ends January 31, so "FY27" is the year ending Jan 31, 2027. Market data are intraday on Sep 24, 2026. Enterprise value and valuation multiples are estimates derived by the author from reported balance-sheet data (see footnotes). No documents were attached, so there were no document-versus-public conflicts to reconcile. Competitor figures for private or segment-level businesses are shown as reported or marked "Not disclosed." To cover filings, market data and competitors, 11 sources were used, slightly above the requested 5–8.</p>
+
+<h2>1. Executive summary</h2>
+<p class="lede">Snowflake sells a consumption-priced cloud data platform (warehousing, data engineering, sharing and now AI agents) to large enterprises across AWS, Azure and Google Cloud. Growth is re-accelerating: Q2 FY27 product revenue rose 37% to $1.49B, the third straight quarter of acceleration, and management raised FY27 product revenue guidance to $6.07B (+36%) while lifting non-GAAP operating margin to 14.5%.<sup><a href="#s1">1</a></sup> The core question is whether AI agents (CoWork, CoCo) create durable, margin-accretive consumption fast enough to hold share against a larger, faster-growing Databricks and hyperscaler bundles, at roughly 21x EV/TTM revenue (est.) and with GAAP losses still driven by stock compensation.<sup><a href="#s7">7</a>,<a href="#fn-ev">†</a></sup></p>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">$1.49B</div><div class="l">Q2 FY27 product revenue, +37% YoY<sup><a href="#s1">1</a></sup></div></div>
+  <div class="kpi"><div class="v">126%</div><div class="l">Net revenue retention, Jul 31, 2026<sup><a href="#s1">1</a></sup></div></div>
+  <div class="kpi"><div class="v">15.3%</div><div class="l">Non-GAAP operating margin, Q2 FY27 (GAAP: −17.0%)<sup><a href="#s1">1</a></sup></div></div>
+  <div class="kpi"><div class="v">$118.0B</div><div class="l">Market cap at $334.81, Sep 24, 2026<sup><a href="#s8">8</a></sup></div></div>
+</div>
+
+<h2>2. Company overview</h2>
+<div class="tbl"><table>
+<thead><tr><th style="width:32%">Item</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td class="k">Founded</td><td>2012 (San Mateo, CA)<sup><a href="#s2">2</a></sup></td></tr>
+<tr><td class="k">Headquarters</td><td>Menlo Park, CA (principal office on current press releases; previously "no-headquarters" with Bozeman, MT as principal executive office)<sup><a href="#s1">1</a>,<a href="#s5">5</a></sup></td></tr>
+<tr><td class="k">Employees</td><td>9,060 across 36 countries (as of Jan 31, 2026)<sup><a href="#s2">2</a></sup></td></tr>
+<tr><td class="k">Listing</td><td>Public, NYSE: SNOW (IPO September 2020)</td></tr>
+<tr><td class="k">Market cap / EV</td><td>$118.0B market cap (Sep 24, 2026)<sup><a href="#s8">8</a></sup>; ~$116.0B EV (est.)<sup><a href="#fn-ev">†</a></sup></td></tr>
+<tr><td class="k">Customers</td><td>More than 14,500 total; 828 with trailing-12-month product revenue &gt;$1M; 829 Forbes Global 2000 (Q2 FY27)<sup><a href="#s1">1</a></sup></td></tr>
+<tr><td class="k">CEO</td><td>Sridhar Ramaswamy (CEO since Feb 2024; formerly co-founder of Neeva, ex-Google)</td></tr>
+<tr><td class="k">Key executives</td><td>Brian Robins, CFO<sup><a href="#s1">1</a></sup>; Jonathan Beaulier, CRO (effective Mar 31, 2026, replacing Mike Gannon)<sup><a href="#s5">5</a></sup></td></tr>
+</tbody></table></div>
+
+<h2>3. Products and services</h2>
+<div class="grid2">
+  <div class="box">
+    <h3>Core offerings</h3>
+    <ul>
+      <li><strong>AI Data Cloud platform:</strong> elastic compute and storage for analytics, data engineering (Openflow, Dynamic Tables), collaboration (data sharing, Marketplace) and applications, billed on consumption. Product revenue is ~96% of total.<sup><a href="#s1">1</a></sup></li>
+      <li><strong>Open lakehouse:</strong> Apache Iceberg v3 support and Horizon Catalog governance so customers can query data in open formats.<sup><a href="#s6">6</a></sup></li>
+      <li><strong>Adjacencies via M&amp;A:</strong> AI observability (Observe, closed Feb 2, 2026, ~$596M) and enterprise MCP connectivity for agents (Natoma, closed Jun 3, 2026, ~$128M).<sup><a href="#s3">3</a></sup></li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Notable AI capabilities</h3>
+    <ul>
+      <li><strong>CoCo</strong> (formerly Cortex Code): coding agent for data engineers; launched Feb 2026 and described as the fastest-growing product in company history.<sup><a href="#s6">6</a></sup> 9,100+ accounts in Q2 FY27, adding 2,000+ in the quarter.<sup><a href="#s1">1</a></sup></li>
+      <li><strong>CoWork</strong> (formerly Snowflake Intelligence): natural-language agent for business users over governed data; 5,800 accounts in Q2 FY27.<sup><a href="#s1">1</a></sup></li>
+      <li><strong>Cortex Sense and Cortex AI Gateway:</strong> business-context layer and a gateway that lets agents act across tools, built on Natoma.<sup><a href="#s1">1</a></sup></li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Target customers and segments</h3>
+    <p>Large enterprises and regulated industries (financial services, healthcare, public sector), plus digital natives. Growth is weighted to expansion of large accounts: 828 customers spend &gt;$1M annually, up 27% YoY.<sup><a href="#s1">1</a></sup> AWS Marketplace is a major channel, with more than $2B of Snowflake sales in calendar 2025.<sup><a href="#s4">4</a></sup></p>
+  </div>
+  <div class="box">
+    <h3>Key differentiators</h3>
+    <p>Fully managed, low-administration service; cross-cloud and cross-region availability on all three hyperscalers; secure data sharing and Marketplace network effects; and governance (Horizon, AI Agent Identity) positioned as the trust layer for enterprise agents.<sup><a href="#s6">6</a></sup> Product velocity is high: 330+ capabilities reached general availability in H1 FY27, up 35% YoY.<sup><a href="#s1">1</a></sup></p>
+  </div>
+</div>
+
+<h2>4. Financial snapshot</h2>
+<div class="tbl"><table>
+<thead><tr><th>Metric</th><th>Period</th><th class="n">Value</th><th class="n">Prior-year / comparison</th></tr></thead>
+<tbody>
+<tr><td class="k">Total revenue ($M)</td><td>Q2 FY27 (3 mo. to Jul 31, 2026)</td><td class="n">1,546.8</td><td class="n">1,145.0 (+35%)<sup><a href="#s1">1</a></sup></td></tr>
+<tr class="hl"><td class="k">Product revenue ($M)</td><td>Q2 FY27</td><td class="n">1,491.9</td><td class="n">1,090.5 (+37%)<sup><a href="#s1">1</a></sup></td></tr>
+<tr><td class="k">Total revenue ($M)</td><td>H1 FY27 (6 mo. to Jul 31, 2026)</td><td class="n">2,937.7</td><td class="n">2,187.0 (+34%)<sup><a href="#s1">1</a></sup></td></tr>
+<tr><td class="k">Total revenue, TTM ($M) (est.)</td><td>4 quarters to Jul 31, 2026</td><td class="n">~5,435</td><td class="n">n/a<sup><a href="#fn-ttm">‡</a></sup></td></tr>
+<tr><td class="k">Total revenue ($B)</td><td>FY26 (year to Jan 31, 2026)</td><td class="n">4.68</td><td class="n">+29%<sup><a href="#s2">2</a></sup></td></tr>
+<tr><td class="k">GAAP gross margin</td><td>Q2 FY27</td><td class="n">67%</td><td class="n">68%<sup><a href="#s1">1</a></sup></td></tr>
+<tr><td class="k">Non-GAAP product gross margin</td><td>Q2 FY27</td><td class="n">74.7%</td><td class="n">76%<sup><a href="#s1">1</a></sup></td></tr>
+<tr><td class="k">GAAP operating margin</td><td>Q2 FY27</td><td class="n">(17.0%)</td><td class="n">(30%)<sup><a href="#s1">1</a></sup></td></tr>
+<tr class="hl"><td class="k">Non-GAAP operating margin</td><td>Q2 FY27</td><td class="n">15.3%</td><td class="n">11%<sup><a href="#s1">1</a></sup></td></tr>
+<tr><td class="k">GAAP net loss ($M)</td><td>Q2 FY27</td><td class="n">(191.7)</td><td class="n">(297.9)<sup><a href="#s1">1</a></sup></td></tr>
+<tr><td class="k">GAAP net loss ($B)</td><td>FY26</td><td class="n">(1.33)</td><td class="n">n/a<sup><a href="#s2">2</a></sup></td></tr>
+<tr><td class="k">Stock-based comp. charges, % of revenue</td><td>Q2 FY27</td><td class="n">29%</td><td class="n">39%<sup><a href="#s1">1</a></sup></td></tr>
+<tr><td class="k">Free cash flow margin / adjusted</td><td>Q2 FY27 · H1 FY27</td><td class="n">5% / 6% · 11% / 12%</td><td class="n">5% / 6% · 11% / 13%<sup><a href="#s1">1</a></sup></td></tr>
+<tr class="hl"><td class="k">Net revenue retention</td><td>As of Jul 31, 2026</td><td class="n">126%</td><td class="n">125% (Jul 31, 2025)<sup><a href="#s1">1</a></sup></td></tr>
+<tr><td class="k">Remaining perf. obligations ($B)</td><td>As of Jul 31, 2026</td><td class="n">9.00</td><td class="n">+30% YoY; 9.21 (Apr 30, 2026); 9.77 (Jan 31, 2026)<sup><a href="#s1">1</a>,<a href="#s9">9</a>,<a href="#s10">10</a></sup></td></tr>
+<tr><td class="k">Cash + investments ($B)</td><td>As of Jul 31, 2026</td><td class="n">4.33</td><td class="n">Convertible notes 2.28 (carrying)<sup><a href="#s1">1</a></sup></td></tr>
+<tr class="hl"><td class="k">Market capitalization ($B)</td><td>Sep 24, 2026 ($334.81/share)</td><td class="n">118.0</td><td class="n">52-wk range $118.30–$384.56<sup><a href="#s8">8</a></sup></td></tr>
+<tr><td class="k">Enterprise value ($B) (est.)</td><td>Sep 24, 2026</td><td class="n">~116.0</td><td class="n">n/a<sup><a href="#fn-ev">†</a></sup></td></tr>
+<tr><td class="k">EV / TTM revenue (est.)</td><td>Sep 24, 2026</td><td class="n">~21.3x</td><td class="n">n/a<sup><a href="#fn-ev">†</a></sup></td></tr>
+<tr><td class="k">EV / FY27 guided product revenue (est.)</td><td>Sep 24, 2026</td><td class="n">~19.1x</td><td class="n">n/a<sup><a href="#fn-ev">†</a></sup></td></tr>
+</tbody></table></div>
+
+<div class="grid2">
+  <div class="box">
+    <h3>FY27 guidance (raised Sep 2, 2026)</h3>
+    <p>Product revenue $6,070M (+36%), up from $5,840M (+31%). Non-GAAP product gross margin 74.0%; non-GAAP operating margin 14.5% (from 13.5%); adjusted FCF margin 23.0%.<sup><a href="#s1">1</a></sup></p>
+  </div>
+  <div class="box">
+    <h3>Q3 FY27 guidance</h3>
+    <p>Product revenue $1,588–1,593M (+37–38%); non-GAAP operating margin 15.5%.<sup><a href="#s1">1</a></sup> Growth path: Q4 FY26 +30%, Q1 FY27 +34%, Q2 FY27 +37%.<sup><a href="#s10">10</a>,<a href="#s9">9</a>,<a href="#s1">1</a></sup></p>
+  </div>
+</div>
+<p class="note"><strong>Watch item.</strong> RPO growth slowed from +42% (Jan 31, 2026) to +30% (Jul 31, 2026) and fell sequentially in both FY27 quarters, even as product revenue accelerated. That can reflect shorter contract durations and consumption running ahead of commitments; Snowflake itself flags shortened contract durations as a risk factor.<sup><a href="#s1">1</a></sup></p>
+
+<h2>5. SWOT</h2>
+<div class="grid2 swot">
+  <div class="box s"><h3>Strengths</h3><ul>
+    <li>Growth re-accelerating at scale: three straight quarters of faster product growth, 37% in Q2 FY27.<sup><a href="#s1">1</a></sup></li>
+    <li>Sticky, expanding base: 126% NRR, 828 $1M+ customers (+27%), 692 net new customers in Q2.<sup><a href="#s1">1</a></sup></li>
+    <li>Operating leverage: non-GAAP operating margin up to 15.3% from 11%.<sup><a href="#s1">1</a></sup></li>
+    <li>Fast AI attach: CoCo at 9,100+ accounts within about six months of launch.<sup><a href="#s1">1</a>,<a href="#s6">6</a></sup></li>
+  </ul></div>
+  <div class="box w"><h3>Weaknesses</h3><ul>
+    <li>Still GAAP-unprofitable (−17% operating margin); stock-comp charges equal ~29% of revenue.<sup><a href="#s1">1</a></sup></li>
+    <li>Product gross margin easing (74.7% vs. 76%; 74% FY27 guide) as AI compute and acquired intangibles grow.<sup><a href="#s1">1</a></sup></li>
+    <li>RPO decelerating and down sequentially, reducing forward visibility.<sup><a href="#s1">1</a>,<a href="#s10">10</a></sup></li>
+    <li>Professional services run at a negative gross margin.<sup><a href="#s1">1</a></sup></li>
+  </ul></div>
+  <div class="box o"><h3>Opportunities</h3><ul>
+    <li>CoWork extends the user base from SQL practitioners to business users, a new consumption vector.<sup><a href="#s6">6</a></sup></li>
+    <li>Agent governance and connectivity (Natoma, AI Agent Identity) as a control point for enterprise AI.<sup><a href="#s3">3</a>,<a href="#s6">6</a></sup></li>
+    <li>Observability via Observe opens a large adjacent telemetry market.<sup><a href="#s2">2</a></sup></li>
+    <li>AWS collaboration: joint go-to-market, migrations and 10 new regions including sovereign cloud.<sup><a href="#s4">4</a></sup></li>
+  </ul></div>
+  <div class="box t"><h3>Threats</h3><ul>
+    <li>Databricks now reports a larger run-rate (&gt;$7B) growing &gt;80%, with a $190B private valuation to fund M&amp;A.<sup><a href="#s7">7</a></sup></li>
+    <li>AI model vendors moving into data analysis triggered software sell-offs in early 2026.<sup><a href="#s11">11</a></sup></li>
+    <li>Open table formats (Iceberg) lower storage lock-in and ease workload portability.</li>
+    <li>Hyperscaler bundling (BigQuery, Fabric, Redshift) with committed cloud spend.</li>
+  </ul></div>
+</div>
+
+<h2>6. Competitive positioning</h2>
+<div class="tbl"><table>
+<thead><tr><th>Competitor</th><th>Positioning</th><th>Target segment</th><th>Scale (period)</th></tr></thead>
+<tbody>
+<tr><td class="k">Databricks (private)</td><td>Lakehouse on open formats; data engineering, ML/AI and SQL warehousing; Lakebase (Postgres) for agents</td><td>Enterprises with heavy engineering / ML workloads; moving into BI and warehousing</td><td>&gt;$7B revenue run-rate, &gt;80% YoY (Q2 2026); $190B valuation (Aug 2026)<sup><a href="#s7">7</a></sup></td></tr>
+<tr><td class="k">Google BigQuery (Alphabet)</td><td>Serverless warehouse integrated with Google Cloud and Gemini</td><td>GCP-centric enterprises, marketing / ad-tech analytics</td><td>Not disclosed separately</td></tr>
+<tr><td class="k">Microsoft Fabric (Microsoft)</td><td>Unified SaaS analytics tied to Power BI, OneLake and Microsoft 365</td><td>Microsoft-standardized enterprises, BI-led buyers</td><td>Not disclosed separately</td></tr>
+<tr><td class="k">Amazon Redshift (AWS)</td><td>Native AWS warehouse; AWS is also Snowflake's largest infrastructure partner and a major sales channel</td><td>AWS-native, cost-focused workloads</td><td>Not disclosed separately</td></tr>
+<tr><td class="k">Frontier AI model vendors</td><td>Agents that analyze data directly; also supplied as models inside Snowflake Cortex</td><td>Knowledge workers and analysts</td><td>n/a (not comparable)</td></tr>
+</tbody></table></div>
+<p><strong>Where Snowflake wins.</strong> Buyers who want a fully managed, governed platform with minimal tuning, running across more than one cloud, and who value secure data sharing and a single governance layer for agents. Its large-customer metrics (828 $1M+ accounts, 829 of the Forbes Global 2000) show depth in the enterprise.<sup><a href="#s1">1</a></sup></p>
+<p><strong>Where it loses.</strong> Engineering-heavy and ML-first teams tend to favor Databricks, which is now growing more than twice as fast from a larger run-rate base (the metrics differ: run-rate vs. reported revenue).<sup><a href="#s7">7</a></sup> In single-cloud Microsoft or Google estates, bundled pricing and committed spend favor Fabric and BigQuery. The AWS relationship is simultaneously a channel and a competitive exposure.<sup><a href="#s4">4</a></sup></p>
+
+<h2>7. Recent developments</h2>
+<ul class="dev">
+  <li><span class="d">Sep 2, 2026</span><span>Q2 FY27: product revenue $1.49B (+37%); FY27 product revenue guide raised to $6.07B; non-GAAP operating margin guide raised to 14.5%.<sup><a href="#s1">1</a></sup></span></li>
+  <li><span class="d">Aug 13, 2026</span><span>Competitor: Databricks passes a $7B run-rate and closes a $5B round at a $190B valuation.<sup><a href="#s7">7</a></sup></span></li>
+  <li><span class="d">Jun 3, 2026</span><span>Closes Natoma acquisition (enterprise MCP platform) for ~$128.3M preliminary consideration, mostly stock.<sup><a href="#s3">3</a></sup></span></li>
+  <li><span class="d">Jun 1–4, 2026</span><span>Summit 2026: Snowflake Intelligence renamed CoWork and Cortex Code renamed CoCo; Cortex Sense, Horizon Context, Iceberg v3 and AI Agent Identity announced.<sup><a href="#s6">6</a></sup></span></li>
+  <li><span class="d">May 27, 2026</span><span>Q1 FY27: product revenue $1.33B (+34%), RPO $9.21B (+38%). Signs a $6B, five-year AWS infrastructure commitment (its largest) and agrees to acquire Natoma.<sup><a href="#s9">9</a>,<a href="#s4">4</a></sup></span></li>
+  <li><span class="d">Mar 31, 2026</span><span>Jonathan Beaulier (at Snowflake since 2016) named CRO; Mike Gannon departs for personal reasons.<sup><a href="#s5">5</a></sup></span></li>
+  <li><span class="d">Feb 25, 2026</span><span>Q4 FY26: product revenue $1.23B (+30%), RPO $9.77B (+42%), 740 net new customers.<sup><a href="#s10">10</a></sup></span></li>
+  <li><span class="d">Feb 2026</span><span>Cortex Code (CoCo) launches.<sup><a href="#s6">6</a></sup> Software-sector sell-off on AI disruption fears hits SNOW.<sup><a href="#s11">11</a></sup></span></li>
+  <li><span class="d">Feb 2, 2026</span><span>Closes Observe acquisition (AI observability) for ~$596M in cash and stock.<sup><a href="#s2">2</a>,<a href="#s3">3</a></sup></span></li>
+</ul>
+
+<h2>8. Key risks</h2>
+<div class="risks">
+  <div class="box"><h3>Business model</h3><p>Revenue follows consumption, so customer optimization, new pricing (AI credits, Iceberg tables, tiered storage) and product efficiency gains can reduce spend without churn.<sup><a href="#s1">1</a></sup> Meanwhile the $6B AWS commitment is fixed, and AI workloads carry higher compute cost that is already pressuring product gross margin.<sup><a href="#s4">4</a>,<a href="#s1">1</a></sup></p></div>
+  <div class="box"><h3>Competition</h3><p>Databricks has more capital and faster growth, and hyperscalers can bundle warehousing into committed cloud spend. Open formats reduce switching costs, and AI agents from model vendors could capture the business-user interface Snowflake is targeting with CoWork.<sup><a href="#s7">7</a>,<a href="#s11">11</a></sup></p></div>
+  <div class="box"><h3>Execution</h3><p>A new CRO is running go-to-market during a product transition, while the Observe and Natoma acquisitions must be integrated.<sup><a href="#s5">5</a>,<a href="#s3">3</a></sup> Reaching GAAP profitability depends on continuing to shrink stock compensation from ~29% of revenue.<sup><a href="#s1">1</a></sup></p></div>
+  <div class="box"><h3>Macro and valuation</h3><p>IT budgets, tariffs, federal shutdowns and rate volatility are cited risk factors.<sup><a href="#s1">1</a></sup> At ~21x EV/TTM revenue (est.) after a 52-week range of $118–$385, the shares are highly sensitive to sector-wide multiple swings.<sup><a href="#s8">8</a>,<a href="#fn-ev">†</a></sup></p></div>
+</div>
+
+<h2>Sources</h2>
+<ol class="src">
+  <li id="s1">Snowflake, "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027" (Form 8-K Ex. 99.1), Sep 2, 2026. <a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000033/fy2027q2earnings.htm">sec.gov</a></li>
+  <li id="s2">Snowflake Inc., Form 10-K for fiscal year ended Jan 31, 2026 (employees; FY26 results; Observe subsequent event), filed 2026. <a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm">sec.gov</a></li>
+  <li id="s3">Snowflake Inc., Form 10-Q for quarter ended Jul 31, 2026 (Natoma and Observe business combinations), filed Sep 2026. <a href="https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000037/snow-20260731.htm">sec.gov</a></li>
+  <li id="s4">Snowflake, "Snowflake Expands AWS Collaboration with $6B Commitment to Accelerate Enterprise Agentic AI Adoption," May 27, 2026. <a href="https://www.snowflake.com/en/news/press-releases/snowflake-expands-aws-collaboration-with-6b-commitment-to-accelerate-enterprise-agentic-ai-adoption/">snowflake.com</a></li>
+  <li id="s5">Snowflake, "Snowflake Appoints Jonathan Beaulier as Chief Revenue Officer," Mar 31, 2026. <a href="https://www.snowflake.com/en/news/press-releases/snowflake-appoints-jonathan-beaulier-as-chief-revenue-officer/">snowflake.com</a></li>
+  <li id="s6">Flexera, "Snowflake Summit 2026 recap: 25+ announcements," Aug 10, 2026. <a href="https://www.flexera.com/blog/perspectives/snowflake-summit-2026/">flexera.com</a></li>
+  <li id="s7">Databricks, "Databricks Grows &gt;80% YoY, Surpasses $7B Revenue Run-Rate…," Aug 13, 2026. <a href="https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales">databricks.com</a></li>
+  <li id="s8">Investing.com, Snowflake Inc. (SNOW) quote page, accessed Sep 24, 2026. <a href="https://www.investing.com/equities/snowflake-inc">investing.com</a></li>
+  <li id="s9">Yahoo Finance, "Snowflake Posts 34% Growth and Signs $6 Billion AWS Deal," May 28, 2026. <a href="https://finance.yahoo.com/markets/stocks/articles/snowflake-posts-34-growth-signs-123429743.html">finance.yahoo.com</a></li>
+  <li id="s10">Techleap Finder (summarizing Yahoo Finance), "Snowflake stock could gain 40% in 2026, says Wall Street amid AI selloff," Mar 2026. <a href="https://finder.techleap.nl/news/feed/snowflake-stock-could-gain-40-in-2026-says-wall-street-amid-ai-selloff">finder.techleap.nl</a></li>
+  <li id="s11">Tiger Brokers Stock Track, "Snowflake Plummets 5.08% Intraday Amid AI Disruption Fears for Software Sector," Feb 6, 2026. <a href="https://www.itiger.com/news/1154003981">itiger.com</a></li>
+</ol>
+<p class="src" id="fn-ev" style="padding-left:0"><strong>† EV and multiples (est.):</strong> Market cap $118.0B<sup><a href="#s8">8</a></sup> − cash, short- and long-term investments of $4.33B ($1.71B + $0.64B + $1.98B) + convertible notes of $2.28B carrying value, both as of Jul 31, 2026<sup><a href="#s1">1</a></sup> ≈ $116.0B. EV/TTM uses TTM revenue of ~$5.43B (‡); EV/FY27 uses guided product revenue of $6.07B.</p>
+<p class="src" id="fn-ttm" style="padding-left:0"><strong>‡ TTM revenue (est.):</strong> FY26 revenue $4,684M less H1 FY26 revenue $2,187.0M, plus H1 FY27 revenue $2,937.7M.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup></p>
+
+<p class="disc">This report is for research purposes only and is not investment advice. Figures are from company filings and cited third-party sources as of the dates shown; estimates are labeled "(est.)". Prepared with AI-assisted research.</p>
+</main>
+</body>
+</html>
