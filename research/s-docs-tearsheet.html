@@ -1,0 +1,220 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>S-Docs Tearsheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono&display=swap">
+<style>
+/* Layout: single-column print-ready tearsheet, navy masthead band, tables and 2-col grids */
+:root{
+  --navy:#1E2761; --ink:#1b2033; --muted:#5b6380; --line:#dfe2ee; --panel:#f4f5fa; --bg:#ffffff;
+  --accent:#3a4fb8; --good:#1f7a4d; --warn:#a8641a; --bad:#a83232; --on-navy:#ffffff;
+  --sans:"Google Sans","Product Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Google Sans Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --navy:#2c3a8a; --ink:#e7e9f3; --muted:#a3aac4; --line:#2e3450; --panel:#181c2e; --bg:#10131f;
+  --accent:#8fa0ff; --good:#5fc28f; --warn:#e0a35a; --bad:#ef7b7b; --on-navy:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --navy:#2c3a8a; --ink:#e7e9f3; --muted:#a3aac4; --line:#2e3450; --panel:#181c2e; --bg:#10131f;
+  --accent:#8fa0ff; --good:#5fc28f; --warn:#e0a35a; --bad:#ef7b7b; --on-navy:#ffffff; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.mast{background:var(--navy);color:var(--on-navy)}
+header.mast .wrap{padding-block:28px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+h1{font-size:34px;margin:4px 0 4px;font-weight:700;text-wrap:balance}
+.mast p{margin:0;opacity:.85;max-width:60ch}
+.mast .meta{font-size:12px;opacity:.75;text-align:right}
+main .wrap{padding-block:24px 48px;display:flex;flex-direction:column;gap:32px}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--navy)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:var(--accent);border-color:var(--accent)}}
+:root[data-theme="dark"] h2{color:var(--accent);border-color:var(--accent)}
+.summary{font-size:17px;line-height:1.6;max-width:72ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpi{background:var(--bg);padding:14px 16px}
+.kpi b{display:block;font-size:24px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid2>*{min-width:0}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--panel);text-align:left;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:500;white-space:nowrap}
+.kv td:first-child{color:var(--muted);width:34%}
+.num{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:3px;border:1px solid currentColor;margin-left:6px;vertical-align:1px}
+.tag.est{color:var(--warn)} .tag.new{color:var(--good)}
+ul.prod{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ul.prod li{border:1px solid var(--line);padding:12px 14px;min-width:0}
+ul.prod b{display:block;color:var(--navy);margin-bottom:2px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) ul.prod b{color:var(--accent)}}
+:root[data-theme="dark"] ul.prod b{color:var(--accent)}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.swot div{background:var(--bg);padding:14px 16px;min-width:0}
+.swot h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.swot .s h3{color:var(--good)} .swot .w h3{color:var(--warn)} .swot .o h3{color:var(--accent)} .swot .t h3{color:var(--bad)}
+.swot ul,.risks{margin:0;padding-left:18px}
+.swot li,.risks li{margin-bottom:5px}
+.note{font-size:13px;color:var(--muted);background:var(--panel);padding:10px 14px;border-left:3px solid var(--warn)}
+.risks b{color:var(--ink)}
+.sources{font-size:13px;columns:2;column-gap:28px;padding-left:18px;margin:0}
+.sources li{margin-bottom:4px;break-inside:avoid}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{font-size:12px;color:var(--muted)}
+@media (max-width:700px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .grid2,.swot,ul.prod{grid-template-columns:1fr}
+  .sources{columns:1}
+  h1{font-size:28px}
+  .mast .meta{text-align:left}
+}
+@media print{header.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}section{break-inside:avoid}}
+</style>
+
+<header class="mast"><div class="wrap">
+  <div>
+    <div class="eyebrow">Company Tearsheet · Salesforce ISV</div>
+    <h1>S-Docs, Inc.</h1>
+    <p>100% Salesforce-native document generation and e-signature</p>
+  </div>
+  <div class="meta">Prepared by Productivity Advisors<br>October 15, 2026</div>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Executive Summary</h2>
+  <p class="summary">S-Docs is a bootstrapped, ~50-person New York ISV that sells document generation and e-signature built entirely on the Salesforce platform, so customer data never leaves the org. It is small (est. $6–7M revenue) but well-reviewed, and in 2026 it has pushed hard into public sector and regulated industries with FedRAMP High / IL5 coverage, CAC/PIV signing and an "AI with governance" message. The main strategic question is whether native architecture and compliance depth can hold ground against Conga and Nintex above it and Salesforce's own DocGen plus Agentforce underneath it.</p>
+</section>
+
+<section class="kpis" aria-label="Key figures">
+  <div class="kpi"><b>2010</b><span>Founded</span></div>
+  <div class="kpi"><b class="num">~$6.6M</b><span>Revenue, Oct 2024 (est.)</span></div>
+  <div class="kpi"><b class="num">~50</b><span>Employees</span></div>
+  <div class="kpi"><b>$0</b><span>Outside funding reported</span></div>
+</section>
+
+<section class="grid2">
+  <div>
+    <h2>Company Overview</h2>
+    <div class="tbl"><table class="kv">
+      <tr><td>Legal name</td><td>S-Docs, Inc. (Delaware)</td></tr>
+      <tr><td>Headquarters</td><td>New York, NY; office in Ann Arbor, MI</td></tr>
+      <tr><td>Founder</td><td>Dan Pejanovic, ex-Salesforce Director / CTA program; now Chairman</td></tr>
+      <tr><td>CEO</td><td>Brian Stimpfl (since Sept 2022); ex-TD Ameritrade, Scottrade, Prudential</td></tr>
+      <tr><td>Other leaders</td><td>Steve Berkery, Chief Administrative Officer; Matthew Lustigman, COO (per ZoomInfo)</td></tr>
+      <tr><td>Ownership</td><td>Private, founder-held; no VC or PE round on record</td></tr>
+      <tr><td>Customers</td><td>~1,000 (Latka); gov't logos incl. VA, DoD, FDA</td></tr>
+      <tr><td>Platforms</td><td>Salesforce AppExchange (core); HubSpot App Marketplace</td></tr>
+    </table></div>
+  </div>
+  <div>
+    <h2>Financial Snapshot</h2>
+    <div class="tbl"><table>
+      <tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+      <tr><td>Revenue 2024</td><td class="num">$6.6M <span class="tag est">est.</span></td><td>Latka</td></tr>
+      <tr><td>Revenue 2023</td><td class="num">$4.7M <span class="tag est">est.</span></td><td>Latka</td></tr>
+      <tr><td>Revenue 2021</td><td class="num">$3.1M <span class="tag est">est.</span></td><td>Latka</td></tr>
+      <tr><td>YoY growth</td><td class="num">~40%</td><td>Latka</td></tr>
+      <tr><td>Alt. estimate</td><td class="num">$6.3M</td><td>ZoomInfo</td></tr>
+      <tr><td>Implied valuation</td><td class="num">~$66M</td><td>Latka (model)</td></tr>
+      <tr><td>Profitability</td><td>Not disclosed; bootstrapped</td><td>—</td></tr>
+    </table></div>
+    <p class="note">All revenue figures are third-party estimates. Prospeo shows a much lower $2.9M, and headcount sources range from 35 to "51–200". Treat as directional.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Products &amp; Services</h2>
+  <ul class="prod">
+    <li><b>S-Docs for Salesforce</b>Native doc generation for quotes, contracts, invoices and reports from any object. No external servers; inherits Salesforce security and governance.</li>
+    <li><b>S-Docs e-Signature</b> <span class="tag new">2026</span>Formerly the S-Sign add-on, now built into the core package so generate-and-sign is one workflow. Adds CAC/PIV-authenticated signing for government.</li>
+    <li><b>Visual Template Editor</b> <span class="tag new">Summer '26</span>WYSIWYG page-based authoring with merge fields, conditional logic, formulas and Apex calls, cutting reliance on source-code templates.</li>
+    <li><b>AI Template Agent &amp; Headless 360</b> <span class="tag new">Sept '26</span>Lets AI assistants and agentic platforms trigger governed document requests while actions stay inside Salesforce.</li>
+    <li><b>S-Docs for HubSpot</b>Second-platform bet; free and tiered editions. SOC 2 Type II achieved March 2026.</li>
+    <li><b>Compliance stack</b>FedRAMP High alignment and DoD IL5 via Salesforce Government Cloud (Jan 2026); claims to be the only docgen/e-sign ISV with IL5 attestation there.</li>
+  </ul>
+  <p style="margin:12px 0 0;font-size:14px;color:var(--muted)"><b style="color:var(--ink)">Pricing:</b> per-seat. Free 1-user tier; paid plans listed around $25/user/month, with e-signature tiers above that. <b style="color:var(--ink)">Reviews:</b> 4.7/5 on G2 (127 reviews), skewing small business (47%).</p>
+</section>
+
+<section>
+  <h2>SWOT Analysis</h2>
+  <div class="swot">
+    <div class="s"><h3>Strengths</h3><ul>
+      <li>Truly native: no data egress, short security reviews, no second infrastructure bill</li>
+      <li>Best-in-class compliance for the niche (FedRAMP High, IL5, CAC/PIV)</li>
+      <li>Strong review scores and support reputation</li>
+      <li>Capital-efficient; founder has deep Salesforce architect credibility</li>
+    </ul></div>
+    <div class="w"><h3>Weaknesses</h3><ul>
+      <li>Small scale (~$6–7M) limits R&amp;D and sales coverage vs. Conga/Nintex</li>
+      <li>Historically code-heavy templates; visual editor only just shipped</li>
+      <li>Thin review volume vs. leaders (127 vs. Conga's 900+)</li>
+      <li>Narrow product scope; no full CLM or CPQ</li>
+    </ul></div>
+    <div class="o"><h3>Opportunities</h3><ul>
+      <li>Public sector and regulated industries moving onto Gov Cloud</li>
+      <li>Agentforce creates demand for governed, deterministic doc actions</li>
+      <li>Displacing off-platform tools in security-sensitive orgs</li>
+      <li>HubSpot expansion; attractive tuck-in for a CLM/e-sign acquirer</li>
+    </ul></div>
+    <div class="t"><h3>Threats</h3><ul>
+      <li>Salesforce native DocGen (OmniStudio / Revenue Cloud) bundled in licenses</li>
+      <li>Nintex already ships an Agentforce connector</li>
+      <li>Low-cost native entrants (DocXpert from €5.50/user, PDF Butler $14)</li>
+      <li>Single-platform dependence on Salesforce roadmap and pricing</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Competitive Positioning</h2>
+  <div class="tbl"><table>
+    <tr><th>Competitor</th><th>Architecture</th><th>Segment</th><th>Positioning vs. S-Docs</th></tr>
+    <tr><td>Conga Composer</td><td>Off-platform service</td><td>Mid-market / Ent.</td><td>Category leader; broader revenue + CLM suite; larger install base</td></tr>
+    <tr><td>Nintex DocGen (Drawloop)</td><td>Off-platform</td><td>Mid-market / Ent.</td><td>Pairs docgen with process automation; Agentforce connector live</td></tr>
+    <tr><td>Docusign Gen</td><td>Off-platform</td><td>All</td><td>Attaches to dominant e-sign brand; less flexible templating</td></tr>
+    <tr><td>Salesforce DocGen / OmniStudio</td><td>Native, first-party</td><td>Industries / Rev. Cloud</td><td>"Free" with certain licenses; the long-term ceiling on the category</td></tr>
+    <tr><td>PandaDoc / Formstack</td><td>Off-platform, multi-CRM</td><td>SMB</td><td>Easier UX, proposal-centric; weaker Salesforce depth</td></tr>
+    <tr><td>DocXpert / PDF Butler</td><td>Native / hybrid</td><td>SMB / mid</td><td>Price undercutters on the native message</td></tr>
+  </table></div>
+  <p style="margin:12px 0 0;max-width:75ch">S-Docs competes on architecture rather than breadth: it is the security-first, on-platform choice for orgs that cannot let data leave Salesforce, and it is doubling down on the government and regulated segments where that matters most. In commercial mid-market deals, it tends to win on price and simplicity and lose to Conga on breadth.</p>
+</section>
+
+<section>
+  <h2>Key Risks &amp; Concerns</h2>
+  <ul class="risks">
+    <li><b>Platform risk.</b> Salesforce keeps extending native DocGen and Agentforce. If good-enough generation becomes bundled, the commercial SMB base erodes.</li>
+    <li><b>Scale risk.</b> At ~50 people, S-Docs funds AI, gov compliance and a HubSpot product at once. Execution may spread thin.</li>
+    <li><b>Data opacity.</b> No disclosed financials and wide variance across estimates; diligence would need actual ARR, NRR and gov mix.</li>
+    <li><b>Public-sector concentration.</b> Gov deals are lumpy and budget-sensitive; growth may hinge on a few large agencies.</li>
+    <li><b>Key-person / succession.</b> Founder-held with an operator CEO; any sale or recap would reshape the roadmap.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li><a href="https://www.sdocs.com/resources/press/sdocs-appoints-brian-stimpfl-as-ceo" target="_blank" rel="noopener">S-Docs: Brian Stimpfl appointed CEO (2022)</a></li>
+    <li><a href="https://www.sdocs.com/resources/press/s-docs-achieves-fedramp-high-authorization-meeting-il5-requirements" target="_blank" rel="noopener">S-Docs: FedRAMP High / IL5 (Jan 2026)</a></li>
+    <li><a href="https://www.sdocs.com/resources/press" target="_blank" rel="noopener">S-Docs Newsroom (2026 releases)</a></li>
+    <li><a href="https://www.prnewswire.com/news-releases/s-docs-gives-regulated-enterprises-a-governed-path-to-ai-powered-document-automation-302868509.html" target="_blank" rel="noopener">PR Newswire: governed AI document automation (Sept 2026)</a></li>
+    <li><a href="https://www.sdocs.com/resources/release-notes/summer-2026" target="_blank" rel="noopener">S-Docs Summer '26 release notes</a></li>
+    <li><a href="https://www.sdocs.com/resources/press/s-docs-named-best-contract-management-software-in-2026-martech-breakthrough-awards" target="_blank" rel="noopener">S-Docs: MarTech Breakthrough award (Aug 2026)</a></li>
+    <li><a href="https://www.sdocs.com/about" target="_blank" rel="noopener">S-Docs: About / leadership</a></li>
+    <li><a href="https://getlatka.com/companies/s-docs" target="_blank" rel="noopener">GetLatka: S-Docs revenue &amp; team</a></li>
+    <li><a href="https://zoominfo.com/c/s-docs/373566713" target="_blank" rel="noopener">ZoomInfo: S-Docs profile</a></li>
+    <li><a href="https://prospeo.io/c/s-docs-revenue" target="_blank" rel="noopener">Prospeo: S-Docs revenue estimate</a></li>
+    <li><a href="https://www.g2.com/compare/conga-composer-vs-s-docs" target="_blank" rel="noopener">G2: Conga Composer vs S-Docs</a></li>
+    <li><a href="https://www.getapp.com/all-software/a/s-docs/" target="_blank" rel="noopener">GetApp: S-Docs pricing</a></li>
+    <li><a href="https://community.nintex.com/news-18/nintex-docgen-for-salesforce-on-the-go-with-our-agentforce-connector-73551" target="_blank" rel="noopener">Nintex: Agentforce connector</a></li>
+    <li><a href="https://www.salesforceben.com/is-your-salesforce-doc-gen-solution-causing-technical-debt/" target="_blank" rel="noopener">Salesforce Ben: native doc gen &amp; Agentforce</a></li>
+    <li><a href="https://titandxp.com/article/dcl/top-10-ai-powered-document-generation-tools-for-salesforce-in-2026/" target="_blank" rel="noopener">Titan: AI doc gen tools for Salesforce 2026</a></li>
+  </ol>
+</section>
+
+<footer>Revenue, headcount and valuation are third-party estimates, not company-reported figures.</footer>
+</div></main>
+
+</body></html>

@@ -1,0 +1,229 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tempus AI Tearsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@400;500&display=swap">
+<style>
+:root{
+  --navy:#1E2761; --navy-2:#2E3A85; --ink:#1A1F36; --muted:#5A6180; --line:#DCE0EE;
+  --ground:#FFFFFF; --panel:#F4F6FB; --stripe:#F8F9FC; --accent:#3D5AFE;
+  --good:#1B7F5A; --good-bg:#E6F4EE; --warn:#A15C00; --warn-bg:#FFF3E0; --bad:#B42318; --bad-bg:#FDECEA;
+  --head-ink:#FFFFFF;
+  font-family:"Google Sans","Product Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --navy:#AFC0FF; --navy-2:#8FA3F5; --ink:#E6E9F5; --muted:#A3A9C4; --line:#2C3354;
+    --ground:#0F1326; --panel:#171C35; --stripe:#141931; --accent:#8FA3FF;
+    --good:#6FD3A6; --good-bg:#12332A; --warn:#F2B35B; --warn-bg:#35270F; --bad:#FF8A80; --bad-bg:#3A1A1A;
+    --head-ink:#0F1326;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --navy:#AFC0FF; --navy-2:#8FA3F5; --ink:#E6E9F5; --muted:#A3A9C4; --line:#2C3354;
+  --ground:#0F1326; --panel:#171C35; --stripe:#141931; --accent:#8FA3FF;
+  --good:#6FD3A6; --good-bg:#12332A; --warn:#F2B35B; --warn-bg:#35270F; --bad:#FF8A80; --bad-bg:#3A1A1A;
+  --head-ink:#0F1326;
+}
+body{background:var(--ground);color:var(--ink);font-size:15.5px;line-height:1.6;}
+.wrap{max-width:960px;margin:0 auto;padding-inline:20px;padding-block:32px 56px;}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid var(--navy);padding-bottom:16px;}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+h1{margin:4px 0 0;font-size:34px;line-height:1.15;color:var(--navy);font-weight:700;text-wrap:balance;}
+.tick{font-family:"Google Sans Code",ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted);}
+.quote{text-align:right}
+.quote .px{font-size:28px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;}
+.quote .sub{font-size:12.5px;color:var(--muted)}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:36px 0 12px;font-weight:700;display:flex;align-items:center;gap:10px;}
+h2::after{content:"";flex:1;height:1px;background:var(--line);}
+p{margin:0 0 12px;max-width:72ch}
+.summary{background:var(--panel);border-left:4px solid var(--navy);padding:16px 18px;border-radius:4px;}
+.summary p:last-child{margin-bottom:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:12px 14px;}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr);} .quote{text-align:left}}
+.tbl{overflow-x:auto;margin:4px 0 8px;}
+table{width:100%;border-collapse:collapse;font-size:14.5px;}
+th{background:var(--navy);color:var(--head-ink);text-align:left;font-weight:500;padding:9px 12px;white-space:nowrap;}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+tbody tr:nth-child(even) td{background:var(--stripe);}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+td.k{font-weight:500;color:var(--navy);white-space:nowrap;}
+tr.self td{font-weight:700;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media (max-width:720px){.grid2{grid-template-columns:1fr;}}
+.card{border:1px solid var(--line);border-radius:6px;padding:14px 16px;}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--navy);}
+.card ul{margin:0;padding-left:18px}
+.card li{margin-bottom:5px}
+.swot .card h3{display:flex;align-items:center;gap:8px}
+.pill{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;}
+.s .pill{background:var(--good-bg);color:var(--good)}
+.w .pill{background:var(--warn-bg);color:var(--warn)}
+.o .pill{background:var(--panel);color:var(--navy)}
+.t .pill{background:var(--bad-bg);color:var(--bad)}
+.risks{list-style:none;padding:0;margin:0;display:grid;gap:10px;}
+.risks li{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:10px;}
+.sev{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-align:center;padding:3px 0;border-radius:4px;}
+.sev.hi{background:var(--bad-bg);color:var(--bad)} .sev.md{background:var(--warn-bg);color:var(--warn)}
+.note{font-size:13px;color:var(--muted);}
+.src{font-size:13.5px;columns:2;column-gap:28px;padding-left:18px;}
+.src li{break-inside:avoid;margin-bottom:5px}
+@media (max-width:720px){.src{columns:1}}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foot{margin-top:28px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}
+@media print{.wrap{padding-block:0}.src{columns:2}h2{break-after:avoid}.card,tr{break-inside:avoid}}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <div class="eyebrow">Company Tearsheet · Precision Medicine / Healthcare AI</div>
+      <h1>Tempus AI, Inc.</h1>
+      <div class="tick">NASDAQ: TEM · tempus.com · Chicago, IL</div>
+    </div>
+    <div class="quote">
+      <div class="px">$76.49</div>
+      <div class="sub">Close as of Sep 23, 2026 · Mkt cap ≈ $13.8B<br>52-wk range $40.77 – $104.32</div>
+    </div>
+  </header>
+
+  <h2>Executive Summary</h2>
+  <div class="summary">
+    <p>Tempus is a precision-medicine company that pairs a high-volume genomic testing lab (oncology, hereditary, MRD) with a de-identified multimodal clinical data library it licenses to pharma and uses to train AI models. Q2 2026 was its first GAAP-profitable quarter ($5.6M net income, $8.0M adj. EBITDA) on $382.5M revenue (+22% YoY), and 2026 revenue guidance was raised to ~$1.6B (~25% growth).</p>
+    <p><strong>Key tension:</strong> the data business is accelerating (Insights +36%) and profitability has inflected, but consolidated growth now trails faster-growing peers (Guardant, Caris, Natera at 38–45%). The pending ~$1.5B Personalis acquisition is a bet on catching up in MRD, where Natera dominates. Shares trade above the consensus price target.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">$1.60B</div><div class="l">FY26 revenue guide (~25% growth)</div></div>
+    <div class="kpi"><div class="v">~$65M</div><div class="l">FY26 adj. EBITDA guide</div></div>
+    <div class="kpi"><div class="v">64.4%</div><div class="l">Q2 26 gross margin (+240 bps)</div></div>
+    <div class="kpi"><div class="v">126%</div><div class="l">Data NRR (FY25)</div></div>
+  </div>
+
+  <h2>Company Overview</h2>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><td class="k">Founded</td><td>2015, by Eric Lefkofsky (Groupon co-founder), after his wife's breast cancer diagnosis</td></tr>
+      <tr><td class="k">Headquarters</td><td>Chicago, Illinois</td></tr>
+      <tr><td class="k">Employees</td><td>~3,800 (end of 2025; up from ~2,300 in 2024)</td></tr>
+      <tr><td class="k">Status</td><td>Public — IPO on Nasdaq June 14, 2024 (raised $410.7M)</td></tr>
+      <tr><td class="k">Leadership</td><td>Eric Lefkofsky, Founder &amp; CEO. Advisors include Jennifer Doudna and Scott Gottlieb</td></tr>
+      <tr><td class="k">Recent M&amp;A</td><td>Ambry Genetics ($600M, hereditary testing, closed early 2025) · Paige ($81.25M, AI digital pathology, Oct 2025) · Personalis (~$1.5B EV, MRD, announced Jul 20, 2026 — pending)</td></tr>
+      <tr><td class="k">JV / Alliances</td><td>SB Tempus (Japan JV with SoftBank) · AstraZeneca + Pathos ($200M, oncology foundation model) · BioNTech (multi-year data licensing, 2026)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Products &amp; Services</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Diagnostics — $289.3M in Q2 26 (76% of revenue)</h3>
+      <ul>
+        <li><strong>Oncology NGS:</strong> xT CDx solid-tumor panel; tumor-only version FDA-approved May 2026, moving the whole DNA solid-tumor portfolio onto an FDA-approved assay. Oncology volume +31% YoY.</li>
+        <li><strong>MRD:</strong> ~9,000 tests in Q2 26 (up from ~6,500 in Q1). Personalis's NeXT Personal (whole-genome, tumor-informed) to be integrated.</li>
+        <li><strong>Hereditary:</strong> Ambry Genetics germline testing (+5% YoY in Q2 26 — slowing).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Data &amp; Applications — $93.2M in Q2 26 (24% of revenue)</h3>
+      <ul>
+        <li><strong>Insights:</strong> licenses de-identified, multimodal clinical-molecular data to pharma (+36% YoY); ~$200M new bookings in Q2; total remaining contract value &gt;$1.1B.</li>
+        <li><strong>AI models:</strong> first foundation-model delivery to AstraZeneca; Paige Predict (biomarkers from pathology slides across 16 cancer types).</li>
+        <li><strong>Clinical apps:</strong> Hub and Lens platforms; FDA-cleared AI tools in cardiology (e.g., pulmonary hypertension detection); ARPA-H cardiology funding.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:10px">Customers: oncologists and health systems ordering tests, payers reimbursing them, and biopharma buying data, trial matching and companion-diagnostic services.</p>
+
+  <h2>Financial Snapshot</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">Q2 2026</th><th class="num">FY2026 Guide</th></tr></thead>
+    <tbody>
+      <tr><td>Total revenue</td><td class="num">$1.27B (+83%)</td><td class="num">$382.5M (+22%)</td><td class="num">$1.595–1.605B (~25%)</td></tr>
+      <tr><td>Diagnostics revenue</td><td class="num">$955.4M (+112%)</td><td class="num">$289.3M (+20%)</td><td class="num">—</td></tr>
+      <tr><td>Data &amp; Apps revenue</td><td class="num">$316.4M (+31%)</td><td class="num">$93.2M (+28%)</td><td class="num">—</td></tr>
+      <tr><td>Gross profit / margin</td><td class="num">$797.9M</td><td class="num">$246.5M / 64.4%</td><td class="num">—</td></tr>
+      <tr><td>Net income (loss)</td><td class="num">($245.0M)</td><td class="num">$5.6M</td><td class="num">—</td></tr>
+      <tr><td>Adj. EBITDA</td><td class="num">($7.4M)</td><td class="num">$8.0M</td><td class="num">~$65M</td></tr>
+      <tr><td>Cash &amp; securities</td><td class="num">$759.7M</td><td class="num">$820.7M</td><td class="num">—</td></tr>
+      <tr><td>Stock-based comp</td><td class="num">$136.3M</td><td class="num">—</td><td class="num">—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">FY2025 growth is inflated by the Ambry acquisition (Q4 25 organic growth was 33.5%). Q2 26 financing: $460M convertible notes. Valuation ≈ 8.6× FY26 revenue guide on market cap (before net debt); 20-analyst consensus "Buy" with mean target $68.56, ~10% below the current price. Piper Sandler upgraded to Overweight ($76 target) on Sep 15, 2026.</p>
+
+  <h2>SWOT Analysis</h2>
+  <div class="grid2 swot">
+    <div class="card s"><h3><span class="pill">Strengths</span></h3><ul>
+      <li>Scale flywheel: testing volume feeds one of the largest multimodal oncology datasets, monetized twice (test + data license)</li>
+      <li>Data business with 126% NRR and &gt;$1.1B remaining contract value</li>
+      <li>Profitability inflection: first GAAP-positive quarter; gross margin expanding</li>
+      <li>FDA-approved xT CDx strengthens pharma companion-diagnostic and reimbursement position</li>
+    </ul></div>
+    <div class="card w"><h3><span class="pill">Weaknesses</span></h3><ul>
+      <li>Organic growth (~22–25%) trails peers growing 38–45%</li>
+      <li>Hereditary (Ambry) slowing to mid-single digits</li>
+      <li>Late to MRD: ~9K tests/quarter vs. Natera's ~283K</li>
+      <li>Heavy stock comp and a still-thin EBITDA margin (~4% on FY26 guide)</li>
+    </ul></div>
+    <div class="card o"><h3><span class="pill">Opportunities</span></h3><ul>
+      <li>MRD market expansion via Personalis's whole-genome NeXT Personal</li>
+      <li>Foundation models and AI diagnostics sold to pharma (AstraZeneca, BioNTech)</li>
+      <li>Expansion beyond oncology — cardiology AI, Japan via SB Tempus</li>
+      <li>Operating leverage as volumes scale on a fixed lab and data base</li>
+    </ul></div>
+    <div class="card t"><h3><span class="pill">Threats</span></h3><ul>
+      <li>Well-capitalized competitors: Natera, Guardant, Caris, Roche/Foundation Medicine</li>
+      <li>Reimbursement and pricing changes from Medicare/private payers</li>
+      <li>Data-privacy rules affecting de-identified health-data licensing</li>
+      <li>Short-seller scrutiny (Spruce Point, May 2025) around governance and accounting</li>
+    </ul></div>
+  </div>
+
+  <h2>Competitive Positioning</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Company</th><th>Focus</th><th class="num">Q2 26 revenue</th><th class="num">YoY</th><th class="num">FY26 guide</th></tr></thead>
+    <tbody>
+      <tr class="self"><td>Tempus AI (TEM)</td><td>Tissue + liquid NGS, hereditary, MRD, data licensing, AI apps</td><td class="num">$382.5M</td><td class="num">+22%</td><td class="num">$1.595–1.605B</td></tr>
+      <tr><td>Natera (NTRA)</td><td>MRD leader (Signatera), women's health, transplant</td><td class="num">$753M</td><td class="num">+38%</td><td class="num">$2.85–2.91B</td></tr>
+      <tr><td>Guardant Health (GH)</td><td>Liquid biopsy (Guardant360), Shield CRC screening, MRD</td><td class="num">$335.0M</td><td class="num">+44%</td><td class="num">$1.34–1.36B</td></tr>
+      <tr><td>Caris Life Sciences (CAI)</td><td>Whole-exome/transcriptome tissue profiling, data/pharma</td><td class="num">$263.7M</td><td class="num">+45%</td><td class="num">$1.03–1.04B</td></tr>
+      <tr><td>Foundation Medicine (Roche)</td><td>Comprehensive genomic profiling, companion diagnostics</td><td class="num">Private</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+    </tbody>
+  </table></div>
+  <p>Tempus positions itself as the <em>platform</em> for precision oncology — broadest test menu plus the data and AI layer on top — rather than a single-assay leader. Caris is its closest analog (deep tissue profiling + data licensing) and is growing faster with higher margins (68% gross, $55.7M Q2 adj. EBITDA). In MRD, Natera is the scale leader, and Personalis is Tempus's route to a credible tumor-informed offering.</p>
+
+  <h2>Key Risks &amp; Concerns</h2>
+  <ul class="risks">
+    <li><span class="sev hi">High</span><div><strong>Growth gap vs. peers.</strong> 22% Q2 growth against 38–45% at Natera, Guardant and Caris suggests share loss in core testing or slower-growing mix; the valuation assumes this reverses.</div></li>
+    <li><span class="sev hi">High</span><div><strong>Personalis integration and dilution.</strong> ~$1.5B deal, mostly in stock (up to 50% cash); shares fell ~9% on announcement. Close expected late 2026/early 2027, pending shareholder and regulatory approval.</div></li>
+    <li><span class="sev md">Med</span><div><strong>Reimbursement dependence.</strong> Most revenue is diagnostics paid by Medicare and commercial payers; coverage or rate changes (especially for MRD) hit revenue quickly.</div></li>
+    <li><span class="sev md">Med</span><div><strong>Governance and credibility.</strong> Spruce Point alleged aggressive accounting (incl. SoftBank JV revenue), founder "cash-out" history, and that AI applications were ~2% of revenue. Unproven, but it adds a risk premium.</div></li>
+    <li><span class="sev md">Med</span><div><strong>Data-licensing concentration and privacy.</strong> Insights relies on large pharma contracts and patient-data rights; lumpy bookings or privacy rule changes could slow the highest-margin segment.</div></li>
+    <li><span class="sev md">Med</span><div><strong>Valuation.</strong> ~8.6× forward sales, trading above the consensus target; sensitive to any guidance miss.</div></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li><a href="https://www.businesswire.com/news/home/20260730328545/en/Tempus-Reports-Second-Quarter-2026-Results">Tempus Q2 2026 results — Business Wire (Jul 30, 2026)</a></li>
+    <li><a href="https://finance.yahoo.com/healthcare/articles/tempus-ai-inc-tem-q2-050243586.html">Tempus Q2 2026 earnings call highlights — Yahoo Finance</a></li>
+    <li><a href="https://finance.yahoo.com/news/tempus-reports-fourth-quarter-full-210100353.html">Tempus Q4 and FY2025 results — Yahoo Finance</a></li>
+    <li><a href="https://www.mobihealthnews.com/news/tempus-ai-acquire-personalis-15b">Tempus to acquire Personalis for $1.5B — MobiHealthNews</a></li>
+    <li><a href="https://investors.tempus.com/news-releases/news-release-details/tempus-receives-fda-approval-tumor-only-xt-cdx-enabling">FDA approval for tumor-only xT CDx — Tempus IR</a></li>
+    <li><a href="https://www.medtechdive.com/news/tempus-paige-buyout-acquisition-ai/758589/">Tempus acquires Paige for $81M — MedTech Dive</a></li>
+    <li><a href="https://www.pharmaceutical-technology.com/news/astrazeneca-enters-200m-ai-cancer-pact-with-tempus-and-pathos/">AstraZeneca $200M pact with Tempus and Pathos — Pharmaceutical Technology</a></li>
+    <li><a href="https://stockanalysis.com/stocks/tem/">TEM quote, market cap, analyst consensus — StockAnalysis</a></li>
+    <li><a href="https://stockstotrade.com/news/tempus-ai-inc-tem-news-2026_09_15/">Piper Sandler upgrade — StocksToTrade (Sep 15, 2026)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Tempus_AI">Tempus AI — Wikipedia</a></li>
+    <li><a href="https://www.sprucepointcap.com/research/tempus-ai-inc">Spruce Point short report (May 2025)</a></li>
+    <li><a href="https://www.tradingview.com/news/tradingview:373f920ed1e93:0">Guardant Health Q2 2026 results — TradingView</a></li>
+    <li><a href="https://www.prnewswire.com/news-releases/caris-life-sciences-reports-second-quarter-2026-financial-results-and-increases-2026-revenue-guidance-302843876.html">Caris Life Sciences Q2 2026 results — PR Newswire</a></li>
+    <li><a href="https://www.investing.com/news/company-news/natera-q2-2026-slides-revenue-up-38-guidance-raised-100m-93CH-4844844">Natera Q2 2026 results — Investing.com</a></li>
+  </ol>
+
+  <div class="foot">Prepared by Productivity Advisors · September 23, 2026 · For research purposes only; not investment advice. Figures are company-reported unless noted; the market price is a point-in-time snapshot.</div>
+</div>
+
+</body></html>

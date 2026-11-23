@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snowflake Market Model — TAM, SAM, SOM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2545;--ink:#1b2430;--muted:#5b6675;--rule:#d9dfe7;--zebra:#f4f6f9;--accent:#1F7A8C;--accent-bg:#e8f3f5;--bg:#fff;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6ebf2;--muted:#a9b4c2;--rule:#34404f;--zebra:#18212c;--accent-bg:#12303a;--bg:#0f151c}}
+:root[data-theme="dark"]{--ink:#e6ebf2;--muted:#a9b4c2;--rule:#34404f;--zebra:#18212c;--accent-bg:#12303a;--bg:#0f151c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans",Arial,Helvetica,sans-serif;font-size:15.5px;line-height:1.55}
+header.band{background:#0B2545;color:#fff;padding:32px 24px 28px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header h1{font-size:30px;line-height:1.2;margin:0 0 6px;font-weight:700}
+header .sub{font-size:17px;color:#cfd9e6;margin:0 0 14px}
+header .meta{font-size:13.5px;color:#aebdd0;display:flex;flex-wrap:wrap;gap:6px 22px}
+main{padding:24px 0 48px}
+h2{color:var(--navy);font-size:22px;margin:40px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3{color:#9fc0e6;border-color:#9fc0e6}}
+h3{color:var(--navy);font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:78ch}
+a{color:var(--accent)} sup a{text-decoration:none;font-size:11px;padding-left:1px}
+.note{background:var(--accent-bg);border-left:4px solid var(--accent);padding:12px 16px;margin:18px 0;font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 8px}
+.kpi{border:1px solid var(--rule);border-top:4px solid var(--navy);padding:14px 16px;break-inside:avoid}
+.kpi.hl{border-top-color:var(--accent)}
+.kl{font-size:13px;color:var(--muted)} .kv{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0} .ks{font-size:12.5px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+.box{border:1px solid var(--rule);padding:14px 18px;break-inside:avoid}
+.box h3{margin-top:0}
+.box ul{margin:0;padding-left:18px} .box li{margin-bottom:8px;font-size:14.5px}
+.tw{overflow-x:auto;margin:8px 0 16px;break-inside:avoid}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th,table tr:first-child th{background:#0B2545;color:#fff;font-weight:500}
+tbody tr:nth-child(even){background:var(--zebra)}
+.n{text-align:right;white-space:nowrap}
+td.src{font-size:12.5px;color:var(--muted);min-width:240px}
+tr.tot td{font-weight:700;border-top:2px solid var(--navy)}
+td.base{background:var(--accent-bg);font-weight:700;outline:2px solid var(--accent);outline-offset:-2px}
+.grid th{white-space:nowrap}
+.funnel{width:100%;max-width:620px;height:auto;display:block;margin:6px auto 10px}
+ol.srcs{font-size:13.5px;padding-left:22px} ol.srcs li{margin-bottom:6px;word-break:break-word}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.kpis,.two{grid-template-columns:1fr} header h1{font-size:24px}}
+@page{size:letter portrait;margin:0.5in}
+@media print{body{font-size:11pt;background:#fff;color:#000} header.band{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ thead th,table tr:first-child th,.kpi,td.base,.note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ table,.box,.kpi,.tw,svg,tr{break-inside:avoid;page-break-inside:avoid} h2,h3{break-after:avoid} a{color:#000} .wrap{padding:0}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h1>Market Sizing &amp; Five-Year Forecast</h1>
+<p class="sub">Subject: Snowflake Inc. (NYSE: SNOW) — global data &amp; AI platform market</p>
+<div class="meta"><span>As of September 29, 2026</span><span>Prepared with AI-assisted research</span><span>Currency: USD, nominal · Base year: CY2025</span></div>
+</div></header>
+<main class="wrap">
+
+<div class="kpis">
+ <div class="kpi"><div class="kl">TAM, CY2025</div><div class="kv">$150B</div><div class="ks">Global data &amp; AI platform software, USD</div></div>
+ <div class="kpi"><div class="kl">SAM, CY2025</div><div class="kv">$51B</div><div class="ks">Cloud, ex-China, analytic + AI workloads</div></div>
+ <div class="kpi"><div class="kl">SOM, CY2030</div><div class="kv">$13.9B</div><div class="ks">10% of CY2030 SAM of $139B</div></div>
+ <div class="kpi hl"><div class="kl">TAM CAGR, 2025–2030</div><div class="kv">16.0%</div><div class="ks">SAM CAGR 22.3% over same period</div></div>
+</div>
+<div class="note"><strong>Assumptions stated up front.</strong> (1) Base year is calendar 2025; Snowflake’s fiscal year ends January 31, so FY2026 is treated as CY2025. (2) Forecast horizon is 2025–2030; SOM is measured in CY2030. (3) Snowflake FY2026 product revenue of $4.46B is derived (est.) from FY2027 guidance of $6.07B at 36% growth.<sup><a href="#s1">1</a></sup> (4) Figures marked (est.) are analyst assumptions, with the basis given in the table or note. This model is illustrative and is not investment advice.</div>
+
+<h2>1. Market definition</h2>
+<div class="two">
+<div class="box"><h3>In scope</h3><ul>
+<li>Database and data platform software sold as cloud services or licenses: analytical DBMS (warehouse, lakehouse), operational DBMS (relational, NoSQL, vector, Postgres-as-a-service).</li>
+<li>Adjacent platform services that run on governed enterprise data: data engineering and pipelines, governance and catalog, data sharing/marketplace, and AI/ML services (e.g., LLM functions, agents over enterprise data).</li></ul></div>
+<div class="box"><h3>Out of scope</h3><ul>
+<li>Standalone BI and dashboard applications, business applications (ERP, CRM), and systems-integrator services.</li>
+<li>Raw IaaS, GPUs and hardware not billed as part of a data platform, and consumer spending.</li></ul></div>
+</div>
+<p><strong>Buyer:</strong> enterprise CIO/CDO and data-engineering organizations, increasingly co-owned by AI/ML leaders. <strong>Unit of spend:</strong> annual end-user spend on consumption credits (compute, storage, data transfer), subscriptions and licenses. Snowflake itself monetizes almost entirely through consumption-based product revenue, which excludes professional services.<sup><a href="#s1">1</a></sup> <strong>Currency and base year:</strong> USD nominal, CY2025.</p>
+
+<h2>2. Top-down estimates</h2>
+<div class="tw"><table><thead><tr><th>Source</th><th>Year</th><th class="n">Figure ($B, USD)</th><th>Scope</th><th>Notes</th></tr></thead><tbody><tr><td>Gartner — DBMS market share</td><td>2024</td><td class='n'>$119.7B</td><td>All DBMS software, cloud + on-prem, OLTP + analytics, worldwide</td><td>Vendor-revenue count; cloud 64% of spend<sup><a href="#s6">6</a></sup></td></tr><tr><td>Gartner — DBMS forecast</td><td>2025 (implied)</td><td class='n'>$136.0B</td><td>Same as above</td><td>Derived: $161B 2026 forecast ÷ 1.184 growth<sup><a href="#s8">8</a></sup></td></tr><tr><td>Gartner — DBMS forecast</td><td>2029</td><td class='n'>$255B</td><td>Same as above; end-user spend</td><td>15.9% CAGR 2024–29, constant currency<sup><a href="#s9">9</a></sup></td></tr><tr><td>Snowflake — Investor Day TAM</td><td>FY2026</td><td class='n'>$225B</td><td>Company-defined: data platform, AI, apps, collaboration</td><td>Rises to $460B by FY2031; vendor self-estimate<sup><a href="#s4">4</a>,<a href="#s5">5</a></sup></td></tr><tr><td>Grand View Research — DWaaS</td><td>2025</td><td class='n'>$11.6B</td><td>Cloud data-warehouse-as-a-service only</td><td>22.4% CAGR 2026–33<sup><a href="#s11">11</a></sup></td></tr><tr><td>SNS Insider — DWaaS</td><td>2024</td><td class='n'>$80.6B</td><td>DWaaS incl. operational data stores, services</td><td>21.8% CAGR 2025–32<sup><a href="#s12">12</a></sup></td></tr></tbody></table></div>
+<p><strong>Why they differ.</strong> The spread from about $12B to $225B is almost entirely definitional. The data-warehouse-as-a-service reports cover a single product category; the Grand View figure is smaller than Snowflake’s and Databricks’ combined revenue, so it cannot be the market Snowflake competes in. The two DWaaS reports also disagree with each other by roughly 7×, which signals inconsistent scoping in syndicated research. Gartner counts vendor DBMS revenue across all workloads and is the most rigorous base, but it excludes data engineering and AI services. Snowflake’s own figure is the widest because it includes applications, collaboration and AI opportunities that are only partly monetized today, and it is a vendor self-estimate.<sup><a href="#s4">4</a></sup></p>
+
+<h2>3. Bottom-up build</h2>
+<p><strong>Formula:</strong> TAM = Σ<sub>segments</sub> (number of target organizations × adoption rate × annual data-platform spend per adopting organization). Arithmetic performed in Python; results below.</p>
+<div class="tw"><table><thead><tr><th>Segment</th><th class="n">Organizations (#)</th><th class="n">Adoption (%)</th><th class="n">Spend / org / yr (USD)</th><th class="n">CY2025 spend ($B)</th><th>Inputs and sources</th></tr></thead><tbody><tr><td>Forbes Global 2000</td><td class='n'>2,000</td><td class='n'>100%</td><td class='n'>$23.95M</td><td class='n'>$47.9B</td><td class='src'>Count: Forbes 2026 list<sup><a href="#s18">18</a></sup>. Spend: $56T combined revenue × 3.5% IT intensity (est.) × 2.44% data-platform share of IT (Gartner DBMS ÷ total IT, 2025)<sup><a href="#s8">8</a>,<a href="#s10">10</a></sup> ÷ 2,000</td></tr><tr><td>Other large enterprises (≥$1B revenue)</td><td class='n'>3,000</td><td class='n'>100%</td><td class='n'>$2.14M</td><td class='n'>$6.4B</td><td class='src'>Count: 5,000 firms ≥$1B revenue in Global 5000 database<sup><a href="#s20">20</a></sup> less 2,000 G2K (est.). Spend: $2.5B avg. revenue (est.) × 3.5% × 2.44%</td></tr><tr><td>Mid-market (100+ employees)</td><td class='n'>1,955,000</td><td class='n'>60%</td><td class='n'>$40K</td><td class='n'>$46.9B</td><td class='src'>Count: 1.96M companies with 100+ employees<sup><a href="#s19">19</a></sup> less 5,000 above. Adoption and spend (est.): paid, non-bundled platform spend</td></tr><tr><td>Small businesses & digital natives (2–100 employees)</td><td class='n'>166,380,000</td><td class='n'>1%</td><td class='n'>$6K</td><td class='n'>$10.0B</td><td class='src'>Count: 166.38M companies with 2–100 employees<sup><a href="#s19">19</a></sup>. Adoption 1% (est.): data-intensive startups and digital natives</td></tr><tr class='tot'><td>Bottom-up total</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>$111.2B</td><td class='src'>Sum of segments, CY2025</td></tr></tbody></table></div>
+<p class="small">The data-platform share of IT spend (2.44%) is Gartner’s implied 2025 DBMS spend of $136.0B divided by Gartner’s 2025 total IT spend of $5,564B.<sup><a href="#s8">8</a>,<a href="#s10">10</a></sup> IT intensity of 3.5% of revenue, the $2.5B average revenue for non-G2K large firms, and the mid-market and small-business adoption and spend are estimates (est.). Public sector, education and non-profits are excluded because no reliable global count was found, which biases the build low.</p>
+
+<h2>4. Reconciliation</h2>
+<div class="tw"><table><thead><tr><th>Method</th><th class="n">CY2025 ($B)</th><th class="n">vs. base case (%)</th><th>Comment</th></tr></thead><tbody>
+<tr><td>Bottom-up build</td><td class="n">$111.2B</td><td class="n">-25.6%</td><td>Excludes public sector; lower bound</td></tr>
+<tr><td>Gartner DBMS (implied)</td><td class="n">$136.0B</td><td class="n">-9.1%</td><td>Core platform only</td></tr>
+<tr class="tot"><td>Base case: Gartner DBMS + 10% adjacency (est.)</td><td class="n">$149.6B</td><td class="n">0.0%</td><td>Selected TAM</td></tr>
+<tr><td>Snowflake Investor Day (FY2026)</td><td class="n">$225B</td><td class="n">50.4%</td><td>Upper bound; vendor-defined</td></tr>
+</tbody></table></div>
+<p>The bottom-up build lands about 18% below Gartner’s DBMS figure, a gap explained mainly by the excluded public-sector and education buyers and by conservative mid-market adoption. We anchor the base case on Gartner because it is built from vendor revenue rather than survey extrapolation, then add a 10% uplift (est.) for data engineering, governance and AI data services that Gartner’s DBMS definition omits and that Snowflake and Databricks now monetize (Databricks alone reports a $1.4B AI-products run-rate).<sup><a href="#s15">15</a></sup> Snowflake’s $225B is treated as an upside case rather than the base, because a meaningful part of it is not yet contestable spend. As a check, DBMS spend equals about 10.8% of Gartner’s 2025 software spend of $1,254B.<sup><a href="#s10">10</a></sup></p>
+
+<h2>5. SAM and SOM</h2>
+<svg viewBox="0 0 640 300" role="img" aria-label="TAM SAM SOM funnel" class="funnel">
+<polygon points="20,10 620,10 540,95 100,95" fill="#0B2545"/>
+<text x="320" y="47" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">TAM $150B (CY2025)</text>
+<text x="320" y="72" text-anchor="middle" fill="#cfd9e6" font-size="13">All data &amp; AI platform software, worldwide</text>
+<polygon points="105,102 535,102 465,187 175,187" fill="#3E5C80"/>
+<text x="320" y="139" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">SAM $51B (CY2025)</text>
+<text x="320" y="163" text-anchor="middle" fill="#e3e9f1" font-size="12.5">Cloud · ex-China · analytic, AI &amp; new OLTP</text>
+<polygon points="180,194 460,194 400,279 240,279" fill="#1F7A8C"/>
+<text x="320" y="231" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">SOM $13.9B</text>
+<text x="320" y="253" text-anchor="middle" fill="#e6f3f5" font-size="12">CY2030, 10% of SAM</text>
+</svg>
+<div class="tw"><table><thead><tr><th>Filter applied to TAM</th><th class="n">CY2025 (%)</th><th class="n">CY2030 (%)</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Cloud-deployed share of spend</td><td class="n">67%</td><td class="n">80%</td><td class="src">est.; Gartner cloud share rose from 61% (2023) to 64% (2024)<sup><a href="#s7">7</a>,<a href="#s6">6</a></sup></td></tr>
+<tr><td>Geography reachable (excludes mainland China)</td><td class="n">92%</td><td class="n">92%</td><td class="src">est.; Snowflake runs on AWS, Azure and GCP regions outside China</td></tr>
+<tr><td>Workload fit (analytics, AI, data engineering, new Postgres OLTP)</td><td class="n">55%</td><td class="n">60%</td><td class="src">est.; legacy OLTP on Oracle/SQL Server largely unaddressed</td></tr>
+<tr class="tot"><td>SAM</td><td class="n">$50.7B</td><td class="n">$138.7B</td><td class="src">TAM × the three filters</td></tr>
+</tbody></table></div>
+<p><strong>SOM (CY2030): $13.9B</strong>, or 10% of SAM. Snowflake’s estimated share of SAM is 8.8% today; we assume a modest gain as AI workloads land on the platform, offset by Databricks’ faster growth. The SOM implies a 25.5% product-revenue CAGR from FY2026, below the 36% guided for FY2027<sup><a href="#s1">1</a></sup> because growth typically decays at scale, and above Morningstar’s earlier 23% five-year expectation.<sup><a href="#s13">13</a></sup> A bear case at 8% share gives $11.1B; a bull case at 13% gives $18.0B.</p>
+<h3>Reference companies as a share of TAM and SAM (CY2025)</h3>
+<div class="tw"><table><thead><tr><th>Company (metric)</th><th class="n">Revenue ($B)</th><th class="n">Share of TAM (%)</th><th class="n">Share of SAM (%)</th></tr></thead><tbody><tr><td>Snowflake (FY26 product rev., est.)</td><td class='n'>$4.46B</td><td class='n'>3.0%</td><td class='n'>8.8%</td></tr><tr><td>Snowflake (FY26 total rev.)</td><td class='n'>$4.70B</td><td class='n'>3.1%</td><td class='n'>9.3%</td></tr><tr><td>Databricks (run-rate, Jan 2026)</td><td class='n'>$5.40B</td><td class='n'>3.6%</td><td class='n'>10.6%</td></tr><tr><td>MongoDB (FY26 total rev.)</td><td class='n'>$2.46B</td><td class='n'>1.6%</td><td class='n'>4.9%</td></tr><tr><td>Teradata (CY2025 total rev.)</td><td class='n'>$1.66B</td><td class='n'>1.1%</td><td class='n'>3.3%</td></tr><tr><td>AWS, Microsoft, Google, Oracle (data platform lines)</td><td class='n'>Not disclosed</td><td class='n'>n/a</td><td class='n'>n/a</td></tr></tbody></table></div>
+<p class="small">Sources: Snowflake<sup><a href="#s1">1</a>,<a href="#s3">3</a></sup>, Databricks run-rate (private; annualized, not audited revenue)<sup><a href="#s15">15</a></sup>, MongoDB<sup><a href="#s17">17</a></sup>, Teradata<sup><a href="#s16">16</a></sup>. MongoDB is mostly operational-database spend and overlaps SAM only partly. Databricks has since passed a $7B run-rate, growing more than 80%.<sup><a href="#s14">14</a></sup> Snowflake plus Databricks together hold about 19% of SAM, consistent with a still-fragmented market where hyperscalers capture much of the growth.<sup><a href="#s21">21</a></sup></p>
+
+<h2>6. Segment breakdown</h2>
+<div class="two"><div><h3>By customer size (from bottom-up mix)</h3><div class='tw'><table><thead><tr><th>Segment</th><th class='n'>Share of TAM (%)</th><th class='n'>CY2025 ($B)</th></tr></thead><tbody><tr><td>Forbes Global 2000</td><td class='n'>43.1%</td><td class='n'>$64.4B</td></tr><tr><td>Other large enterprises (≥$1B revenue)</td><td class='n'>5.8%</td><td class='n'>$8.6B</td></tr><tr><td>Mid-market (100+ employees)</td><td class='n'>42.2%</td><td class='n'>$63.1B</td></tr><tr><td>Small businesses & digital natives (2–100 employees)</td><td class='n'>9.0%</td><td class='n'>$13.4B</td></tr></tbody></table></div></div>
+<div><h3>By workload (est.)</h3><div class='tw'><table><thead><tr><th>Segment</th><th class='n'>Share of TAM (%)</th><th class='n'>CY2025 ($B)</th></tr></thead><tbody><tr><td>Analytical DBMS (warehouse / lakehouse)</td><td class='n'>36.4%</td><td class='n'>$54.4B</td></tr><tr><td>Operational DBMS (OLTP, NoSQL, vector)</td><td class='n'>54.5%</td><td class='n'>$81.6B</td></tr><tr><td>Data engineering, governance & AI data services</td><td class='n'>9.1%</td><td class='n'>$13.6B</td></tr></tbody></table></div></div></div>
+<h3>By region (est.)</h3><div class='tw'><table><thead><tr><th>Segment</th><th class='n'>Share of TAM (%)</th><th class='n'>CY2025 ($B)</th></tr></thead><tbody><tr><td>North America</td><td class='n'>45.0%</td><td class='n'>$67.3B</td></tr><tr><td>EMEA</td><td class='n'>28.0%</td><td class='n'>$41.9B</td></tr><tr><td>Asia-Pacific (incl. China)</td><td class='n'>22.0%</td><td class='n'>$32.9B</td></tr><tr><td>Latin America & other</td><td class='n'>5.0%</td><td class='n'>$7.5B</td></tr></tbody></table></div>
+<p class="small">Customer-size shares apply the bottom-up mix to the base-case TAM. Workload split assumes analytic DBMS at 40% of core DBMS (est.) with adjacency set at the 10% uplift. Regional split is an estimate (est.) weighted toward North America, reflecting its lead in cloud data-platform adoption; no primary regional split was publicly available.</p>
+
+<h2>7. Growth: history, forecast, drivers and headwinds</h2>
+<div class="two"><div><h3>Historical (Gartner DBMS)</h3><div class="tw"><table><thead><tr><th>Year</th><th class="n">Spend ($B)</th><th class="n">YoY (%)</th></tr></thead><tbody><tr><td>2022 (implied)</td><td class='n'>$91.0B</td><td class='n'>n/a</td></tr><tr><td>2023</td><td class='n'>$103.2B</td><td class='n'>13.4%</td></tr><tr><td>2024</td><td class='n'>$119.7B</td><td class='n'>16.0%</td></tr><tr><td>2025 (implied)</td><td class='n'>$136.0B</td><td class='n'>13.6%</td></tr></tbody></table></div>
+<p class="small">2022 back-solved from 13.4% growth in 2023; 2025 implied from the 2026 forecast.<sup><a href="#s7">7</a>,<a href="#s8">8</a></sup> Historical CAGR 2022–2025: <strong>14.3%</strong>.</p></div>
+<div><h3>Base-case forecast</h3><div class="tw"><table><thead><tr><th>Year</th><th class="n">TAM ($B)</th><th class="n">YoY (%)</th><th class="n">SAM ($B)</th><th class="n">YoY (%)</th></tr></thead><tbody><tr><td>2025</td><td class='n'>$149.6B</td><td class='n'>n/a</td><td class='n'>$50.7B</td><td class='n'>n/a</td></tr><tr><td>2026</td><td class='n'>$175.0B</td><td class='n'>17.0%</td><td class='n'>$62.8B</td><td class='n'>23.8%</td></tr><tr><td>2027</td><td class='n'>$203.9B</td><td class='n'>16.5%</td><td class='n'>$77.2B</td><td class='n'>23.0%</td></tr><tr><td>2028</td><td class='n'>$236.5B</td><td class='n'>16.0%</td><td class='n'>$94.4B</td><td class='n'>22.3%</td></tr><tr><td>2029</td><td class='n'>$273.2B</td><td class='n'>15.5%</td><td class='n'>$114.8B</td><td class='n'>21.6%</td></tr><tr><td>2030</td><td class='n'>$314.1B</td><td class='n'>15.0%</td><td class='n'>$138.7B</td><td class='n'>20.9%</td></tr></tbody></table></div>
+<p class="small">Growth path 17% → 15% (est.). TAM CAGR 16.0% sits between Gartner’s 16.3% (2024–29, derived)<sup><a href="#s9">9</a></sup> and Snowflake’s implied 15.4% ($225B → $460B).<sup><a href="#s5">5</a></sup></p></div></div>
+<div class="two">
+<div class="box"><h3>Drivers</h3><ul>
+<li><strong>AI and agent workloads.</strong> Snowflake attributes its third straight quarter of acceleration partly to AI revenue;<sup><a href="#s1">1</a></sup> Gartner expects vector databases to grow at a 75.3% CAGR.<sup><a href="#s8">8</a></sup></li>
+<li><strong>Cloud migration.</strong> Cloud reached 64% of DBMS spend in 2024;<sup><a href="#s6">6</a></sup> Teradata’s public-cloud ARR grew 15% while its total revenue fell 5%.<sup><a href="#s16">16</a></sup></li>
+<li><strong>Data volumes and analytics.</strong> Gartner forecasts DBMS growth of 18.4% in 2026, citing data volumes and analytic workloads.<sup><a href="#s8">8</a></sup></li>
+<li><strong>Expansion inside large accounts.</strong> Snowflake net revenue retention is 126% with 828 customers above $1M, up 27%;<sup><a href="#s1">1</a></sup> Databricks reports retention above 140%.<sup><a href="#s15">15</a></sup></li>
+<li><strong>Software budgets.</strong> Gartner projects software spending growth of 15.1% in 2026.<sup><a href="#s10">10</a></sup></li></ul></div>
+<div class="box"><h3>Headwinds</h3><ul>
+<li><strong>Open table formats.</strong> Snowflake lists Iceberg tables and tiered storage pricing among factors that can reduce consumption.<sup><a href="#s1">1</a></sup></li>
+<li><strong>Hyperscaler bundling.</strong> Gartner reports hyperscalers captured massive DBMS growth in 2025 while legacy vendors declined.<sup><a href="#s21">21</a></sup></li>
+<li><strong>Cost optimization.</strong> Snowflake cites customers optimizing consumption, rationalizing budgets and shortening contracts as risks.<sup><a href="#s1">1</a></sup></li>
+<li><strong>Price and efficiency deflation.</strong> Adaptive warehouses and AI credit pricing can lower revenue per workload.<sup><a href="#s1">1</a></sup></li>
+<li><strong>Share shift and competition.</strong> Gartner’s 15-year ranking shows share moving from incumbents to cloud platforms,<sup><a href="#s22">22</a></sup> and Databricks is growing more than twice as fast as Snowflake.<sup><a href="#s14">14</a></sup></li></ul></div></div>
+
+<h2>8. Sensitivity</h2>
+<p>Base-case TAM (CY2025, $B) when the two most uncertain bottom-up inputs move ±20%: adoption rate (mid-market and small-business segments; enterprise adoption is capped at 100%) and annual spend per customer (all segments). Each cell scales the base case by the change in the bottom-up total.</p>
+<div class="tw grid"><table><tr><th>Adoption rate ↓ / Spend per customer →</th><th class='n'>-20%</th><th class='n'>-10%</th><th class='n'>+0%</th><th class='n'>+10%</th><th class='n'>+20%</th></tr><tr><th>-20%</th><td class='n'>$107B</td><td class='n'>$121B</td><td class='n'>$134B</td><td class='n'>$148B</td><td class='n'>$161B</td></tr><tr><th>-10%</th><td class='n'>$114B</td><td class='n'>$128B</td><td class='n'>$142B</td><td class='n'>$156B</td><td class='n'>$170B</td></tr><tr><th>+0%</th><td class='n'>$120B</td><td class='n'>$135B</td><td class='n base'>$150B</td><td class='n'>$165B</td><td class='n'>$179B</td></tr><tr><th>+10%</th><td class='n'>$126B</td><td class='n'>$142B</td><td class='n'>$157B</td><td class='n'>$173B</td><td class='n'>$189B</td></tr><tr><th>+20%</th><td class='n'>$132B</td><td class='n'>$148B</td><td class='n'>$165B</td><td class='n'>$181B</td><td class='n'>$198B</td></tr></table></div>
+<p class="small">Range: $107B to $198B. Spend per customer moves TAM about twice as much as adoption, because enterprise segments are already fully penetrated.</p>
+
+<h2>9. Key assumptions and risks</h2>
+<div class="two">
+<div class="box"><h3>Assumptions</h3><ul>
+<li>10% adjacency uplift over Gartner DBMS (est.).</li>
+<li>IT intensity of 3.5% of revenue; data-platform share of IT fixed at 2.44% (derived).</li>
+<li>Cloud share rising to 80% and workload fit to 60% by 2030 (est.).</li>
+<li>Snowflake share of SAM rising from 8.8% to 10% (est.).</li>
+<li>Databricks run-rate treated as a revenue proxy; not audited.</li></ul></div>
+<div class="box"><h3>Risks to the model</h3><ul>
+<li>Gartner 2025 figure is implied from a forecast abstract, not the published 2025 share total.</li>
+<li>Syndicated DWaaS estimates are inconsistent and were used only to show scope variance.</li>
+<li>Company counts come from dated or secondary sources (BoldData 2022; Global 5000 c. 2021).</li>
+<li>AI could expand TAM faster than modeled (toward Snowflake’s $460B) or shift spend to model providers.</li>
+<li>FX: all figures are nominal USD; a weaker dollar would inflate non-US spend.</li></ul></div></div>
+<p class="note">This model is illustrative, built from public sources and stated estimates, and is not investment advice.</p>
+
+<h2>Sources</h2>
+<ol class="srcs"><li id="s1">Snowflake, “Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027” (Form 8-K Ex. 99.1). <a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000033/fy2027q2earnings.htm">https://www.sec.gov/Archives/edgar/data/1640147/000164014726000033/fy2027q2earnings.htm</a> — Sep 2, 2026.</li><li id="s2">Snowflake, “Snowflake Reports Financial Results for the Fourth Quarter and Full-Year of Fiscal 2026”. <a href="https://investors.snowflake.com/news/news-details/2026/Snowflake-Reports-Financial-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2026/default.aspx">https://investors.snowflake.com/news/news-details/2026/Snowflake-Reports-Financial-Results-for-the-Fourth-Quarter-and-Full-Year-of-Fiscal-2026/default.aspx</a> — Feb 25, 2026.</li><li id="s3">Snowflake Inc., Form 10-K for fiscal year ended Jan 31, 2026. <a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm">https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm</a> — 2026.</li><li id="s4">Quartr, “Snowflake (SNOW) Investor Day 2026 Summary”. <a href="https://quartr.com/events/snowflake-inc-snow-investor-day-2026_3g5auKqX">https://quartr.com/events/snowflake-inc-snow-investor-day-2026_3g5auKqX</a> — Jun 4, 2026.</li><li id="s5">TheStreet, “Snowflake stock gets a bold AI call from Wall Street” (BofA note on Investor Day TAM). <a href="https://www.thestreet.com/investing/snowflake-stock-gets-a-bold-ai-call-from-wall-street">https://www.thestreet.com/investing/snowflake-stock-gets-a-bold-ai-call-from-wall-street</a> — Jun 9, 2026.</li><li id="s6">Gartner, “Market Share: Database Management Systems, Worldwide, 2024” (abstract). <a href="https://www.gartner.com/en/documents/6494271">https://www.gartner.com/en/documents/6494271</a> — May 20, 2025.</li><li id="s7">Gartner, “Market Share: Database Management Systems, Worldwide, 2023” (abstract). <a href="https://www.gartner.com/en/documents/5441963">https://www.gartner.com/en/documents/5441963</a> — May 17, 2024.</li><li id="s8">Gartner, “Forecast: Database Management Systems, Worldwide, 2023–2029, 2025 Update” (abstract). <a href="https://www.gartner.com/en/documents/7229830">https://www.gartner.com/en/documents/7229830</a> — Dec 1, 2025.</li><li id="s9">Gartner, “Forecast Analysis: Database Management Systems, Worldwide” (abstract). <a href="https://www.gartner.com/en/documents/6885066">https://www.gartner.com/en/documents/6885066</a> — Aug 26, 2025.</li><li id="s10">Gartner, “Gartner Forecasts Worldwide IT Spending to Grow 13.5% in 2026, Totaling $6.31 Trillion”. <a href="https://gartner.com/en/newsroom/press-releases/2026-04-22-gartner-forecasts-worldwide-it-spending-to-grow-13-point-5-percent-in-2026-totaling-6-point-31-trillion-dollars">https://gartner.com/en/newsroom/press-releases/2026-04-22-gartner-forecasts-worldwide-it-spending-to-grow-13-point-5-percent-in-2026-totaling-6-point-31-trillion-dollars</a> — Apr 22, 2026.</li><li id="s11">Grand View Research, “Data Warehouse As A Service Market … 2026–2033” (reseller listing, GII). <a href="https://www.gii.tw/report/grvi2068118-data-warehouse-service-market-size-share-trends.html">https://www.gii.tw/report/grvi2068118-data-warehouse-service-market-size-share-trends.html</a> — 2026.</li><li id="s12">SNS Insider via GlobeNewswire, “Data Warehouse as a Service Market Size to Reach USD 390.0 Billion by 2032”. <a href="https://www.globenewswire.com/fr/news-release/2025/09/11/3148651/0/en/p.html">https://www.globenewswire.com/fr/news-release/2025/09/11/3148651/0/en/p.html</a> — Sep 11, 2025.</li><li id="s13">Morningstar, “After Earnings, Is Snowflake Stock a Buy, a Sell, or Fairly Valued?”. <a href="https://www.morningstar.com/stocks/after-earnings-is-snowflake-stock-buy-sell-or-fairly-valued-6">https://www.morningstar.com/stocks/after-earnings-is-snowflake-stock-buy-sell-or-fairly-valued-6</a> — May 28, 2025.</li><li id="s14">Databricks, “Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate…”. <a href="https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales">https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales</a> — Aug 13, 2026.</li><li id="s15">Databricks, “Databricks Grows >65% YoY, Surpasses $5.4 Billion Revenue Run-Rate…”. <a href="https://www.prnewswire.com/news-releases/databricks-grows-65-yoy-surpasses-5-4-billion-revenue-run-rate-doubles-down-on-lakebase-and-genie-302682674.html">https://www.prnewswire.com/news-releases/databricks-grows-65-yoy-surpasses-5-4-billion-revenue-run-rate-doubles-down-on-lakebase-and-genie-302682674.html</a> — Feb 9, 2026.</li><li id="s16">Teradata Corp., Form 10-K for fiscal year 2025. <a href="https://www.sec.gov/Archives/edgar/data/816761/000162828026012671/tdc-20251231.htm">https://www.sec.gov/Archives/edgar/data/816761/000162828026012671/tdc-20251231.htm</a> — 2026.</li><li id="s17">MongoDB, “MongoDB, Inc. Announces Fourth Quarter Fiscal 2026 Financial Results”. <a href="https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-fourth-quarter-fiscal-2026-financial">https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-fourth-quarter-fiscal-2026-financial</a> — Mar 2, 2026.</li><li id="s18">Universal Health Services press release citing Forbes Global 2000 2026 totals. <a href="https://uhs.com/news/universal-health-services-inc-ranks-on-forbes-global-2000-list-24/">https://uhs.com/news/universal-health-services-inc-ranks-on-forbes-global-2000-list-24/</a> — Aug 6, 2026.</li><li id="s19">BoldData figures reported by Punchline Gloucester, “World surpasses 300 million companies”. <a href="https://www.punchline-gloucester.com/articles/aanews/world-surpasses-300-million-companies-with-32000-in-gloucestershire">https://www.punchline-gloucester.com/articles/aanews/world-surpasses-300-million-companies-with-32000-in-gloucestershire</a> — Jun 22, 2022.</li><li id="s20">BIIA, “News from the smallest database on the 5000 largest companies” (Global 5000). <a href="https://www.biia.com/news-from-the-smallest-database-on-the-5000-largest-companies">https://www.biia.com/news-from-the-smallest-database-on-the-5000-largest-companies</a> — c. 2021.</li><li id="s21">Gartner, “Market Share: Database Management Systems, Worldwide, 2025” (abstract). <a href="https://www.gartner.com/en/documents/7834381">https://www.gartner.com/en/documents/7834381</a> — May 11, 2026.</li><li id="s22">The Register, “The spaghettified DBMS chart that shows Oracle's crown is slowly slipping”. <a href="https://www.theregister.com/2026/04/21/gartner_bamboozling_dbms_chart_shows/">https://www.theregister.com/2026/04/21/gartner_bamboozling_dbms_chart_shows/</a> — Apr 21, 2026.</li></ol>
+</main></body></html>

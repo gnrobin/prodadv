@@ -1,0 +1,250 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rogo Tearsheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@400;500&display=swap">
+<style>
+/* Layout: single print-width column; navy masthead band, then grid tables, SWOT 2x2, sources */
+:root{
+  --bg:#F6F7FB; --paper:#FFFFFF; --ink:#151A33; --muted:#5A6180; --rule:#DFE2EE;
+  --navy:#1E2761; --navy-soft:#E8EBF7; --on-navy:#FFFFFF; --stripe:#F3F4FA;
+  --good:#1C7C54; --warn:#A8620B; --bad:#B23B3B;
+  --font-body:"Google Sans","Product Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"Google Sans Code",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1122; --paper:#161A31; --ink:#E7E9F4; --muted:#A1A7C4; --rule:#2B3152;
+  --navy:#9FB0F0; --navy-soft:#222A52; --on-navy:#0E1122; --stripe:#1B2040;
+  --good:#5FD3A0; --warn:#E8A94F; --bad:#F08A8A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1122; --paper:#161A31; --ink:#E7E9F4; --muted:#A1A7C4; --rule:#2B3152;
+  --navy:#9FB0F0; --navy-soft:#222A52; --on-navy:#0E1122; --stripe:#1B2040;
+  --good:#5FD3A0; --warn:#E8A94F; --bad:#F08A8A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;padding-inline:16px;padding-block:24px 48px}
+.sheet{max-width:960px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.mast{background:var(--navy);color:var(--on-navy);padding:28px 32px 24px;display:grid;gap:14px}
+.mast .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.mast h1{margin:0;font-size:clamp(28px,5vw,40px);font-weight:700;line-height:1.1;text-wrap:balance}
+.mast p{margin:0;max-width:68ch;opacity:.92}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-bottom:1px solid var(--rule)}
+.kpi{padding:16px 20px;border-right:1px solid var(--rule)}
+.kpi:last-child{border-right:0}
+.kpi .v{font-size:24px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.kpi .n{font-size:12px;color:var(--muted)}
+main{padding:8px 32px 32px;display:grid;gap:8px}
+section{padding-top:20px;min-width:0}
+h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--navy)}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:75ch}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;background:var(--navy-soft);color:var(--ink);padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--stripe)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv td:first-child{color:var(--muted);width:32%;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.two>*{min-width:0}
+ul{margin:0;padding-left:18px}
+li{margin-bottom:6px}
+.swot{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.swot>div{background:var(--paper);padding:14px 16px;min-width:0}
+.swot h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.s h3{color:var(--good)} .w h3{color:var(--warn)} .o h3{color:var(--navy)} .t h3{color:var(--bad)}
+.bars{display:grid;gap:8px;max-width:560px}
+.bar{display:grid;grid-template-columns:88px 1fr 64px;align-items:center;gap:10px;font-size:13px}
+.bar .track{height:14px;background:var(--stripe);border-radius:2px}
+.bar .fill{height:100%;background:var(--navy);border-radius:2px}
+.bar .val{font-family:var(--font-data);text-align:right;font-variant-numeric:tabular-nums}
+.bar .lab{color:var(--muted)}
+.note{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.hi{color:var(--bad)} .md{color:var(--warn)} .lo{color:var(--good)}
+.risk td:first-child{font-weight:500}
+.src{font-size:13px;columns:2 300px;column-gap:24px}
+.src li{break-inside:avoid}
+a{color:var(--navy)}
+a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+footer{padding:14px 32px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media (max-width:560px){.mast,main,footer{padding-left:18px;padding-right:18px}.kpi{border-right:0;border-bottom:1px solid var(--rule)}}
+@media print{body{background:#fff;padding:0}.sheet{border:0}}
+</style>
+
+<div class="sheet">
+<header class="mast">
+  <div class="eyebrow">Company Tearsheet · Vertical AI for Financial Services · As of Oct 7, 2026</div>
+  <h1>Rogo Technologies</h1>
+  <p>Rogo sells an agentic AI platform to investment banks, PE, and asset managers that turns research, modeling, and deal work into cited Excel, PowerPoint, and Word output in firm templates. It has the most momentum in its category: ARR more than tripled to roughly $50M in 2026, it raised $160M at a $2B valuation in April, and five global banks became shareholders in September. The bull case is depth in bank workflows; the bear case is a ~40x revenue multiple against frontier labs and data incumbents moving into the same work.</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="l">ARR</div><div class="v">&gt;$50M</div><div class="n">Sep 2026, up from ~$15M at YE25</div></div>
+  <div class="kpi"><div class="l">Valuation</div><div class="v">$2.0B</div><div class="n">Series D post, Apr 2026</div></div>
+  <div class="kpi"><div class="l">Total raised</div><div class="v">~$340M</div><div class="n">7 rounds incl. Sep 2026 strategic</div></div>
+  <div class="kpi"><div class="l">Users</div><div class="v">50K+</div><div class="n">350+ institutions</div></div>
+</div>
+
+<main>
+<section>
+  <h2>Company Overview</h2>
+  <div class="two">
+    <div class="tw"><table class="kv"><tbody>
+      <tr><td>Founded</td><td>Late 2021, New York (emerged from stealth early 2024)</td></tr>
+      <tr><td>HQ / offices</td><td>New York; London (opened Jan 2026); San Francisco (engineering, 2026); expanding in APAC</td></tr>
+      <tr><td>Employees</td><td>~190 (third-party estimate)</td></tr>
+      <tr><td>Stage</td><td>Private, Series D + strategic</td></tr>
+      <tr><td>Business model</td><td>Enterprise subscription; usage metered via credits (Credit Center, Jun 2026); no public pricing</td></tr>
+    </tbody></table></div>
+    <div class="tw"><table class="kv"><tbody>
+      <tr><td>CEO / co-founder</td><td>Gabriel Stengel (ex-Lazard)</td></tr>
+      <tr><td>Co-founder</td><td>John Willett (ex-JPMorgan); leads London</td></tr>
+      <tr><td>Co-founder</td><td>Tumas Rackaitis (founding CTO)</td></tr>
+      <tr><td>CTO</td><td>Joe Xavier, hired Jul 2026 (ex-Grammarly CTO; Amazon, Twitter, Microsoft)</td></tr>
+      <tr><td>Recognition</td><td>Founders on Forbes 30 Under 30 Finance, 2026</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section>
+  <h2>Products &amp; Services</h2>
+  <div class="two">
+    <div>
+      <h3>Core platform</h3>
+      <ul>
+        <li><strong>Research &amp; analysis:</strong> chat Q&amp;A over filings, transcripts, market data, and firm content, with response-level citations.</li>
+        <li><strong>Office output:</strong> agentic spreadsheets with in-cell citations, plus decks and memos in firm templates; launch partner for Microsoft Copilot in Excel.</li>
+        <li><strong>Firm data:</strong> SharePoint and data-warehouse connectors so CIMs, IC memos, and pitch books sit alongside public data.</li>
+        <li><strong>Rogo Intelligence:</strong> captures firm best practices as reusable institutional memory.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Agents &amp; recent launches</h3>
+      <ul>
+        <li><strong>Felix</strong> (2026): autonomous agent for multi-step work such as deal screening, CIM drafting, buyer outreach, and data-room diligence; tasks delegated by email.</li>
+        <li><strong>Deal Room</strong> (Aug 6, 2026) and <strong>Rivanna</strong> acquisition (Aug 11, 2026) for data-room querying.</li>
+        <li><strong>Subset</strong> acquisition: in-Excel analysis and model population.</li>
+        <li><strong>Model Broker:</strong> routes across OpenAI, Anthropic, and Google models alongside Rogo's own fine-tuned financial reasoning models; also listed on Anthropic's Claude Marketplace.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:10px">Segments: started in investment banking; now sold into PE and private credit, asset and wealth management, equity research, corporate and commercial banking, and corporate finance teams. Named customers include Rothschild &amp; Co, Jefferies, Lazard, Moelis, Nomura, and Baird.</p>
+</section>
+
+<section>
+  <h2>Financial Snapshot</h2>
+  <div class="two">
+    <div class="tw"><table><thead><tr><th>Metric</th><th class="num">Value</th><th>Date / basis</th></tr></thead><tbody>
+      <tr><td>ARR</td><td class="num">~$15M</td><td>End of 2025</td></tr>
+      <tr><td>ARR</td><td class="num">&gt;$50M</td><td>Sep 2026 (The Information)</td></tr>
+      <tr><td>ARR growth</td><td class="num">&gt;3x</td><td>YTD 2026; &gt;50% QoQ in Q2</td></tr>
+      <tr><td>ARR target</td><td class="num">~$100M</td><td>Early 2027, reported run-rate</td></tr>
+      <tr><td>EV / ARR</td><td class="num">~40x</td><td>$2B on ~$50M</td></tr>
+      <tr><td>Profitability</td><td class="num">n/d</td><td>Not disclosed; heavy forward-deployed headcount</td></tr>
+    </tbody></table></div>
+    <div>
+      <h3>Platform users (thousands)</h3>
+      <div class="bars" role="img" aria-label="Rogo users grew from 25 thousand in January 2026 to over 50 thousand in September 2026">
+        <div class="bar"><span class="lab">Jan 2026</span><div class="track"><div class="fill" style="width:50%"></div></div><span class="val">25K</span></div>
+        <div class="bar"><span class="lab">Apr 2026</span><div class="track"><div class="fill" style="width:70%"></div></div><span class="val">35K</span></div>
+        <div class="bar"><span class="lab">Jul 2026</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="val">40K</span></div>
+        <div class="bar"><span class="lab">Sep 2026</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">50K+</span></div>
+      </div>
+      <p class="note" style="margin-top:8px">Company-reported "professionals using Rogo"; institutions grew from 250+ (Apr) to 350+ (Sep).</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:18px">Funding history</h3>
+  <div class="tw"><table><thead><tr><th>Date</th><th>Round</th><th class="num">Amount</th><th>Lead / notable</th><th class="num">Post-money</th></tr></thead><tbody>
+    <tr><td>Oct 2021</td><td>Pre-seed</td><td class="num">$4M</td><td>n/d</td><td class="num">n/d</td></tr>
+    <tr><td>Feb 2024</td><td>Seed</td><td class="num">$7M</td><td>AlleyCorp</td><td class="num">n/d</td></tr>
+    <tr><td>Oct 2024</td><td>Series A</td><td class="num">$18.5M</td><td>Khosla; Mantis, Jack Altman, Eric Schmidt</td><td class="num">n/d</td></tr>
+    <tr><td>May 2025</td><td>Series B</td><td class="num">$50M</td><td>Thrive Capital</td><td class="num">~$350M</td></tr>
+    <tr><td>Jan 2026</td><td>Series C</td><td class="num">$75M</td><td>Sequoia</td><td class="num">~$750M</td></tr>
+    <tr><td>Apr 2026</td><td>Series D</td><td class="num">$160M</td><td>Kleiner Perkins; Sequoia, Thrive, Khosla, J.P. Morgan Growth</td><td class="num">~$2.0B</td></tr>
+    <tr><td>Sep 2026</td><td>Strategic</td><td class="num">~$30M</td><td>Barclays, BNP Paribas, Citi Ventures, MUFG, Société Générale</td><td class="num">n/d</td></tr>
+  </tbody></table></div>
+  <p class="note">Round dates and Series B valuation come from third-party trackers and may differ slightly from company announcements. Strategic round size was not officially disclosed.</p>
+</section>
+
+<section>
+  <h2>SWOT Analysis</h2>
+  <div class="swot">
+    <div class="s"><h3>Strengths</h3><ul>
+      <li>Category revenue leader at &gt;$50M ARR, growing faster than closest rival Hebbia.</li>
+      <li>Founders are ex-bankers; forward-deployed bankers and engineers drive adoption inside firms.</li>
+      <li>Produces finished deliverables in Office formats, which research-first tools do not.</li>
+      <li>Blue-chip investors plus five global banks on the cap table.</li>
+    </ul></div>
+    <div class="w"><h3>Weaknesses</h3><ul>
+      <li>No proprietary content; depends on licensed data feeds and frontier models.</li>
+      <li>Optimized for standard IB workflows; less flexible for bespoke processes.</li>
+      <li>Services-heavy deployment model weighs on margins.</li>
+      <li>Metered, opaque pricing can slow procurement.</li>
+    </ul></div>
+    <div class="o"><h3>Opportunities</h3><ul>
+      <li>Expansion from IB into PE, credit, wealth, corporate banking, and corporate FP&amp;A.</li>
+      <li>Europe and APAC growth, helped by bank shareholders in London, Paris, and Tokyo.</li>
+      <li>Felix agents move pricing from seats toward work completed.</li>
+      <li>Tuck-in M&amp;A (Subset, Rivanna) to add workflow depth.</li>
+    </ul></div>
+    <div class="t"><h3>Threats</h3><ul>
+      <li>Frontier labs selling directly to banks (e.g., Claude for Financial Services).</li>
+      <li>Bloomberg, FactSet, and S&amp;P Capital IQ bundling AI into seats banks already pay for.</li>
+      <li>Hebbia winning large mandates (Morgan Stanley, ~5,000 bankers, after a bake-off with Rogo).</li>
+      <li>A high-profile AI error or data breach could slow sector adoption.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Competitive Positioning</h2>
+  <p>Rogo positions as the "do the work" layer for deal teams: it generates the model, deck, or memo. Competitors either own the content (AlphaSense, data terminals), focus on document analysis at scale (Hebbia), or sit inside tools the bank already licenses (Copilot, Capital IQ Pro).</p>
+  <div class="tw"><table><thead><tr><th>Company</th><th>Positioning</th><th>Scale signal</th><th>Edge vs. Rogo</th></tr></thead><tbody>
+    <tr><td><strong>Hebbia</strong></td><td>Document intelligence (Matrix) for asset managers and banks</td><td>~$50M ARR; $700M val (2024)</td><td>Large-scale document extraction; Morgan Stanley win</td></tr>
+    <tr><td><strong>AlphaSense</strong></td><td>Licensed research and expert-call content plus AI</td><td>Best-capitalized in category; owns Tegus</td><td>500M+ documents and 300K+ expert transcripts</td></tr>
+    <tr><td><strong>Model ML</strong></td><td>Deliverables built from the firm's own systems</td><td>Earlier stage</td><td>Office/Teams plugins, MCP support</td></tr>
+    <tr><td><strong>Data incumbents</strong></td><td>Bloomberg, FactSet, S&amp;P Capital IQ Pro</td><td>Entrenched seat licenses</td><td>Own the data; can bundle AI at marginal cost</td></tr>
+    <tr><td><strong>Frontier labs / Microsoft</strong></td><td>Anthropic, OpenAI finance offerings; Copilot in Excel</td><td>Massive distribution</td><td>Model ownership; also Rogo partners</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>Key Risks &amp; Concerns</h2>
+  <div class="tw"><table class="risk"><thead><tr><th>Risk</th><th>Severity</th><th>Detail</th></tr></thead><tbody>
+    <tr><td>Platform disintermediation</td><td><span class="pill hi">High</span></td><td>Labs whose models Rogo routes to now sell finance products directly; the CEO argues workflow depth protects Rogo, but the overlap is real.</td></tr>
+    <tr><td>Valuation</td><td><span class="pill hi">High</span></td><td>~40x ARR requires the reported path to ~$100M ARR by early 2027 to hold.</td></tr>
+    <tr><td>Data dependency</td><td><span class="pill md">Medium</span></td><td>Relies on outside data providers and incumbent licenses that could reprice or restrict access.</td></tr>
+    <tr><td>Bank-shareholder conflicts</td><td><span class="pill md">Medium</span></td><td>Competing banks on the cap table raise governance and data-isolation questions for clients.</td></tr>
+    <tr><td>Pilot-to-production conversion</td><td><span class="pill md">Medium</span></td><td>Category ARR often includes pilots; renewals and seat expansion are the real test.</td></tr>
+    <tr><td>Regulatory</td><td><span class="pill lo">Low–Med</span></td><td>Scrutiny of AI in regulated workflows could require product changes by jurisdiction.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ol class="src">
+    <li><a href="https://www.tullahomanews.com/?p=102257" target="_blank" rel="noopener">PRNewswire: Rogo raises $160M Series D (Apr 29, 2026)</a></li>
+    <li><a href="https://dealroom.co/news/128138-rogo-raises-160m-at-2b-to-bring-ai-to-investment-bankings-back-office/" target="_blank" rel="noopener">Dealroom: $160M at $2B</a></li>
+    <li><a href="https://fintech.global/2026/01/28/rogo-raises-75m-series-c-to-scale-ai-finance-platform/" target="_blank" rel="noopener">FinTech Global: $75M Series C, London office</a></li>
+    <li><a href="https://digg.com/ai/gpp9r7ys" target="_blank" rel="noopener">The Information via Digg: ARR tops $50M</a></li>
+    <li><a href="https://axios.com/2026/07/16/ai-software-wall-street-rogo" target="_blank" rel="noopener">Axios: Rogo hires ex-Grammarly CTO (Jul 2026)</a></li>
+    <li><a href="https://www.citi.com/ventures/perspectives/pressrelease/investing-in-rogo-qanda.html" target="_blank" rel="noopener">Citi Ventures: investment and CEO Q&amp;A</a></li>
+    <li><a href="https://www.revenuememo.com/p/rogo-funding" target="_blank" rel="noopener">Revenue Memo: Rogo funding history</a></li>
+    <li><a href="https://multiples.vc/private-comps/rogo" target="_blank" rel="noopener">Multiples.vc: Rogo private comps</a></li>
+    <li><a href="https://neuronfeed.com/startups/rogo-ai" target="_blank" rel="noopener">NeuronFeed: Rogo profile</a></li>
+    <li><a href="https://sacra.com/c/rogo" target="_blank" rel="noopener">Sacra: Rogo research</a></li>
+    <li><a href="https://pulse2.com/rogo-secure-enterprise-ai-platform-raises-18-5-million-series-a" target="_blank" rel="noopener">Pulse 2.0: $18.5M Series A</a></li>
+    <li><a href="https://rogo.ai/news/announcing-our-partnership-with-microsoft" target="_blank" rel="noopener">Rogo: Microsoft Copilot in Excel partnership</a></li>
+    <li><a href="https://rogo.ai/news/whats-new-november-2025" target="_blank" rel="noopener">Rogo: What's New, Nov 2025</a></li>
+    <li><a href="https://vantaige.io/blog/rogo-ai-review-felix-investment-banking-2026" target="_blank" rel="noopener">Vantaige: Rogo AI review (Sep 2026)</a></li>
+    <li><a href="https://allmind.ai/research/hebbia-alternatives" target="_blank" rel="noopener">AllMind AI: Hebbia alternatives (vendor-authored)</a></li>
+    <li><a href="https://allmind.ai/research/rogo-alternatives" target="_blank" rel="noopener">AllMind AI: Rogo alternatives (vendor-authored)</a></li>
+    <li><a href="https://www.arr.club/hebbia/hebbia-arr-hit-50m-with-strong-enterprise-adoption" target="_blank" rel="noopener">ARR Club: Hebbia ARR ~$50M</a></li>
+    <li><a href="https://www.similarweb.com/it/company/rogo.ai/" target="_blank" rel="noopener">Similarweb: Rivanna acquisition signal</a></li>
+  </ol>
+</section>
+</main>
+<footer><span>Prepared by Productivity Advisors</span><span>Figures are company-reported or third-party estimates; n/d = not disclosed</span></footer>
+</div>
+
+</body></html>

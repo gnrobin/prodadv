@@ -1,0 +1,229 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CPQ-Lite Subscription Blueprint</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@400;500&display=swap">
+<style>
+/* Layout: print-first letter pages, navy masthead per page, tables carry the content, minimal prose */
+:root{
+  --navy:#1E2761; --bg:#F7F8FC; --paper:#FFFFFF; --ink:#1A1D2E; --muted:#5B6180;
+  --rule:#DADDEA; --tint:#EEF0F8; --accent:#3D4FA8;
+  --f-body:"Google Sans","Product Sans","Helvetica Neue",Arial,sans-serif;
+  --f-code:"Google Sans Code","SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --navy:#AEB9F2; --bg:#11131D; --paper:#191C2A; --ink:#E6E8F2; --muted:#A0A6C2;
+  --rule:#30354D; --tint:#22263A; --accent:#8F9DEB; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --navy:#AEB9F2; --bg:#11131D; --paper:#191C2A; --ink:#E6E8F2; --muted:#A0A6C2;
+  --rule:#30354D; --tint:#22263A; --accent:#8F9DEB; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:13.5px;line-height:1.5;padding:24px 16px}
+.page{max-width:8.5in;margin:0 auto 24px;background:var(--paper);border:1px solid var(--rule);padding:40px 48px;display:flex;flex-direction:column;gap:18px}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:8px;flex-wrap:wrap}
+.mast span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mast b{color:var(--navy);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:28px;line-height:1.15;color:var(--navy);margin:0;text-wrap:balance;font-weight:700}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+h2{font-size:16px;color:var(--navy);margin:0 0 8px;font-weight:700}
+p{margin:0;max-width:72ch}
+section{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--navy);color:var(--paper);text-align:left;font-weight:500;padding:6px 9px;font-size:11.5px;letter-spacing:.02em}
+td{padding:6px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:500;white-space:nowrap}
+tr:nth-child(even) td{background:var(--tint)}
+code,.f{font-family:var(--f-code);font-size:12px}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}
+.flow .n{border:1.5px solid var(--navy);color:var(--navy);padding:5px 10px;border-radius:3px;font-weight:500;background:var(--paper)}
+.flow .n.c{background:var(--navy);color:var(--paper)}
+.flow .a{color:var(--muted)}
+.flow .t{font-size:11px;color:var(--muted);font-style:italic}
+.callout{border:1px solid var(--rule);background:var(--tint);padding:10px 14px;font-size:12.5px}
+.callout b{color:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.formula{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;align-items:baseline}
+.formula div:nth-child(odd){font-weight:700;color:var(--navy)}
+ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.foot{margin-top:auto;font-size:10.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:6px;display:flex;justify-content:space-between}
+@media (max-width:640px){.page{padding:22px 18px}.grid2{grid-template-columns:1fr}h1{font-size:23px}}
+@page{size:letter;margin:0.45in}
+@media print{body{background:#fff;padding:0}.page{border:0;padding:0;margin:0;max-width:none;break-after:page;min-height:9.9in}}
+</style>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="mast"><b>Design Concept</b><span>Salesforce Enterprise · Declarative · No Managed Package</span></div>
+  <div>
+    <h1>CPQ-Lite: Multi-Year Subscription &amp; ARR Tracking</h1>
+    <p class="sub">A lean Salesforce pattern for multi-product, multi-year contracts with clean TCV and ARR reporting, without a CPQ package.</p>
+  </div>
+
+  <section>
+    <h2>The idea in one paragraph</h2>
+    <p>Every Opportunity carries one line per product sold. Line prices are entered as <b>total contract value (TCV)</b>, Amount rolls up from the lines, and <b>ARR is a formula</b>: TCV ÷ term months × 12. On Closed Won, the deal becomes a Contract with one subscription line per product. That line history is the system of record for what each customer pays today, what changed, and what is up for renewal. Renewals generate themselves 90 days out.</p>
+  </section>
+
+  <section>
+    <h2>Five design pillars</h2>
+    <div class="wrap"><table>
+      <tr><th>Pillar</th><th>What it means</th></tr>
+      <tr><td>Multi-product deals</td><td>Every Opportunity must have <b>at least one</b> product line and can hold <b>many</b> products. All Opportunity product lines share the Opportunity's start and end dates (co-termed), which keeps the ARR math exact.</td></tr>
+      <tr><td>TCV in, ARR out</td><td>Reps enter TCV per line. ARR is always derived, so a 12-mo $300K deal and a 36-mo $900K deal both read $300K ARR.</td></tr>
+      <tr><td>Contract lines = history</td><td>One custom object records each product at each change event (initial, expansion, contraction). Contract ARR is a rollup of active lines.</td></tr>
+      <tr><td>Record types by motion</td><td>New Business, Expansion, Renewal. Validation and automation are scoped per type.</td></tr>
+      <tr><td>Flows, not code</td><td>Six declarative flows run the lifecycle. No Apex, no managed package, standard upgrade path.</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Object model</h2>
+    <div class="flow" aria-label="Data flow from Account to Contract lines">
+      <span class="n">Account</span><span class="a">→</span>
+      <span class="n">Opportunity</span><span class="a">→</span>
+      <span class="n">Opportunity Products <span class="f">1..n</span></span><span class="a">→</span>
+      <span class="t">Closed Won</span><span class="a">→</span>
+      <span class="n">Contract</span><span class="a">→</span>
+      <span class="n c">Contract Products <span class="f">1..n</span></span><span class="a">→</span>
+      <span class="t">rolls up to Contract &amp; Account ARR</span>
+    </div>
+    <div class="wrap"><table>
+      <tr><th>Object</th><th>Type</th><th>Role</th></tr>
+      <tr><td>Product / Price Book</td><td>Standard</td><td>Thin catalog: name, family, product code. Identifies what was sold; does not price it.</td></tr>
+      <tr><td>Opportunity</td><td>Standard</td><td>Deal header: start/end dates, term, Amount (line rollup), ARR, prior-state snapshot. A New Business Opportunity holds <b>at least one</b> Opportunity Product and often several.</td></tr>
+      <tr><td>Opportunity Product</td><td>Standard</td><td>One line per product; Sales Price = line TCV; line ARR formula. Each line becomes one Contract Product on Closed Won.</td></tr>
+      <tr><td>Contract</td><td>Standard</td><td>One per active agreement. Holds <b>many</b> Contract Products: the lines from its New Business Opportunity plus lines from every Expansion Opportunity during the term. Chains to its predecessor across renewals.</td></tr>
+      <tr><td>Contract Product</td><td><b>Custom</b></td><td>The only custom object. One record per product per change event, so a Contract collects lines from its original deal and every expansion. Drives all ARR rollups.</td></tr>
+    </table></div>
+  </section>
+
+  <div class="callout"><b>Why "lite":</b> the catalog carries identity, not pricing logic. Pricing stays in your existing pricing tool or spreadsheet, and reps enter the result. No bundles, quote objects, or configuration rules to maintain.</div>
+  <div class="foot"><span>Productivity Advisors</span><span>1 / 3</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="mast"><b>How the Numbers Work</b><span>TCV · ARR · Multi-Year</span></div>
+
+  <div class="grid2">
+    <section>
+      <h2>Rep enters</h2>
+      <ul>
+        <li>One line per product, Sales Price = that product's TCV</li>
+        <li>Contract start and end dates (one shared term)</li>
+        <li>For expansions: TCV of the change only (negative for a reduction)</li>
+      </ul>
+    </section>
+    <section>
+      <h2>System derives</h2>
+      <div class="formula">
+        <div>Amount</div><div class="f">SUM(line TCV)</div>
+        <div>Term</div><div class="f">months between start &amp; end</div>
+        <div>ARR</div><div class="f">Amount ÷ Term × 12</div>
+        <div>Line ARR</div><div class="f">Line TCV ÷ Term × 12</div>
+        <div>Incremental</div><div class="f">ARR − Prior ARR</div>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Worked examples</h2>
+    <div class="wrap"><table>
+      <tr><th>Scenario</th><th>Lines (TCV)</th><th class="num">Term</th><th class="num">TCV</th><th class="num">ARR</th></tr>
+      <tr><td>1-year deal</td><td>Product A $200K · Product B $100K</td><td class="num">12 mo</td><td class="num">$300K</td><td class="num">$300K</td></tr>
+      <tr><td>3-year deal</td><td>Product A $600K · Product B $300K</td><td class="num">36 mo</td><td class="num">$900K</td><td class="num">$300K</td></tr>
+      <tr><td>Mid-term add</td><td>Product C $50K, 6 mo left</td><td class="num">6 mo</td><td class="num">$50K</td><td class="num">+$100K</td></tr>
+      <tr><td>Mid-term reduce</td><td>Product B −$25K, 6 mo left</td><td class="num">6 mo</td><td class="num">−$25K</td><td class="num">−$50K</td></tr>
+    </table></div>
+    <p style="font-size:12px;color:var(--muted)">Expansions co-term to the existing end date, so the increment is annualized over the remaining months. One expansion deal can mix adds and reductions.</p>
+  </section>
+
+  <section>
+    <h2>Multi-year options</h2>
+    <div class="wrap"><table>
+      <tr><th>Option</th><th>How it works</th><th>Best when</th></tr>
+      <tr><td>Annual chaining<br><span style="font-weight:400;color:var(--muted)">(recommended)</span></td><td>A series of 12-month Contracts linked parent-to-child. Each year renews automatically at that year's price.</td><td>Price escalators, annual re-pricing, or product mix may change by year.</td></tr>
+      <tr><td>Single multi-year contract</td><td>One Contract for the full term; lines carry full multi-year TCV; ARR derives as usual. One renewal at the end.</td><td>Legal or procurement requires one document; flat pricing across years.</td></tr>
+    </table></div>
+    <div class="callout"><b>Escalators:</b> chaining shows each year's uplift as Incremental ARR by product. A single contract with escalators reports average ARR unless a year-by-year schedule is added.</div>
+  </section>
+
+  <section>
+    <h2>One Contract, many deals, one renewal</h2>
+    <p>A Contract builds up lines from its original deal and every expansion during the term. At renewal, the system adds up all active lines by product and pre-fills the Renewal Opportunity with one line per product.</p>
+    <div class="wrap"><table>
+      <tr><th>Deal (12-mo contract, Jan–Dec)</th><th>Lines on the deal</th><th>Contract Products created</th><th class="num">Contract ARR</th></tr>
+      <tr><td>New Business · Jan</td><td>A $200K · B $100K</td><td>A Initial $200K · B Initial $100K</td><td class="num">$300K</td></tr>
+      <tr><td>Expansion 1 · Jul (6 mo left)</td><td>C $50K</td><td>C Expansion +$100K</td><td class="num">$400K</td></tr>
+      <tr><td>Expansion 2 · Sep (4 mo left)</td><td>A $40K</td><td>A Expansion +$120K</td><td class="num">$520K</td></tr>
+      <tr><td><b>Renewal</b> · auto-created Oct</td><td colspan="2"><b>Pre-filled:</b> A $320K · B $100K · C $100K <span style="color:var(--muted)">(4 contract lines → 3 renewal lines)</span></td><td class="num"><b>$520K</b></td></tr>
+    </table></div>
+    <p style="font-size:12px;color:var(--muted)">Renewal lines default to current ARR per product × renewal term ÷ 12. The rep adjusts price, adds or removes products, then closes. Prior lines expire and a new Contract starts.</p>
+  </section>
+  <div class="foot"><span>Productivity Advisors</span><span>2 / 3</span></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="mast"><b>Automation, Controls &amp; Reporting</b><span>What the org does for you</span></div>
+
+  <section>
+    <h2>Automation (6 declarative flows)</h2>
+    <div class="wrap"><table>
+      <tr><th>Flow</th><th>Trigger</th><th>Does</th></tr>
+      <tr><td>Contract creation</td><td>NB / Renewal Closed Won</td><td>Creates Contract and one Contract Product per line; chains renewals</td></tr>
+      <tr><td>Renewal generation</td><td>Daily, 90 days before end</td><td>Creates the renewal opp; adds up active Contract Products by product into pre-filled lines; sets owner, dates, prior ARR</td></tr>
+      <tr><td>Expansion lines</td><td>Expansion Closed Won</td><td>Adds co-termed expansion / contraction lines to the Contract</td></tr>
+      <tr><td>Prior-state stamp</td><td>Opp created from a Contract</td><td>Locks prior ARR and product mix for retention math</td></tr>
+      <tr><td>Termination cleanup</td><td>Contract terminated</td><td>Cancels lines, closes open renewal, updates Account status</td></tr>
+      <tr><td>Account rollup</td><td>Contract line changes</td><td>Total ARR and ARR by product family on the Account</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Key controls</h2>
+    <ul>
+      <li>At least one product line required to close; optional required "anchor" product</li>
+      <li>Expansion and Renewal must link to a source Contract</li>
+      <li>No expansions inside 90 days of end; fold into the renewal</li>
+      <li>Prior-state fields lock after creation; churn reason required on lost renewals</li>
+      <li>Guard clauses prevent duplicate Contracts and duplicate renewals</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Metrics delivered</h2>
+    <div class="wrap"><table>
+      <tr><th>Metric</th><th>Source</th></tr>
+      <tr><td>Bookings TCV / ARR</td><td>Closed Won Opportunities</td></tr>
+      <tr><td>Current ARR (customer, product family)</td><td>Active Contract Products → Account rollups</td></tr>
+      <tr><td>Gross &amp; Net Revenue Retention</td><td>Renewal ARR vs. locked Prior ARR</td></tr>
+      <tr><td>Expansion / contraction / churn ARR</td><td>Contract Product line types</td></tr>
+      <tr><td>12-month renewal forecast</td><td>Active Contracts by end date (visible before any opp exists)</td></tr>
+      <tr><td>Subscription history by product</td><td>Contract Product report; export feed for finance or comp</td></tr>
+    </table></div>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>Not included (vs. full CPQ)</h2>
+      <ul>
+        <li>Quote documents and e-signature</li>
+        <li>Price rules, bundles, discount approvals</li>
+        <li>Proration engine (co-terming handles it)</li>
+        <li>Usage-based billing</li>
+      </ul>
+    </section>
+    <section>
+      <h2>To confirm for your org</h2>
+      <ul>
+        <li>Product list and families</li>
+        <li>Annual chaining vs. single multi-year contract</li>
+        <li>Escalator handling and ARR definition</li>
+        <li>Renewal ownership and T-90 timing</li>
+      </ul>
+    </section>
+  </div>
+  <div class="foot"><span>Productivity Advisors</span><span>3 / 3</span></div>
+</div>
+
+</body></html>

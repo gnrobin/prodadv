@@ -1,0 +1,393 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Math Helper Card Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@400;500&display=swap">
+<style>
+/* Layout: single print-ready column, 2-up grids for paired facts, one interactive model block */
+:root{
+  --navy:#14284b; --navy-2:#24407a; --ink:#1b2233; --muted:#5a6478; --line:#d9deea;
+  --paper:#ffffff; --tint:#f2f5fb; --accent:#e8a33d; --good:#2f7d5b; --warn:#b5532f;
+  --f-sans:"Google Sans","Product Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"Google Sans Code","SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --navy:#9fb8ea; --navy-2:#c2d2f3; --ink:#e6e9f1; --muted:#a3abbd; --line:#2e3850;
+    --paper:#0f1626; --tint:#172038; --accent:#f0b75c; --good:#6cc49b; --warn:#ec8d6a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --navy:#9fb8ea; --navy-2:#c2d2f3; --ink:#e6e9f1; --muted:#a3abbd; --line:#2e3850;
+  --paper:#0f1626; --tint:#172038; --accent:#f0b75c; --good:#6cc49b; --warn:#ec8d6a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{color:var(--navy);text-wrap:balance;margin:0;font-weight:700;line-height:1.2}
+h1{font-size:34px} h2{font-size:22px} h3{font-size:16px;font-weight:500}
+p{margin:0;max-width:68ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+section{display:flex;flex-direction:column;gap:14px}
+header.top{display:flex;flex-direction:column;gap:10px;border-bottom:3px solid var(--navy);padding-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:13px}
+.draft{background:var(--accent);color:#1b2233;font-weight:700;font-size:11px;letter-spacing:.08em;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:680px){.grid2,.grid3{grid-template-columns:1fr}}
+.panel{background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.panel ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted);vertical-align:1px;white-space:nowrap}
+.tag.notes{border-color:var(--navy-2);color:var(--navy-2)}
+.tag.mine{border-color:var(--accent);color:var(--accent)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:var(--paper);font-weight:500;font-size:13px}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--muted)}
+.callout{border-left:4px solid var(--accent);background:var(--tint);padding:12px 16px;border-radius:0 6px 6px 0}
+/* card preview */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:680px){.cards{grid-template-columns:1fr}}
+.card{border-radius:14px;padding:12px;background:var(--navy);display:flex;flex-direction:column;gap:8px}
+.card .lbl{color:var(--paper);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.mgrid{display:grid;grid-template-columns:repeat(14,1fr);gap:1px;background:var(--navy);font-family:var(--f-mono);font-size:9px;font-variant-numeric:tabular-nums}
+.mgrid div{background:var(--paper);color:var(--ink);text-align:center;padding:2px 0;line-height:1.3}
+.mgrid .ax{background:var(--accent);color:#1b2233;font-weight:500}
+.mgrid .sq{background:var(--tint);color:var(--navy);font-weight:700}
+/* model */
+.model input{width:76px;font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+.model input:focus{outline:2px solid var(--navy-2);outline-offset:1px}
+.model tr.sub td{background:var(--tint);font-weight:500;color:var(--navy)}
+.model tr.tot td{font-weight:700;color:var(--navy);border-top:2px solid var(--navy)}
+.neg{color:var(--warn)} .pos{color:var(--good)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:680px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:20px;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+ol.ms{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+.names span{border:1px solid var(--line);border-radius:14px;padding:3px 11px;font-size:13px;background:var(--tint)}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:4px}
+footer a{color:var(--navy-2)}
+@media print{
+  body{padding:0;font-size:12px} .wrap{gap:24px}
+  .model input{border:none;padding:0;width:auto}
+  section{break-inside:avoid-page}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">Productivity Advisors · Concept plan</span>
+  <h1>A kids math learning brand, starting with the Math Helper Card</h1>
+  <div class="meta"><span class="draft">Draft v0.2</span><span>Greg Robin</span><span>October 22, 2026</span><span>Revised: brand, not a one-off</span></div>
+  <p class="note">Tags show where each idea came from: <span class="tag notes">from notes</span> is what you captured; <span class="tag mine">added</span> is my suggestion for you to accept or cut. Every outside number is an estimate to verify.</p>
+</header>
+
+<section>
+  <span class="eyebrow">1 · Executive summary</span>
+  <h2>A kids math brand built on “helper, not crutch”, launched with one hero card</h2>
+  <p>The first product is a double-sided laminated card: a 0–12 multiplication grid on one side and an addition grid on the other, designed to look like something a kid wants on their desk. It is a helper that supports memorization, not a crutch.</p>
+  <p>The plain version of this card already sells for $1 to $10, so the card alone cannot carry a business. As the first product of a brand it does a different job: it earns reviews, builds a parent email list and proves the design language. Two or three follow-on products then lift the basket and the margin. Launch takes about $15K in year 1, roughly double the one-off version, and the model reaches breakeven in year 2.</p>
+  <div class="callout"><b>Decision made:</b> this is the start of a brand. That changes four things below: the name has to stretch beyond one card, your own site and email list become the home base, there is a product ladder, and year 1 is an investment year.</div>
+</section>
+
+<section>
+  <span class="eyebrow">2 · Brand thesis and positioning</span>
+  <h2>Kids learn math faster when they can see the patterns and watch themselves master them</h2>
+  <p>Most math tools for kids are either answer sheets (charts, posters) or drills (flash cards, worksheets). The brand sits between them: tools that show the patterns, then step back as the kid learns. Every product should make progress visible to the kid and to the parent. <span class="tag mine">added</span></p>
+  <div class="grid3">
+    <div class="panel"><h3>Helper, not crutch</h3><p>Each product has a built-in way to fade out: blank grids, mastery stickers, self-checks. This line comes from your notes and becomes the brand promise. <span class="tag notes">from notes</span></p></div>
+    <div class="panel"><h3>Made for kids to love</h3><p>A consistent illustration style and color system, so the products look like a family and kids ask for the next one. <span class="tag notes">from notes</span></p></div>
+    <div class="panel"><h3>Built to last</h3><p>Laminated, wipeable, school-bag proof. It lasts from the first time a kid sees the tables to the day they know them. <span class="tag notes">from notes</span></p></div>
+  </div>
+  <div class="callout"><b>Positioning draft:</b> For parents of 6–10 year olds who want their kid to really know their math facts, [Brand] makes beautifully designed, durable tools that teach the patterns and track mastery. Generic charts only show the answers. <span class="tag mine">added</span></div>
+</section>
+
+<section>
+  <span class="eyebrow">3 · Product ladder</span>
+  <p>These are ideas, not commitments. Each one reuses the card’s grid, art style and printing setup, so design and tooling costs drop with every launch. <span class="tag mine">added</span></p>
+  <div class="tbl"><table>
+    <thead><tr><th>Stage</th><th>Product</th><th class="n">Price idea</th><th>Why it’s next</th></tr></thead>
+    <tbody>
+      <tr><td>Now</td><td><b>Math Helper Card</b>: multiplication and addition, desk and pocket sizes</td><td class="n">$9.99</td><td>Hero product. Earns reviews, ranks on Amazon and starts the email list.</td></tr>
+      <tr><td>Next 1</td><td><b>Mastery Kit</b>: the card, blank dry-erase grids, flash cards and a sticker chart in one box</td><td class="n">$19.99–24.99</td><td>Turns “helper, not crutch” into a system. Higher price and margin, and a natural gift.</td></tr>
+      <tr><td>Next 2</td><td><b>Skill card series</b>: subtraction and division, then fractions, time and money</td><td class="n">$9.99 each, $29 set</td><td>Follows the kid up through the grades. Repeat purchases from the same parents.</td></tr>
+      <tr><td>Next 3</td><td><b>Classroom pack</b>: 25 cards with a teacher guide and printables</td><td class="n">$79–99</td><td>Teachers spread the brand to whole classes and send parents to the site.</td></tr>
+      <tr><td>Later</td><td>Digital companion: printable games or a simple practice app tied to the cards</td><td class="n">free → paid</td><td>Keeps families engaged between purchases. Only after the physical line works.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <span class="eyebrow">4 · Problem and customer</span>
+  <div class="grid3">
+    <div class="panel"><h3>The problem</h3><p>Kids in roughly grades 1–4 are drilled on addition and times tables. Printed charts are flimsy, ugly or crammed onto posters with four operations. Parents want something that helps without doing the work for the kid.</p></div>
+    <div class="panel"><h3>Primary buyer</h3><p>Parents of 6–10 year olds, buying on Amazon or Etsy, often at back-to-school or as a stocking stuffer. Price-sensitive, design-sensitive, reads reviews. <span class="tag mine">added</span></p></div>
+    <div class="panel"><h3>Secondary buyers</h3><p>Teachers buying class sets out of pocket, homeschool families (about 3.3% of K–12 students per NCES), and tutors. Schools buy slowly and on price. <span class="tag mine">added</span></p></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">5 · Hero product: the card</span>
+  <div class="cards" aria-label="Card preview">
+    <div class="card"><span class="lbl">Side 1 · Multiplication 0–12</span><div class="mgrid" id="mult"></div></div>
+    <div class="card"><span class="lbl">Side 2 · Addition 0–12 (range open)</span><div class="mgrid" id="add"></div></div>
+  </div>
+  <p class="note">Rough layout preview only. Squares (6×6, 7×7) are shaded as an example of pattern highlighting.</p>
+  <div class="grid2">
+    <div class="panel"><h3>From your notes</h3><ul>
+      <li>Double-sided reference card: multiplication and addition <span class="tag notes">from notes</span></li>
+      <li>Side 1 grid 0×0 to 12×12, axes along the top and left <span class="tag notes">from notes</span></li>
+      <li>Side 2 addition grid, same matrix format, range 0–10, 0–12 or 0–20 <span class="tag notes">from notes</span></li>
+      <li>Printed laminated plastic, durable, kid-friendly <span class="tag notes">from notes</span></li>
+      <li>Colorful, engaging, age-appropriate design <span class="tag notes">from notes</span></li>
+      <li>A helper tool, not a crutch <span class="tag notes">from notes</span></li>
+    </ul></div>
+    <div class="panel"><h3>Ideas to make it stand out</h3><ul>
+      <li>Color-coded fact families (×2, ×5, ×9, squares) so kids see patterns instead of memorizing 169 cells <span class="tag mine">added</span></li>
+      <li>A dry-erase practice zone or blank grid, so the card becomes the quiz once a row is learned <span class="tag mine">added</span></li>
+      <li>“Mastered” sticker strip per row, which makes the not-a-crutch idea visible <span class="tag mine">added</span></li>
+      <li>Two sizes: 8.5×11 desk card and a 4×6 pocket card <span class="tag mine">added</span></li>
+      <li>QR code to free printable games, which also collects parent emails <span class="tag mine">added</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">6 · Market and competition</span>
+  <p>Top-down, this is a niche. NCES counts about 33.9 million public PreK–8 students (fall 2023), which works out to roughly 14 million kids in grades 1–4. If 3% of those households buy one $10 card a year, that is about $4M of retail spend for the whole category. The card alone is a niche. The brand’s market is wider: the facts, fractions, time and money tools that parents of K–5 kids buy, which the product ladder steps into one card at a time. Back-to-school spending is strong (PwC’s 2026 survey puts it at $922 per household), so the July–September window matters most.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Comparable</th><th>Format</th><th class="n">Price seen</th><th>What it tells us</th></tr></thead>
+    <tbody>
+      <tr><td>SI Manufacturing Multiplication Grid Chart</td><td>14.5×10 in laminated, write-on</td><td class="n">$1.00</td><td>The plain chart is a commodity; we cannot win on the grid alone.</td></tr>
+      <tr><td>QuickStudy Math Review (BarCharts)</td><td>6-page laminated guide</td><td class="n">$7.28–$9.95</td><td>Branded laminated references hold about $8–10.</td></tr>
+      <tr><td>Marketplace double-sided math posters</td><td>4-packs, 11.2×8.3 in, four operations</td><td class="n">$7–$10</td><td>Closest substitute. Generic design, crowded content.</td></tr>
+      <tr><td>Laminated multiplication flash cards</td><td>15 cards on a ring</td><td class="n">$3.09</td><td>Drill tools are cheap; practice is a separate purchase.</td></tr>
+      <tr><td>Silicone “pop” times-table board + cards</td><td>Fidget board and flash cards</td><td class="n">$15.49</td><td>Play and novelty earn a higher price.</td></tr>
+      <tr><td>Palace Learning laminated posters</td><td>18×24 in wall posters</td><td class="n">not checked</td><td>Established Amazon brand in this niche.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Prices are from Rainbow Resource and Walmart listings read on Oct 22, 2026. Amazon prices still need a check.</p>
+</section>
+
+<section>
+  <span class="eyebrow">7 · Channels and pricing</span>
+  <div class="tbl"><table>
+    <thead><tr><th>Channel</th><th>Offer</th><th class="n">Price</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Own site (home base)</td><td>Bundles, Mastery Kit, the full line</td><td class="n">$14.99+</td><td>The brand lives here. You own the customer and the email list, and margins are best.</td></tr>
+      <tr><td>Amazon (FBA)</td><td>Single desk card, later each skill card</td><td class="n">$9.99</td><td>Discovery and reviews. Under $10 keeps it in Amazon’s cheaper fulfillment tier ($2.43 vs $3.32 per unit, plus 3.5% surcharge). An insert card sends buyers to the site.</td></tr>
+      <tr><td>Etsy</td><td>Bundle: desk card, pocket card, marker</td><td class="n">$14.99</td><td>Cheap test bed for designs and gift buyers. Drop it if the site does better.</td></tr>
+      <tr><td>Wholesale</td><td>Teacher stores, tutoring centers, class packs</td><td class="n">$4.50/unit</td><td>Roughly 45% of retail. Volume and credibility, thin margin.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="model">
+  <span class="eyebrow">8 · Unit economics and 3-year model</span>
+  <p>Bottom-up by channel. The boxed cells are editable drivers, and everything else recalculates. The defaults are my placeholders, not research: replace COGS with real printer quotes first. Brand costs are higher than a one-off, so year 1 runs at a loss on purpose.</p>
+  <div class="kpis">
+    <div class="kpi"><b id="k-rev">–</b><span>Year 3 revenue</span></div>
+    <div class="kpi"><b id="k-cm">–</b><span>Year 3 contribution margin</span></div>
+    <div class="kpi"><b id="k-amz">–</b><span>Amazon contribution per card, Y1</span></div>
+    <div class="kpi"><b id="k-cum">–</b><span>Cumulative profit, 3 years</span></div>
+  </div>
+  <div class="tbl"><table id="drivers">
+    <thead><tr><th>Driver</th><th class="n">Year 1</th><th class="n">Year 2</th><th class="n">Year 3</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="tbl"><table id="pl">
+    <thead><tr><th>P&amp;L</th><th class="n">Year 1</th><th class="n">Year 2</th><th class="n">Year 3</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="note">Fixed amounts per channel: Amazon referral 15% and FBA $2.52 per unit (2026 small-standard rate under $10 with surcharge); site payment fees 3% and $2.00 shipping per order; wholesale freight 5% and rep commission 10%. Bundle COGS counts two cards. “Other products” covers the Mastery Kit, skill cards and classroom pack as one line at a flat contribution rate. Year 3 hero-card defaults equal roughly 5% of the rough card-category estimate in section 6, so read them as an upside case. Inventory cash is not modeled: a 2,500-unit first run ties up roughly $3–4K before the first sale.</p>
+</section>
+
+<section>
+  <span class="eyebrow">9 · Go-to-market</span>
+  <div class="grid2">
+    <div class="panel"><h3>Launch (first 90 days)</h3><ul>
+      <li>Brand site with email capture from day one, plus Etsy to test designs and price</li>
+      <li>Amazon listing once 20+ reviews exist elsewhere, using Amazon Vine for first reviews</li>
+      <li>Seed 30–50 cards with teachers, homeschool parents and parent creators for photos, quotes and short videos</li>
+    </ul></div>
+    <div class="panel"><h3>Scale (back-to-school 2027)</h3><ul>
+      <li>Amazon ads on “multiplication chart” and “times table” keywords from June</li>
+      <li>Email the list for each launch: Mastery Kit for the holidays, skill cards for back-to-school</li>
+      <li>Teacher ambassador program: free classroom packs for reviews and referrals</li>
+      <li>Teachers Pay Teachers freebies and wholesale outreach to teacher supply stores in spring</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">10 · Build, team and launch budget</span>
+  <div class="tbl"><table>
+    <thead><tr><th>Need</th><th>How to cover it</th><th class="n">Rough cost</th></tr></thead>
+    <tbody>
+      <tr><td>Brand identity</td><td>Name, logo, color system, character or mascot, packaging template that every product reuses</td><td class="n">$4,000–8,000</td></tr>
+      <tr><td>Illustration and layout, card 1</td><td>Freelance kids-book illustrator plus a print-savvy designer</td><td class="n">$1,500–3,000</td></tr>
+      <tr><td>Printing and lamination</td><td>Quotes from 3 printers: US short run for v1, overseas at 10K+</td><td class="n">quotes needed</td></tr>
+      <tr><td>Children’s product compliance</td><td>Products for kids 12 and under in the US generally need third-party lab testing and a Children’s Product Certificate. Confirm with CPSC guidance.</td><td class="n">$500–1,500</td></tr>
+      <tr><td>Name and trademark</td><td>Knockout search, then USPTO filings for the brand in the printed-matter and toys/games classes</td><td class="n">$350+ per class</td></tr>
+      <tr><td>Site, photos, content</td><td>Shopify site with email capture, product photographer, starter videos</td><td class="n">$2,000–3,500</td></tr>
+      <tr><td>Your time</td><td>Brand owner and product lead; contract a part-time ops or customer-service helper from year 2</td><td class="n">in fixed costs</td></tr>
+      <tr><td><b>Year 1 total</b></td><td>Excludes inventory</td><td class="n"><b>about $15,000</b></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <span class="eyebrow">11 · Risks</span>
+  <div class="tbl"><table>
+    <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Commodity pricing: identical-looking charts sell for $1–$10</td><td>Win on design, the mastery features and the bundle, and don’t chase price</td></tr>
+      <tr><td>Easy to copy once it sells</td><td>Trademark the brand, build reviews fast, keep adding SKUs</td></tr>
+      <tr><td>A brand takes longer and costs more than a product; follow-on SKUs may flop</td><td>Launch each new product as a small run or preorder to the email list before scaling</td></tr>
+      <tr><td>Relying on Amazon means renting the customer</td><td>Inserts and freebies that move buyers to the site and email list</td></tr>
+      <tr><td>Amazon fees and ad costs eat the margin on a $10 item</td><td>Stay under $10, push bundles on your own site, watch ad cost as a share of sales</td></tr>
+      <tr><td>Seasonality concentrates sales in July–September</td><td>Plan inventory around it and add a holiday gift bundle</td></tr>
+      <tr><td>Compliance missteps on a children’s product</td><td>Test before first sale, keep certificates on file</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <span class="eyebrow">12 · Milestones, first 12 months</span>
+  <ol class="ms">
+    <li><b>Month 1:</b> pick a brand name that stretches beyond one card, run a trademark knockout search, and lock the card’s size and addition range.</li>
+    <li><b>Months 1–2:</b> build the brand identity and three design directions; print prototypes and test them with 10–15 families and two or three teachers.</li>
+    <li><b>Month 2:</b> get quotes from three printers, choose one, and book the compliance testing.</li>
+    <li><b>Month 3:</b> first run of 1,000–2,500 cards; launch the brand site with email capture, plus Etsy.</li>
+    <li><b>Months 4–5:</b> Amazon listing, Vine reviews and the first ad tests; prototype the Mastery Kit.</li>
+    <li><b>Months 6–9:</b> back-to-school push, teacher ambassadors, first skill card; Mastery Kit preorder to the list.</li>
+    <li><b>Month 12:</b> brand check: 4.5+ star rating, an email list of about 2,000 parents, and a second product that sold through. Then pick the next rung.</li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">13 · Open questions for you</span>
+  <div class="grid2">
+    <div class="panel"><h3>From your notes</h3><ul>
+      <li>The name. “Math Helper” and “Grid Buddy” felt generic.</li>
+      <li>The color palette and design theme.</li>
+      <li>The addition range: 0–10, 0–12 or 0–20. I lean 0–12 so both sides share one grid; 0–20 means 441 small cells.</li>
+      <li>Printing and manufacturing options.</li>
+    </ul></div>
+    <div class="panel"><h3>Raised by the plan</h3><ul>
+      <li>Brand or product name first? I’d name the brand and keep “Math Helper Card” as the product name.</li>
+      <li>Which grades to target, which decides the addition range and the art style.</li>
+      <li>Which second product to build first: the Mastery Kit or the skill card series?</li>
+      <li>How much time and launch cash to commit (about $15K in year 1 in the model).</li>
+    </ul></div>
+  </div>
+  <h3>Brand name ideas to start the list</h3>
+  <div class="names">
+    <span>Fact Pal</span><span>Number Nest</span><span>Mastery Map</span><span>Fact Ladder</span><span>Math Compass</span><span>Fact Quest</span><span>Mathlings</span><span>Number Pals</span><span>Tally &amp; Co.</span><span>Little Abacus</span><span>Pattern Pals</span><span>Facts at Hand</span><span>Count Up Kids</span><span>Sum Studio</span><span>Brightside Math</span>
+  </div>
+  <p class="note">All unchecked. The brand name should work on a fractions card as well as a times table, and short, common names are often already trademarked in education, so run a search before falling for one.</p>
+</section>
+
+<footer>
+  <span>Sources: <a href="https://rainbowresource.com/proddtl.php?id=039827">Rainbow Resource</a> · <a href="https://www.walmart.com/ip/Math-Review-a-QuickStudy-Laminated-Reference-Guide-Other/19701089">Walmart, QuickStudy listing</a> · <a href="https://www.walmart.com/c/kp/addition-chart">Walmart, addition charts</a> · <a href="https://amzprep.com/amazon-fba-fees/">AMZ Prep, 2026 FBA fees</a> · <a href="https://nces.ed.gov/learn/press-release/nces-data-show-public-school-enrollment-held-steady-overall-fall-2022-fall-2023">NCES enrollment</a> · <a href="https://www.pwc.com/us/en/industries/consumer-markets/library/back-to-school-education-spending.html">PwC back-to-school</a> · <a href="https://en.wikipedia.org/wiki/Homeschooling_in_the_United_States">Homeschooling in the US</a></span>
+  <span>Draft for discussion. Model defaults are placeholders.</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  function grid(el, op){
+    var h = '<div class="ax">'+op+'</div>';
+    for (var c=0;c<=12;c++) h += '<div class="ax">'+c+'</div>';
+    for (var r=0;r<=12;r++){
+      h += '<div class="ax">'+r+'</div>';
+      for (var c2=0;c2<=12;c2++){
+        var v = op==='×' ? r*c2 : r+c2;
+        h += '<div'+(r===c2?' class="sq"':'')+'>'+v+'</div>';
+      }
+    }
+    el.innerHTML = h;
+  }
+  grid(document.getElementById('mult'),'×');
+  grid(document.getElementById('add'),'+');
+
+  var D = [
+    ['amzU','Amazon units', [2000,6000,12000], 1],
+    ['amzP','Amazon price ($)', [9.99,9.99,9.99], 0.01],
+    ['amzAd','Amazon ads (% of sales)', [20,15,12], 1],
+    ['dtcU','Site/Etsy bundles', [500,1500,3000], 1],
+    ['dtcP','Bundle price ($)', [14.99,14.99,14.99], 0.01],
+    ['dtcAd','Site ads (% of sales)', [25,20,18], 1],
+    ['whU','Wholesale units', [1000,3000,8000], 1],
+    ['whP','Wholesale price ($)', [4.50,4.50,4.50], 0.01],
+    ['cogs','Landed cost per card ($)', [1.40,0.75,0.55], 0.01],
+    ['newR','Other products revenue ($)', [0,30000,100000], 1000],
+    ['newC','Other products contribution (%)', [40,40,40], 1],
+    ['fixed','Fixed costs ($)', [15000,35000,60000], 100]
+  ];
+  var tb = document.querySelector('#drivers tbody');
+  D.forEach(function(d){
+    var tr = document.createElement('tr');
+    var h = '<td>'+d[1]+'</td>';
+    for (var y=0;y<3;y++) h += '<td class="n"><input id="'+d[0]+y+'" type="number" step="'+d[3]+'" value="'+d[2][y]+'" aria-label="'+d[1]+' year '+(y+1)+'"></td>';
+    tr.innerHTML = h; tb.appendChild(tr);
+  });
+  function v(id){ var x = parseFloat(document.getElementById(id).value); return isNaN(x)?0:x; }
+  function $(n){ var s = Math.round(n).toLocaleString('en-US'); return (n<0?'(':'')+'$'+s.replace('-','')+(n<0?')':''); }
+  function pct(n){ return (isFinite(n)?(n*100).toFixed(0):'0')+'%'; }
+  var FBA=2.52, REF=0.15, PAY=0.03, SHIP=2.00, FRT=0.05, COM=0.10;
+  function calc(){
+    var rows = {}, cum = 0;
+    function put(k,y,val){ (rows[k]=rows[k]||[])[y]=val; }
+    for (var y=0;y<3;y++){
+      var aU=v('amzU'+y), aP=v('amzP'+y), dU=v('dtcU'+y), dP=v('dtcP'+y), wU=v('whU'+y), wP=v('whP'+y), c=v('cogs'+y);
+      var aRev=aU*aP, aCM=aRev - aRev*REF - aU*FBA - aU*c - aRev*v('amzAd'+y)/100;
+      var dRev=dU*dP, dCM=dRev - dRev*PAY - dU*SHIP - dU*2*c - dRev*v('dtcAd'+y)/100;
+      var wRev=wU*wP, wCM=wRev - wRev*(FRT+COM) - wU*c;
+      var nRev=v('newR'+y), nCM=nRev*v('newC'+y)/100;
+      var rev=aRev+dRev+wRev+nRev, cm=aCM+dCM+wCM+nCM, fx=v('fixed'+y), np=cm-fx; cum+=np;
+      put('aRev',y,aRev); put('aCM',y,aCM); put('dRev',y,dRev); put('dCM',y,dCM); put('wRev',y,wRev); put('wCM',y,wCM); put('nRev',y,nRev); put('nCM',y,nCM);
+      put('rev',y,rev); put('cm',y,cm); put('cmp',y,rev?cm/rev:0); put('fx',y,-fx); put('np',y,np); put('cum',y,cum);
+      put('units',y,aU+dU*2+wU);
+      if (y===0) document.getElementById('k-amz').textContent = '$'+(aU? (aCM/aU).toFixed(2):'0.00');
+    }
+    var L = [
+      ['Hero cards shipped','units','',1],
+      ['Amazon revenue','aRev'],['Amazon contribution','aCM'],
+      ['Site/Etsy revenue','dRev'],['Site/Etsy contribution','dCM'],
+      ['Wholesale revenue','wRev'],['Wholesale contribution','wCM'],
+      ['Other products revenue','nRev'],['Other products contribution','nCM'],
+      ['Total revenue','rev','sub'],['Contribution','cm','sub'],['Contribution margin','cmp','',2],
+      ['Fixed costs','fx'],['Net profit','np','tot'],['Cumulative profit','cum']
+    ];
+    var pb = document.querySelector('#pl tbody'); var h='';
+    L.forEach(function(l){
+      h += '<tr'+(l[2]?' class="'+l[2]+'"':'')+'><td>'+l[0]+'</td>';
+      for (var y=0;y<3;y++){
+        var x=rows[l[1]][y];
+        var t = l[3]===1 ? Math.round(x).toLocaleString('en-US') : l[3]===2 ? pct(x) : $(x);
+        var cls = (l[1]==='np'||l[1]==='cum') ? (x<0?' neg':' pos') : '';
+        h += '<td class="n'+cls+'">'+t+'</td>';
+      }
+      h += '</tr>';
+    });
+    pb.innerHTML = h;
+    document.getElementById('k-rev').textContent = $(rows.rev[2]);
+    document.getElementById('k-cm').textContent = pct(rows.cmp[2]);
+    document.getElementById('k-cum').textContent = $(rows.cum[2]);
+  }
+  tb.addEventListener('input', calc);
+  calc();
+})();
+</script>
+
+</body></html>

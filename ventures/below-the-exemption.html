@@ -1,0 +1,1227 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>Below the Exemption</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FBFAF9;
+  --surface:#FFFFFF;
+  --surface-alt:#F1F4F8;
+  --band:#132A48;
+  --band-ink:#E8EEF6;
+  --band-soft:#9FB6D2;
+  --ink:#16202E;
+  --ink-soft:#586474;
+  --ink-faint:#8A94A2;
+  --heading:#14304F;
+  --accent:#A2762C;
+  --accent-soft:#F3EADA;
+  --flag:#8C3826;
+  --flag-soft:#F7EBE8;
+  --rule:#DBE1E9;
+  --rule-strong:#B9C4D2;
+
+  --f-sans:'Google Sans','Google Sans Text',Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --f-mono:'Roboto Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:68ch;
+  --pad:clamp(20px,4vw,56px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C141F;
+    --surface:#131E2C;
+    --surface-alt:#182537;
+    --band:#0A1524;
+    --band-ink:#DCE6F2;
+    --band-soft:#8AA3C2;
+    --ink:#DFE6EF;
+    --ink-soft:#A2AEBE;
+    --ink-faint:#77828F;
+    --heading:#9BBBE4;
+    --accent:#D2A356;
+    --accent-soft:#2A2317;
+    --flag:#D98A72;
+    --flag-soft:#2C1B17;
+    --rule:#26344A;
+    --rule-strong:#3A4B66;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C141F;
+  --surface:#131E2C;
+  --surface-alt:#182537;
+  --band:#0A1524;
+  --band-ink:#DCE6F2;
+  --band-soft:#8AA3C2;
+  --ink:#DFE6EF;
+  --ink-soft:#A2AEBE;
+  --ink-faint:#77828F;
+  --heading:#9BBBE4;
+  --accent:#D2A356;
+  --accent-soft:#2A2317;
+  --flag:#D98A72;
+  --flag-soft:#2C1B17;
+  --rule:#26344A;
+  --rule-strong:#3A4B66;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--f-sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- masthead ---------- */
+.masthead{background:var(--band);color:var(--band-ink);padding:clamp(40px,6vw,72px) 0 clamp(32px,5vw,56px)}
+.mast-eyebrow{
+  font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--band-soft);margin:0 0 22px;
+  display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+}
+.mast-eyebrow span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;
+  background:var(--accent);margin-right:10px;vertical-align:2px}
+h1{
+  font-size:clamp(38px,6.2vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.03em;
+  margin:0 0 20px;text-wrap:balance;color:var(--band-ink);
+}
+.mast-deck{font-size:clamp(17px,2vw,20px);line-height:1.5;color:var(--band-soft);max-width:60ch;margin:0}
+.mast-deck strong{color:var(--band-ink);font-weight:600}
+
+/* ---------- generic ---------- */
+section{padding:clamp(44px,6vw,76px) 0}
+section+section{border-top:1px solid var(--rule)}
+h2{
+  font-size:clamp(24px,3.2vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.15;
+  color:var(--heading);margin:0 0 14px;text-wrap:balance;
+}
+h3{font-size:20px;font-weight:650;letter-spacing:-.01em;margin:0;color:var(--ink)}
+p{margin:0 0 1em;max-width:var(--measure)}
+p:last-child{margin-bottom:0}
+.lede{font-size:18px;color:var(--ink-soft);max-width:62ch}
+.eyebrow{
+  font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 12px;
+}
+strong{font-weight:650}
+a{color:var(--heading);text-decoration-thickness:1px;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---------- market tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);margin:32px 0 0}
+.tile{background:var(--surface);padding:22px 20px;display:flex;flex-direction:column;gap:6px}
+.tile-fig{font-size:30px;font-weight:750;letter-spacing:-.03em;color:var(--heading);
+  font-variant-numeric:tabular-nums;line-height:1}
+.tile-lab{font-size:13px;color:var(--ink-soft);line-height:1.4}
+.tile-src{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-faint);margin-top:auto;padding-top:8px}
+
+/* ---------- tables ---------- */
+.tscroll{overflow-x:auto;margin:26px 0;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+caption{text-align:left;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);padding:14px 18px 0}
+th,td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);background:var(--surface-alt);border-bottom:1px solid var(--rule-strong);
+  white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.code-cell{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap}
+
+/* ---------- strategy blocks ---------- */
+.cat-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.cat-num{font-family:var(--f-mono);font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.1em}
+
+.strat{padding:36px 0;border-top:1px solid var(--rule)}
+.strat:first-of-type{border-top:2px solid var(--rule-strong)}
+.strat-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px}
+.chip{
+  font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.06em;
+  color:var(--band-ink);background:var(--band);padding:5px 9px;border-radius:3px;
+  flex:none;margin-top:2px;
+}
+.strat-pitch{font-size:16.5px;color:var(--ink-soft);margin:6px 0 0;max-width:64ch;font-style:italic}
+
+.strat-body{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:34px;margin-top:26px;align-items:start}
+@media (max-width:840px){.strat-body{grid-template-columns:1fr;gap:26px}}
+
+.zone+.zone{margin-top:22px}
+.zone-lab{
+  font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-faint);margin:0 0 7px;
+}
+.zone p{max-width:none}
+.zone ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.zone ul li{padding-left:18px;position:relative}
+.zone ul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1.5px;background:var(--rule-strong)}
+
+.elegance{
+  border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:18px 22px;margin-top:24px;
+}
+.elegance .zone-lab{color:var(--accent)}
+.elegance p{font-size:16.5px;max-width:none}
+
+.caution{
+  border-left:3px solid var(--flag);background:var(--flag-soft);
+  padding:14px 20px;margin-top:18px;font-size:14.5px;color:var(--ink);
+}
+.caution .zone-lab{color:var(--flag)}
+.caution p{max-width:none;font-size:14.5px}
+
+/* sidebar */
+.side{background:var(--surface-alt);border:1px solid var(--rule);padding:22px;position:sticky;top:22px}
+@media (max-width:840px){.side{position:static}}
+.side-sec+.side-sec{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule)}
+.kv{display:flex;flex-direction:column;gap:12px}
+.kv-row{display:flex;flex-direction:column;gap:2px}
+.kv-k{font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-faint)}
+.kv-v{font-size:14.5px;line-height:1.45}
+.kv-v.big{font-size:22px;font-weight:750;letter-spacing:-.02em;color:var(--heading);
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.who{font-size:14px;color:var(--ink-soft);line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule-strong);color:var(--ink-soft);padding:3px 7px;border-radius:2px}
+
+/* effort meter */
+.meter{display:flex;gap:3px;margin-top:4px}
+.meter i{width:22px;height:5px;background:var(--rule-strong);border-radius:1px;display:block}
+.meter i.on{background:var(--accent)}
+
+/* ---------- closing ---------- */
+.thesis{background:var(--band);color:var(--band-ink)}
+.thesis h2{color:var(--band-ink)}
+.thesis p{color:var(--band-soft)}
+.thesis strong{color:var(--band-ink);font-weight:600}
+.thesis .eyebrow{color:var(--accent)}
+.thesis .tscroll{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.thesis table{color:var(--band-ink)}
+.thesis thead th{background:rgba(255,255,255,.07);color:var(--band-soft);
+  border-bottom-color:rgba(255,255,255,.2)}
+.thesis td{border-bottom-color:rgba(255,255,255,.1)}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:28px}
+.two-col h3{color:var(--band-ink);margin-bottom:8px;font-size:17px}
+
+.footnote{font-size:13px;color:var(--ink-soft);max-width:78ch;line-height:1.6}
+.footnote a{color:var(--heading)}
+.srclist{display:flex;flex-direction:column;gap:5px;margin:14px 0 0;padding:0;list-style:none;font-size:13px}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface-alt:#F4F6F9;--rule:#C9D1DB;--rule-strong:#9AA7B6;
+        --ink:#111;--ink-soft:#3F4854;--heading:#123054;--band:#123054}
+  body{font-size:10.5pt;line-height:1.5}
+  .wrap{max-width:none;padding:0 12mm}
+  @page{margin:14mm 0}
+  .masthead{padding:0 0 18px;background:#fff;color:var(--ink);border-bottom:3px solid var(--band)}
+  .masthead h1,.masthead .mast-deck strong{color:var(--band)!important}
+  .mast-deck,.mast-eyebrow{color:var(--ink-soft)!important}
+  section{padding:20px 0;break-inside:auto}
+  .strat{break-inside:avoid;page-break-inside:avoid;padding:20px 0}
+  .strat-body{grid-template-columns:1.6fr 1fr;gap:20px}
+  .side{position:static}
+  .thesis{background:#fff;color:var(--ink)}
+  .thesis h2,.thesis h3,.thesis strong{color:var(--band)!important}
+  .thesis p{color:var(--ink-soft)}
+  .thesis table{color:var(--ink)}
+  .thesis thead th{background:var(--surface-alt);color:var(--ink-soft)}
+  .tiles{break-inside:avoid}
+  .tscroll{overflow:visible;break-inside:avoid}
+  table{min-width:0;font-size:9pt}
+  a{text-decoration:none;color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="mast-eyebrow"><span>Productivity Advisors</span><span>Internal — business concept</span><span>September 2026</span></p>
+    <h1>Below the Exemption</h1>
+    <p class="mast-deck">Fourteen planning constructs for households between <strong>$2M and $20M</strong> — what problem each solves, how it actually works, why it is elegant, what it is worth, and who to sell it to. The federal estate exemption is <strong>$15M per person</strong>. Almost nobody in this band will ever pay it. The money is somewhere else entirely.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The thesis</p>
+    <h2>The exemption went up. The opportunity moved.</h2>
+    <p class="lede">OBBBA made a $15M per-person exemption permanent and indexed. For the mass-affluent market that ended the estate tax conversation — and with it, the reason most of these households were ever sold "estate planning." What replaced it is harder to sell and worth far more: income tax sequencing, basis management, and long-term care.</p>
+    <p>Every strategy in this document is an <em>income tax</em>, <em>basis</em>, or <em>liquidity</em> play wearing estate planning clothes. The two that touch transfer tax at all (T3, T4) do so for reasons — state estate tax and business appreciation — that have nothing to do with the federal exemption. That reframing is the product.</p>
+
+    <div class="tiles">
+      <div class="tile">
+        <span class="tile-fig">23.7M</span>
+        <span class="tile-lab">US households above $1M net worth</span>
+        <span class="tile-src">2023 Fed SCF</span>
+      </div>
+      <div class="tile">
+        <span class="tile-fig">4.8M</span>
+        <span class="tile-lab">Above $5M — the core of this band</span>
+        <span class="tile-src">2023 Fed SCF</span>
+      </div>
+      <div class="tile">
+        <span class="tile-fig">100K</span>
+        <span class="tile-lab">Projected advisor shortfall by 2034</span>
+        <span class="tile-src">McKinsey</span>
+      </div>
+      <div class="tile">
+        <span class="tile-fig">$6,815</span>
+        <span class="tile-lab">Average annual planning retainer, 2026</span>
+        <span class="tile-src">State of Financial Planning Fees</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">At a glance</p>
+    <h2>The fourteen</h2>
+    <p class="lede">Ranked within each category by the dollar value they create, not by how often they get sold.</p>
+    <div class="tscroll">
+      <table>
+        <caption>Strategy matrix — value, recurrence, and entry point</caption>
+        <thead>
+          <tr>
+            <th>Code</th><th>Strategy</th><th>Core problem it solves</th>
+            <th class="num">Typical client value</th><th>Cadence</th><th>Trigger event</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="code-cell">C1</td><td>DAF bunching</td><td>Charitable giving produces zero tax benefit</td><td class="num">$35K–$50K</td><td>Episodic</td><td>Bonus, exercise, sale</td></tr>
+          <tr><td class="code-cell">C2</td><td>Qualified charitable distribution</td><td>RMDs inflate AGI and trip cliffs</td><td class="num">$8K–$25K/yr</td><td>Annual</td><td>Turning 70½</td></tr>
+          <tr><td class="code-cell">C3</td><td>CRT + wealth replacement</td><td>Concentrated low-basis position, frozen</td><td class="num">$200K–$600K</td><td>Once</td><td>Pre-sale, pre-IPO</td></tr>
+          <tr><td class="code-cell">T1</td><td>Funded revocable trust</td><td>Statutory probate fees and 12–18 month delay</td><td class="num">$30K–$70K</td><td>Once + audit</td><td>Home purchase, diagnosis</td></tr>
+          <tr><td class="code-cell">T2</td><td>The parents' house decision</td><td>Care costs vs. basis step-up, decided wrong</td><td class="num">$220K–$690K</td><td>Once</td><td>Parent turns 70</td></tr>
+          <tr><td class="code-cell">T3</td><td>ILIT for liquidity &amp; equalization</td><td>State estate tax; illiquid, unequal estates</td><td class="num">$50K–$400K</td><td>Once + annual</td><td>OR/MA/WA move, succession</td></tr>
+          <tr><td class="code-cell">T4</td><td>Sale to an IDGT</td><td>Asset will outgrow the exemption</td><td class="num">Contingent</td><td>Once</td><td>Business at $3M+, compounding</td></tr>
+          <tr><td class="code-cell">A1</td><td>The Roth catch-up trap</td><td>Forced Roth catch-up above $150K wages</td><td class="num">$2.5K–$4K/yr</td><td>Annual</td><td>Turning 50; 2026 payroll</td></tr>
+          <tr><td class="code-cell">A2</td><td>Mega-backdoor Roth</td><td>Two-thirds of 415(c) room unused</td><td class="num">$250K–$400K</td><td>Annual</td><td>New employer, plan change</td></tr>
+          <tr><td class="code-cell">A3</td><td>HSA as retirement account</td><td>Triple-advantaged account spent annually</td><td class="num">$150K–$250K</td><td>Annual</td><td>HDHP enrollment</td></tr>
+          <tr><td class="code-cell">A4</td><td>529 superfunding</td><td>Unused exclusions; "what if she doesn't go?"</td><td class="num">$80K + estate</td><td>Once per 5 yrs</td><td>Birth, grandparent liquidity</td></tr>
+          <tr><td class="code-cell">D1</td><td>Gap-year Roth conversion ladder</td><td>The 65–73 window closes silently</td><td class="num">$200K–$700K</td><td>Annual</td><td>Retirement, severance</td></tr>
+          <tr><td class="code-cell">D2</td><td>Bracket-managed sequencing</td><td>Cliffs, not slopes — IRMAA, 0% gains</td><td class="num">$75K–$200K</td><td>Annual</td><td>First RMD, Medicare at 65</td></tr>
+          <tr><td class="code-cell">D3</td><td>Widow's penalty pre-planning</td><td>Survivor files single on the same income</td><td class="num">$120K–$225K</td><td>Once + review</td><td>Age gap, health event</td></tr>
+          <tr><td class="code-cell">D4</td><td>Inherited IRA coordination</td><td>10-year rule lands in kids' peak brackets</td><td class="num">$100K–$300K</td><td>Once + review</td><td>$1M+ tax-deferred, adult kids</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHARITABLE ============ -->
+<section>
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="cat-num">C</span>
+      <h2>Charitable</h2>
+    </div>
+    <p class="lede">OBBBA rewrote charitable deductions effective this year — a 0.5% AGI floor for itemizers, deduction value capped at 35% for top-bracket donors, and a small above-the-line deduction for everyone else. Every one of those changes makes <em>timing</em> more valuable and makes the one technique that isn't a deduction the best in the code.</p>
+
+    <!-- C1 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">C1</span>
+        <div>
+          <h3>Bunched giving through a donor-advised fund</h3>
+          <p class="strat-pitch">Give the same money to the same charities on the same schedule — and change nothing but the calendar.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>A household giving $20–30K a year to their church, their kids' school and three nonprofits gets no federal tax benefit for any of it. The 2026 standard deduction is $32,200 for a couple; their itemized total lands underneath it, so the giving is invisible to their return. New this year, even households that <em>do</em> itemize lose the first 0.5% of AGI in charitable deductions, and top-bracket donors now get 35 cents of benefit per dollar instead of 37. Steady annual giving has become the tax-worst way to give.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>Open a donor-advised fund at a sponsor (Fidelity, Schwab, a community foundation).</li>
+              <li>Fund it once with three to five years of intended giving — with <strong>appreciated securities held over a year</strong>, never cash.</li>
+              <li>Take the full deduction in that year, clearing both the standard deduction and the 0.5% floor by a wide margin.</li>
+              <li>Grant out to the same charities on the same cadence as before. The charities notice nothing.</li>
+              <li>Repeat in whichever future year income spikes.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>Nothing about the client's actual generosity changes — same charities, same dollars, same rhythm. The only variable that moves is the calendar, and the calendar is free. Funding with appreciated stock then stacks a second benefit on the first: the embedded capital gain is never realized by anyone, and the deduction is still full fair market value. The client takes a deduction on a gain they never paid tax on.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$35K–$50K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">$100K position, $30K basis → ~$16.6K of federal gains and NIIT avoided, plus five years of previously worthless giving converted into a ~$100K deduction.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">$1,500–$3,000 project, or inside a retainer</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Low<span class="meter"><i class="on"></i><i></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">$400K+ household income, gives $15K+ a year, holds appreciated taxable securities. Highest urgency for anyone with a liquidity event, an outsized bonus, an option exercise or a large Roth conversion in the current year.</p>
+            <div class="tags"><span class="tag">Income spike</span><span class="tag">Appreciated stock</span><span class="tag">Repeatable</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- C2 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">C2</span>
+        <div>
+          <h3>The qualified charitable distribution</h3>
+          <p class="strat-pitch">The only charitable technique that isn't a deduction — so none of 2026's new restrictions on deductions apply to it.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>At 73, required minimum distributions begin whether the client needs the money or not. That income lifts AGI, which drags the taxable portion of Social Security up with it, can trip a Medicare IRMAA cliff, and raises the floor under medical expense deductions. For a charitably inclined retiree the giving they were already doing is now partly wasted: the 0.5% AGI floor eats the first slice, and most retirees don't itemize at all.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <p>From age 70½, direct up to <strong>$111,000 per person</strong> (2026, indexed) straight from the IRA custodian to a qualified charity. The money never appears in AGI. It counts toward the RMD. No itemizing required.</p>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>Because it is an exclusion rather than a deduction, every 2026 restriction simply misses it: no 0.5% floor, no 35% cap, no need to itemize. And because it reduces AGI <em>at the source</em>, it works upstream of everything AGI touches — Social Security taxation, IRMAA, the 7.5% medical floor, state income tax — all in one move. OBBBA made deductions worse and left QCDs alone, which quietly promoted the QCD to the best charitable vehicle in the code for anyone past 70½.</p>
+          </div>
+          <div class="caution">
+            <p class="zone-lab">Watch</p>
+            <p>A QCD cannot go to a donor-advised fund or a private foundation. That exclusion is the single most common execution error, and it is not fixable after the fact. It also must go custodian-to-charity — a check routed through the client's own account fails.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$8K–$25K<span style="font-size:14px;font-weight:500"> /yr</span></span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">24%-bracket retiree redirecting $30K of RMD: ~$7,200 federal, plus ~$2,300 of Medicare surcharges if it holds them under an IRMAA threshold, plus state tax.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">Inside an annual retainer — recurs for life</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Low<span class="meter"><i class="on"></i><i></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">70½ and older, charitably inclined, IRA-heavy, taking or about to take RMDs. Enormous overlap with the book every advisory firm already has — and routinely missed, because it produces no visible line on the tax return.</p>
+            <div class="tags"><span class="tag">Age 70½+</span><span class="tag">Annual</span><span class="tag">Existing book</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- C3 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">C3</span>
+        <div>
+          <h3>Charitable remainder trust, paired with wealth replacement</h3>
+          <p class="strat-pitch">Diversify a frozen position with 100 cents on the dollar, then make the children whole with the income it throws off.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>A client holds one position worth 40% of their net worth with a basis near zero — founder stock, a rental bought in 1994, inherited farmland, a career of ESPP purchases. They cannot diversify without surrendering a quarter to a third of the position to tax, so they don't diversify, and they carry single-name risk into their seventies. Every advisor they have talked to has told them to sell. None has given them a way to.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>Contribute the asset to a charitable remainder trust.</li>
+              <li>The CRT sells it with no immediate tax and reinvests the <em>full pre-tax</em> proceeds.</li>
+              <li>It pays the client or the couple an income stream for life or a fixed term.</li>
+              <li>The client takes a partial charitable deduction now, based on the present value of the projected remainder.</li>
+              <li>Part of that income stream funds an ILIT that buys life insurance replacing what the children would otherwise have inherited.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>Each piece solves the problem created by the last. The concentrated position gets sold without the tax drag, so the client diversifies with 100 cents on the dollar rather than 76. The deduction lands in the year it is most useful. And the insurance restores the children's inheritance — outside the estate, income-tax free — funded by the very income stream the CRT created. The client ends up diversified, deducted, charitable, and with heirs made whole, and no single one of those outcomes was available on its own.</p>
+          </div>
+          <div class="caution">
+            <p class="zone-lab">Watch</p>
+            <p>Irrevocable, and the payout rate and term drive the entire economic result — this needs a CPA running the actuarial numbers before anything is signed. The "so the kids get less" objection is real and correct; never present the CRT without the wealth-replacement leg attached, because the pairing is what makes it sellable.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$200K–$600K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">$2M position, $200K basis: roughly $428K of capital gains and NIIT deferred and largely never paid by the client, plus a six-figure up-front deduction.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">$10K–$25K, coordinated with counsel and CPA</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">High<span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">Ages 55–75, one position at 25%+ of net worth, low basis, and some genuine charitable intent — even modest. Business owners approaching a sale, long-tenured employees of a company that went public, second-generation landowners.</p>
+            <div class="tags"><span class="tag">Pre-liquidity</span><span class="tag">Low basis</span><span class="tag">Referral magnet</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ TRUSTS ============ -->
+<section>
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="cat-num">T</span>
+      <h2>Trusts and the family home</h2>
+    </div>
+    <p class="lede">Below the federal exemption, trusts stop being about estate tax and start being about probate cost, care cost, basis, and liquidity. T2 is the highest-dollar single conversation in this entire document — and it is usually being had by nobody.</p>
+
+    <!-- T1 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">T1</span>
+        <div>
+          <h3>A revocable trust that is actually funded</h3>
+          <p class="strat-pitch">The document is worth $3,000. The retitling is worth $66,000. Only one of them gets sold.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>California sets probate fees by statute on the <strong>gross</strong> value of the estate — mortgages do not reduce it. A $2M estate pays $66,000 in combined statutory attorney and executor fees and takes 12 to 18 months, during which the family cannot sell the house. A Bay Area couple with a $1.8M home carrying a $900K mortgage and a modest brokerage account is a $2M+ probate estate on paper, with maybe $1M of real equity.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>A revocable living trust, drafted by counsel ($1,500–$4,000; 30–50% higher in CA and NY).</li>
+              <li>Then the part that actually matters: deed the real property in, re-register the taxable brokerage accounts, verify beneficiary designations on retirement accounts and insurance.</li>
+              <li>A pour-over will as backstop for anything missed.</li>
+              <li>A funding audit — the written verification that every asset is where it needs to be.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>There is nothing clever about the trust itself. All the leverage sits in the funding, which is precisely why so many of these fail — a beautifully drafted trust in a drawer while the house is still titled in the couple's own names produces exactly the probate it was bought to avoid. The available elegance here is operational rather than legal: a funding checklist, executed and verified, converts a $3,000 document into $66,000 of savings and a year of the family's life. It is the cheapest, most reliable value in the book, and no one owns it — the attorney's engagement ended at signing and the advisor never opened the binder.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$30K–$70K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">CA statutory schedule on $2M: $33,000 to the attorney and $33,000 to the personal representative, plus appraisal, filing and publication costs on top.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">$750–$2,000 for a funding audit alone</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Low<span class="meter"><i class="on"></i><i></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">Anyone in CA, FL, NY or another expensive-probate state holding real property. Critically, also: <em>anyone who already has a trust</em> — a funding audit on an existing trust turns up unretitled assets a startling share of the time, and it is the easiest first engagement to sell.</p>
+            <div class="tags"><span class="tag">Wedge offer</span><span class="tag">Existing trusts</span><span class="tag">CA / NY / FL</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- T2 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">T2</span>
+        <div>
+          <h3>The parents' house: three doors, one question</h3>
+          <p class="strat-pitch">"Should we put Mom's house in our names?" is the most expensive question adult children get wrong.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>A private nursing home room now runs <strong>$129,575 a year</strong>; assisted living is $74,400 and in-home care $80,080. Adult children see that number, panic, and reach for the obvious move: put the house in the kids' names. The instinct is almost always wrong, it is wrong in a way that costs six figures, and it is irreversible.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct — three doors</p>
+            <ul>
+              <li><strong>Revocable trust.</strong> Avoids probate, preserves the full basis step-up at death, offers <em>zero</em> Medicaid protection. Right for most families.</li>
+              <li><strong>Irrevocable Medicaid asset protection trust.</strong> Protects the home once the five-year lookback has run and — drafted with the right retained grantor powers — still delivers the step-up. $4,000–$8,000, and Mom gives up control.</li>
+              <li><strong>Gift the house outright.</strong> Worst of all worlds: the children take Mom's original cost basis, the transfer starts the same five-year clock anyway, and the house is now exposed to the children's creditors and divorces.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>The whole decision collapses to a single question: <em>is the five-year clock likely to run before care is needed?</em> If yes, the MAPT wins outright, because a properly drafted one concedes nothing on basis — you get protection for free. If no, the outright gift is strictly worse than doing nothing, and the honest answer is a revocable trust plus a funding plan for care. Once it is framed that way, a decision families agonize over for years — and frequently botch on a sibling group text — resolves in one meeting.</p>
+          </div>
+          <div class="caution">
+            <p class="zone-lab">Watch</p>
+            <p>Medicaid rules are state-specific and the MAPT drafting details — which powers are retained, and how — determine whether the step-up survives at all. Local elder-law counsel drafts it. Your role is framing the decision and running the numbers, which is the part nobody is doing.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$220K–$690K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">Bay Area home bought at $200K, now $1.1M: preserving the step-up on $900K of gain is worth roughly $220K–$300K federal and California, versus the outright gift. Protecting the asset from three years of private-pay care is another ~$390K.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">$3,500–$7,500 for the analysis and coordination</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Moderate<span class="meter"><i class="on"></i><i class="on"></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">Clients aged 45–65 whose parents are 70–85. Note the inversion: this is sold to the <em>child</em>, not to the asset holder — which makes it the most reliable multigenerational entry point available, and one that brings two households into the relationship at once.</p>
+            <div class="tags"><span class="tag">Sold to the child</span><span class="tag">Two generations</span><span class="tag">Highest dollar</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- T3 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">T3</span>
+        <div>
+          <h3>ILIT for liquidity and equalization</h3>
+          <p class="strat-pitch">Oregon taxes estates over $1M. Massachusetts over $2M. Washington over $3M at rates topping 35%.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>Below $15M the federal estate tax is a non-issue, so the standard ILIT pitch falls flat and most advisors stop there. Three real problems survive. <strong>State estate tax</strong>: seventeen states still impose one, and Oregon's exemption is $1M, Massachusetts' $2M, Washington's $3M with a top rate of 35% — thresholds an ordinary paid-off house and retirement account can clear. <strong>Illiquidity</strong>: the estate is a business and a building; the tax and the buyout are cash. <strong>Inequality</strong>: one child works in the business and two don't.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <p>An irrevocable life insurance trust owns the policy from inception — never transferred in, which would trigger the three-year rule — funded by annual exclusion gifts with Crummey notices properly issued. The death benefit lands outside the taxable estate and outside probate, as cash, on the day it is needed.</p>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>It converts an unpredictable, illiquid, frequently contested event into a known number arriving on time. The equalization use is the underrated one: it lets a parent hand the business to the child who actually runs it <em>whole</em> — no forced sale, no buyout note strangling that child for a decade — because the other two children receive an equivalent amount in cash from outside the estate. It solves a family problem using a tax structure, which is why it survives conversations that pure tax planning does not.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$50K–$400K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">A $6M Washington estate faces state tax on $3M at rates reaching 35%. A $2.5M Oregon estate — a paid-off house and an IRA — is already over the line.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">$3K–$10K drafting via counsel; annual administration</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Moderate<span class="meter"><i class="on"></i><i class="on"></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">Business owners, farm and ranch families, blended families, and anyone resident in OR, MA, WA, MN, RI, IL, MD, HI, VT, ME, NY, CT or DC. Advisors who relocated from a no-estate-tax state miss this with striking regularity.</p>
+            <div class="tags"><span class="tag">State estate tax</span><span class="tag">Succession</span><span class="tag">Blended families</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- T4 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">T4</span>
+        <div>
+          <h3>Sale to an intentionally defective grantor trust</h3>
+          <p class="strat-pitch">The ceiling of this tier — and the one you should talk most clients out of.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>A client's asset is going to appreciate well past their exemption. A business worth $3M growing 12% a year is $16.4M in fifteen years. The $15M exemption feels like plenty until you notice it is a statute rather than a guarantee — it was $5.49M as recently as 2017, and "permanent" in tax law means "until the next bill."</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>Seed a grantor trust with roughly 10% of the intended transaction, using exemption.</li>
+              <li>Sell the asset to the trust for a promissory note at the applicable federal rate (~4%, comfortably under the 5.4% §7520 hurdle a GRAT must clear).</li>
+              <li>Because the trust is "defective" for income tax but effective for estate tax, the sale triggers no gain — the client is transacting with themselves.</li>
+              <li>The client continues paying the trust's income tax personally.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>The tax burn is the beautiful part. Every year the grantor writes a check to the IRS covering income the <em>trust</em> earned, the trust compounds undiminished and the grantor's taxable estate shrinks by exactly the amount of that check. It is an annual, unlimited, entirely non-taxable transfer that requires no further paperwork, no appraisal and no filing — and it runs automatically until the grantor decides to switch it off. Most transfer techniques move value once; this one moves value every April, quietly, forever.</p>
+          </div>
+          <div class="caution">
+            <p class="zone-lab">Watch</p>
+            <p>This is the most overbuilt structure in the document. For a family that will top out at $8M it is expensive theater with real ongoing cost. Being willing to say so out loud is a credibility builder — and it is how you distinguish yourself from the advisor who sells the structure to everyone.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">Contingent</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">Freezing $3M and moving fifteen years of 12% growth out of the estate removes $13M+ — worth nothing if they never approach the exemption, and enormous if they do.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">$15K–$40K all-in with counsel and appraiser</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">High<span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">Owners of an operating business or real estate portfolio currently worth $3M–$10M and compounding fast. Pre-liquidity founders. Roughly the top 10% of this tier — and the natural handoff point to a dedicated estate firm.</p>
+            <div class="tags"><span class="tag">Top of band</span><span class="tag">Business owners</span><span class="tag">Say no often</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ACCUMULATION ============ -->
+<section>
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="cat-num">A</span>
+      <h2>Accumulation</h2>
+    </div>
+    <p class="lede">Unglamorous, entirely rules-driven, and worth several hundred thousand dollars per household. These are the strategies where being <em>current</em> is the whole edge — A1 exists only because of a rule that took effect this January.</p>
+
+    <div class="tscroll">
+      <table>
+        <caption>2026 contribution limits — the working reference</caption>
+        <thead>
+          <tr><th>Account</th><th class="num">Base limit</th><th class="num">Catch-up</th><th>Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>401(k) elective deferral</td><td class="num">$24,500</td><td class="num">$8,000 at 50+</td><td>$11,250 at ages 60–63</td></tr>
+          <tr><td>415(c) total annual additions</td><td class="num">$72,000</td><td class="num">—</td><td>The ceiling A2 exploits</td></tr>
+          <tr><td>Traditional / Roth IRA</td><td class="num">$7,500</td><td class="num">$1,100 at 50+</td><td>Roth phases out $153–168K single, $242–252K joint</td></tr>
+          <tr><td>HSA, self-only</td><td class="num">$4,400</td><td class="num">$1,000 at 55+</td><td>Requires HDHP coverage</td></tr>
+          <tr><td>HSA, family</td><td class="num">$8,750</td><td class="num">$1,000 at 55+</td><td>Per covered spouse over 55</td></tr>
+          <tr><td>Annual gift exclusion</td><td class="num">$19,000</td><td class="num">—</td><td>$38,000 per couple, per recipient</td></tr>
+          <tr><td>Estate / gift / GST exemption</td><td class="num">$15,000,000</td><td class="num">—</td><td>$30M per couple; 40% top rate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- A1 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">A1</span>
+        <div>
+          <h3>The 2026 Roth catch-up trap</h3>
+          <p class="strat-pitch">A dated, specific, personally relevant thing you can tell a client before their payroll department does.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>New this year: if a client's 2025 FICA wages exceeded <strong>$150,000</strong>, their 401(k) catch-up contributions must be Roth. High earners who budgeted around a pre-tax deduction have lost it — $8,000 at 50+, $11,250 at 60–63 — and the great majority will learn this from a payroll notice rather than from an advisor.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>Screen the book for W-2 clients over 50 with prior-year wages above $150K. This is a list you can pull today.</li>
+              <li>Confirm the plan actually offers a Roth source — some don't, in which case the catch-up is disallowed outright, which surprises people badly.</li>
+              <li>Then decide deliberately whether the forced Roth is a problem or a gift.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>It is a gift for most of them, and nobody is telling them so. A client who will spend their sixties doing Roth conversions is being handed forced Roth contributions during their highest-income years — the government has pre-committed them to a strategy they should have chosen anyway. The right counsel is usually to lean <em>further</em> into Roth rather than grumble about the lost deduction: the deduction was worth 32 to 35 cents once, and twenty-five years of tax-free compounding is worth considerably more.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$2.5K–$4K<span style="font-size:14px;font-weight:500"> /yr</span></span></div>
+              <div class="kv-row"><span class="kv-k">Real value</span><span class="kv-v">Modest in direct dollars, very high in trust. It is proof you are current, delivered before the client discovers the problem themselves.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">Inside a retainer — best used as a prospecting hook</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Low<span class="meter"><i class="on"></i><i></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">Every W-2 client over 50 earning more than $150,000 — and every <em>prospect</em> matching that description, which is a segment you can target precisely and reach with a single accurate paragraph.</p>
+            <div class="tags"><span class="tag">New for 2026</span><span class="tag">Prospecting hook</span><span class="tag">Screenable</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- A2 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">A2</span>
+        <div>
+          <h3>The mega-backdoor Roth</h3>
+          <p class="strat-pitch">One phone call to the plan administrator either unlocks $37,000 a year of tax-free compounding, or doesn't.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>A high earner maxes the 401(k) at $24,500 and is phased out of direct Roth IRA contributions above $252,000 joint. They believe they have run out of tax-advantaged room. They have not — they are using roughly a third of it.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>The §415(c) total additions limit is <strong>$72,000</strong> in 2026. Deferral plus employer match typically consumes about $35K of it.</li>
+              <li>If the plan permits after-tax (non-Roth) contributions <em>and</em> in-plan Roth conversion or in-service withdrawal, fill the remaining ~$37,000 with after-tax dollars.</li>
+              <li>Convert immediately, so almost no earnings accrue and the conversion is nearly tax-free.</li>
+              <li>Separately, run the standard backdoor Roth for another $7,500 — watching the pro-rata rule if they hold any traditional IRA balance.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>The entire strategy turns on two plan-document features that cost the client nothing and that virtually nobody has ever checked. It is a five-minute call that either opens $37,000 a year of tax-free compounding or closes the question permanently. The asymmetry of that phone call — five minutes against several hundred thousand dollars — is the whole trade, and it is the clearest illustration available of why generic advice fails: the answer is specific to one employer's plan document.</p>
+          </div>
+          <div class="caution">
+            <p class="zone-lab">Watch</p>
+            <p>The pro-rata rule wrecks a backdoor Roth for anyone holding a traditional, SEP or SIMPLE IRA. Check for rollover IRAs first; the fix is often rolling that balance <em>into</em> the 401(k) before converting.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$250K–$400K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">$37,000 a year for 15 years at 7% is roughly $930,000, growing and distributed tax-free. Against the same dollars in a taxable account, the lifetime differential typically runs $250K–$400K.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">Inside a retainer; setup guidance $500–$1,500</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Low<span class="meter"><i class="on"></i><i></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">W-2 earners above $300K at large employers — tech, biotech, finance, big law — whose plans usually <em>do</em> offer both features. The Bay Area is the densest concentration of eligible-and-unaware people in the country.</p>
+            <div class="tags"><span class="tag">Bay Area tech</span><span class="tag">Plan-specific</span><span class="tag">Annual</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- A3 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">A3</span>
+        <div>
+          <h3>The HSA as a retirement account</h3>
+          <p class="strat-pitch">A receipt from 2026 is a tax-free withdrawal coupon that never expires.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>Clients spend the HSA every year on this year's medical bills, which is exactly what the account appears to be for. In doing so they convert the only triple-tax-advantaged vehicle in the Internal Revenue Code into a slightly better checking account.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>Max it: $4,400 self-only or $8,750 family in 2026, plus $1,000 catch-up at 55+.</li>
+              <li>Invest the balance. Most HSAs sit in cash by default — this is where the strategy actually dies.</li>
+              <li>Pay current medical costs out of pocket.</li>
+              <li>Keep every receipt, indefinitely. A shared drive folder is sufficient.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>There is no deadline on HSA reimbursement. A receipt from 2026 can be reimbursed, tax-free, in 2050 — it is a permanent, non-expiring, inflation-proof withdrawal coupon. The client is quietly building a parallel Roth account that was <em>also</em> deductible going in: deductible on the way in, tax-free while growing, tax-free coming out, which no other account in the code offers. And unlike a Roth, it can be reached at any age simply by producing a piece of paper they have been holding for twenty years.</p>
+          </div>
+          <div class="caution">
+            <p class="zone-lab">Watch</p>
+            <p>Requires the discipline to pay medical costs from cash flow and a durable system for storing receipts. Do not recommend it to a household that cannot comfortably absorb medical bills out of pocket — for them the HSA should function as intended.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$150K–$250K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">$8,750 a year for 20 years at 7% is roughly $383,000, entirely tax-free. Against spending the HSA as bills arrive, the differential runs $150K–$250K.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">Inside a retainer</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Low<span class="meter"><i class="on"></i><i></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">HDHP-covered households aged 30–60 with positive cash flow. Best introduced at open enrollment, when the plan choice is live and the client is already thinking about it.</p>
+            <div class="tags"><span class="tag">Open enrollment</span><span class="tag">Ages 30–60</span><span class="tag">Behavioral</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- A4 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">A4</span>
+        <div>
+          <h3>529 superfunding, with the escape hatch</h3>
+          <p class="strat-pitch">SECURE 2.0 removed the only objection grandparents ever raise.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>Grandparents want to help with education but resist irrevocable gifts, and the objection is always the same sentence: <em>"What if she doesn't go to college?"</em> Meanwhile the annual exclusion goes unused year after year, and all the growth stays inside an estate.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>Superfund: elect to treat five years of annual exclusions as made at once — <strong>$95,000 per donor, $190,000 per couple</strong>, per beneficiary, with no gift tax and no use of exemption.</li>
+              <li>File the Form 709 election. Front-loading buys the most valuable thing a 529 has, which is time.</li>
+              <li>Grandparent-owned accounts no longer reduce aid under FAFSA as it currently stands.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>Up to $35,000 of an unused 529 can now be rolled into the beneficiary's own Roth IRA, provided the account is at least 15 years old and subject to annual IRA limits. The worst case is no longer "trapped money and a 10% penalty" — it is "a head start on my granddaughter's retirement." And superfunding early both maximizes compounding <em>and</em> starts the 15-year clock, so the two goals point in the same direction, which in tax planning almost never happens.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$80K<span style="font-size:14px;font-weight:500"> + estate</span></span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">$190,000 growing 15 years at 7% reaches ~$524,000; the ~$334,000 of gain is never taxed if used for education — and $190K plus all growth leaves the grandparents' estate.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">$1,000–$2,500 project, incl. gift tax election</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Low<span class="meter"><i class="on"></i><i></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">Grandparents aged 60–80 with more than they need, and parents with a bonus or liquidity event. Like T2, this is a two-generation sale — executing it introduces you to the grandchildren's parents, who are usually your actual target client.</p>
+            <div class="tags"><span class="tag">Two generations</span><span class="tag">Grandparents</span><span class="tag">Objection killer</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ DECUMULATION ============ -->
+<section>
+  <div class="wrap">
+    <div class="cat-head">
+      <span class="cat-num">D</span>
+      <h2>Decumulation</h2>
+    </div>
+    <p class="lede">Where the real money is, and where almost nobody is working. Every strategy here is an annual, quantitative, rules-dense analysis that must be redone each year against changing brackets, balances and thresholds — which is exactly the shape of work that used to be uneconomic to deliver.</p>
+
+    <div class="tscroll">
+      <table>
+        <caption>2026 IRMAA thresholds — cliffs, not slopes</caption>
+        <thead>
+          <tr><th>MAGI, married filing jointly</th><th>MAGI, single</th><th class="num">Part B / month</th><th class="num">Part D surcharge</th><th class="num">Annual cost, couple</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Up to $218,000</td><td>Up to $109,000</td><td class="num">$202.90</td><td class="num">$0.00</td><td class="num">—</td></tr>
+          <tr><td>$218,001–$274,000</td><td>$109,001–$137,000</td><td class="num">$284.10</td><td class="num">$14.50</td><td class="num">+$2,297</td></tr>
+          <tr><td>$274,001–$342,000</td><td>$137,001–$171,000</td><td class="num">$405.80</td><td class="num">$37.50</td><td class="num">+$5,769</td></tr>
+          <tr><td>$342,001–$410,000</td><td>$171,001–$205,000</td><td class="num">$527.50</td><td class="num">$60.40</td><td class="num">+$9,240</td></tr>
+          <tr><td>$410,001–$750,000</td><td>$205,001–$500,000</td><td class="num">$649.20</td><td class="num">$83.30</td><td class="num">+$12,711</td></tr>
+          <tr><td>$750,001 and above</td><td>$500,001 and above</td><td class="num">$689.90</td><td class="num">$91.00</td><td class="num">+$13,872</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Annual cost shows the additional Part B and Part D premiums for two people versus the base tier. 2026 liability is assessed on 2024 MAGI — a two-year lookback, which is why a conversion at 63 shows up as a Medicare bill at 65. One dollar over a threshold moves the entire year.</p>
+
+    <!-- D1 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">D1</span>
+        <div>
+          <h3>The gap-year Roth conversion ladder</h3>
+          <p class="strat-pitch">The single most valuable recurring analysis in the book — and it must be redone every year.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>A couple retires at 63 with $2.5M, most of it in a traditional 401(k). They live on cash and taxable savings, so their taxable income falls to almost nothing. At 73 the RMDs begin and never stop, dragging them into a higher bracket than they occupied while working — and taking Medicare surcharges and Social Security taxation up with them. The decade in between is the only window that will ever exist, and it closes without anyone mentioning it.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>Every year between retirement and RMDs, convert exactly enough traditional IRA to fill the current bracket to its ceiling.</li>
+              <li>In 2026, married filing jointly, the 12% bracket runs to $100,800 of taxable income and the 22% to $211,400. Convert <em>to</em> the line, not past it.</li>
+              <li>Pay the tax from taxable assets, never from the converted amount.</li>
+              <li>Recompute annually as brackets, income and the portfolio move.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>The client is buying tax at a known, chosen rate to avoid tax at an unknown, imposed one — and because Congress publishes the brackets in advance, this is one of the very few genuinely knowable arbitrages available to an individual. The benefit then compounds in a second direction: every dollar converted is a dollar that permanently stops generating RMDs, so lower RMDs mean lower AGI mean lower Medicare surcharges and less Social Security taxed, for the rest of both lives — plus a tax-free asset for the heirs at the end.</p>
+          </div>
+          <div class="caution">
+            <p class="zone-lab">Watch</p>
+            <p>Conversions are irreversible since recharacterization was repealed — there is no undo. And the two-year IRMAA lookback means a conversion at 63 lands on the Medicare bill at 65. Both effects have to be modelled together or the strategy backfires in a visible, embarrassing way.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$200K–$700K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">Converting ~$150K a year for eight years moves $1.2M from 22% into a future that would otherwise tax it at 24–32%, while cutting every downstream AGI-linked cost.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">$3K–$6K annually — this alone supports a retainer</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Moderate, recurring<span class="meter"><i class="on"></i><i class="on"></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">Ages 58–72, retired or semi-retired, tax-deferred balances above $750K, low current income. Also anyone who has just taken a severance package, a sabbatical or a gap year — the same window opens temporarily at any age.</p>
+            <div class="tags"><span class="tag">Anchor offer</span><span class="tag">Annual</span><span class="tag">Ages 58–72</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- D2 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">D2</span>
+        <div>
+          <h3>Bracket-managed withdrawal sequencing</h3>
+          <p class="strat-pitch">The account you draw from is a lever, not a rule.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>The standard advice — spend taxable, then tax-deferred, then Roth — is a default rather than a plan. It treats the tax code as a smooth slope when in fact it is a set of cliffs, and stepping one dollar over one of them costs real money that nobody notices until the Medicare letter arrives.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>Set a target taxable income for the year, then blend withdrawals across account types to hit it.</li>
+              <li>Check that number against every threshold: IRMAA (a cliff — one dollar over $218,000 joint costs a couple about $2,300 a year), the 0% long-term capital gains bracket (taxable income up to $98,900 joint), ACA premium credits before 65, the 3.8% NIIT, the 7.5% medical expense floor.</li>
+              <li>In low-income years, deliberately realize capital gains at 0% and take <em>less</em> ordinary income.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>Once you are managing the number rather than following the sequence, the same lifestyle spending can be produced at meaningfully different tax cost in different years — the client's life doesn't change at all, only the plumbing behind it. The 0% capital gains bracket is the prettiest piece: in a low year a retiree can sell and immediately repurchase an appreciated position, resetting basis upward for nothing. It is a step-up they get to take while still alive.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$75K–$200K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">Avoiding one IRMAA tier is $2,297 a year for a couple. Harvesting gains at 0% on a $60K appreciated position in a low year is $9K–$14K. Compounded across a 25-year retirement.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">$2.5K–$5K annually</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Moderate, recurring<span class="meter"><i class="on"></i><i class="on"></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">Every retired client, without exception. This is the recurring annual engagement the entire business model can be built on — it never finishes, it changes every year, and the client can feel the result.</p>
+            <div class="tags"><span class="tag">Universal</span><span class="tag">Annual</span><span class="tag">Model backbone</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- D3 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">D3</span>
+        <div>
+          <h3>Pre-planning the widow's penalty</h3>
+          <p class="strat-pitch">The joint brackets are a limited-time resource with a known expiration and an unknown date.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>When the first spouse dies, household income barely moves — the pensions, the RMDs and most portfolio income continue. But the survivor files single the following year. The standard deduction halves from $32,200 to $16,100. The 22% bracket ceiling drops from $211,400 to $105,700. The IRMAA thresholds halve. The survivor's tax bill goes <em>up</em> in the year they lost their spouse, and stays up for the rest of their life.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>Model the survivor's return explicitly, while both spouses are alive. Almost no one does this.</li>
+              <li>Accelerate Roth conversions during the joint-filing years specifically as a hedge.</li>
+              <li>Decide which spouse's accounts to draw first based on age difference and health.</li>
+              <li>Review beneficiary designations and life insurance in that light.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>The event is not hypothetical: for a married couple, one of these two returns is definitely going to be filed. That certainty makes it the clearest possible argument for converting now rather than later — you are not speculating about future rates, you are using a filing status you are guaranteed to lose. It also gives you language that is far easier to say out loud than most of this conversation: <em>we're using the joint brackets while we still have them</em>, rather than anything that requires naming what happens first.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$120K–$225K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">A survivor with $180K of income commonly pays $8,000–$15,000 more per year filing single. Across a 15-year survivorship that is $120K–$225K — most of it avoidable with conversions made a decade earlier.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">Folded into D1; a strong reason to start it</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Moderate<span class="meter"><i class="on"></i><i class="on"></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">All married retirees — with particular urgency where there is a meaningful age gap, a health difference, or where most assets sit in one spouse's tax-deferred accounts.</p>
+            <div class="tags"><span class="tag">Married retirees</span><span class="tag">Drives D1</span><span class="tag">Handle with care</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- D4 -->
+    <article class="strat">
+      <div class="strat-head">
+        <span class="chip">D4</span>
+        <div>
+          <h3>Coordinating the inherited IRA drawdown</h3>
+          <p class="strat-pitch">Match each asset to the recipient taxed least on it. The ordering alone creates the value.</p>
+        </div>
+      </div>
+      <div class="strat-body">
+        <div>
+          <div class="zone">
+            <p class="zone-lab">The problem</p>
+            <p>Most non-spouse beneficiaries must empty an inherited IRA within ten years — and under the final regulations, if the decedent had already begun RMDs, the beneficiary must <em>also</em> take annual distributions during those ten years. A $1.5M IRA landing on two children in their forties earning $200K each forces roughly $75,000 a year of extra ordinary income onto each of them, straight into the 32% bracket, during their peak earning years. The parent spent thirty years deferring so that their children could pay at a higher rate than they ever did.</p>
+          </div>
+          <div class="zone">
+            <p class="zone-lab">The construct</p>
+            <ul>
+              <li>Convert during the parent's low-bracket retirement years, so the children inherit a Roth — still subject to the ten-year rule, but with no tax attached.</li>
+              <li>Leave traditional IRA dollars to charity or a CRT, and appreciated taxable assets to the children.</li>
+              <li>Name beneficiaries with the children's own brackets in mind, rather than splitting everything evenly by reflex.</li>
+            </ul>
+          </div>
+          <div class="elegance">
+            <p class="zone-lab">Why it's elegant</p>
+            <p>The asset that is worst to inherit is the best one to give to charity, and the asset that is best to inherit is the one nobody thinks of as a bequest. Simply matching each asset to the recipient taxed least on it — the charity takes the IRA and pays nothing, the children take the taxable account and get a step-up — creates real value out of nothing but the ordering. On top of that, converting at the parent's 22% to spare the children's 32% is a clean rate arbitrage across two balance sheets that no single professional is currently looking at together.</p>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="side-sec">
+            <div class="kv">
+              <div class="kv-row"><span class="kv-k">Client value</span><span class="kv-v big">$100K–$300K</span></div>
+              <div class="kv-row"><span class="kv-k">Worked example</span><span class="kv-v">On a $1.5M IRA, the spread between the parent converting at 22–24% and the children liquidating at 32–35% commonly runs $100K–$300K. Correct asset-to-recipient matching can add as much again.</span></div>
+              <div class="kv-row"><span class="kv-k">Defensible fee</span><span class="kv-v">$3K–$6K; naturally becomes two engagements</span></div>
+              <div class="kv-row"><span class="kv-k">Delivery effort</span><span class="kv-v">Moderate<span class="meter"><i class="on"></i><i class="on"></i><i></i></span></span></div>
+            </div>
+          </div>
+          <div class="side-sec">
+            <p class="kv-k">Who it's for</p>
+            <p class="who">Retirees with $1M+ in tax-deferred accounts and adult children in high brackets. Requires talking to both generations — which is exactly the relationship worth having, and the reason this strategy compounds into a book rather than a transaction.</p>
+            <div class="tags"><span class="tag">Two generations</span><span class="tag">Client acquisition</span><span class="tag">Post-SECURE</span></div>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ BUSINESS CASE ============ -->
+<section class="thesis">
+  <div class="wrap">
+    <p class="eyebrow">The business case</p>
+    <h2>Why this work isn't being done</h2>
+    <p class="lede" style="color:var(--band-soft)">The strategies above are not secret. They are in every CFP curriculum. The reason a household with $5M isn't getting them has nothing to do with knowledge and everything to do with how the incumbents get paid.</p>
+
+    <div class="two-col">
+      <div>
+        <h3>The AUM advisor</h3>
+        <p>Compensated on assets, not on tax outcomes. A Roth conversion ladder <em>reduces</em> the balance they bill on. Bracket modelling is unbillable labor that competes with gathering assets. Median fee is 0.96% — the incentive points at the portfolio.</p>
+      </div>
+      <div>
+        <h3>The estate attorney</h3>
+        <p>Sells documents. The engagement ends at signing, which is exactly where the funding audit (T1) and the annual analysis (D1, D2) should begin. Drafting a MAPT is a $6,000 transaction; framing whether to use one is unpaid.</p>
+      </div>
+      <div>
+        <h3>The CPA</h3>
+        <p>Compliance-oriented and backward-looking. Filing season ends in April; conversion decisions have to be made in November against a projection nobody was hired to build.</p>
+      </div>
+      <div>
+        <h3>The gap</h3>
+        <p>Every high-value item in this document is annual, quantitative, rules-dense, and specific to one household. It falls between all three professionals, and under an AUM fee it has never been economic to deliver.</p>
+      </div>
+    </div>
+
+    <div class="tscroll">
+      <table>
+        <caption>Where value and fees currently sit</caption>
+        <thead>
+          <tr><th>Service</th><th class="num">Prevailing price</th><th>Who sells it</th><th>Recurring?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Revocable trust document</td><td class="num">$1,500–$4,000</td><td>Estate attorney</td><td>No</td></tr>
+          <tr><td>Medicaid asset protection trust</td><td class="num">$4,000–$8,000</td><td>Elder-law attorney</td><td>No</td></tr>
+          <tr><td>ILIT / irrevocable trust drafting</td><td class="num">$3,000–$10,000</td><td>Estate attorney</td><td>No</td></tr>
+          <tr><td>Standalone financial plan</td><td class="num">$2,500–$5,000</td><td>Planner</td><td>No</td></tr>
+          <tr><td>Annual planning retainer</td><td class="num">$6,815 avg</td><td>RIA ($7,550 avg)</td><td>Yes</td></tr>
+          <tr><td>Hourly planning</td><td class="num">$200–$400/hr</td><td>Fee-only planner</td><td>Per engagement</td></tr>
+          <tr><td>Portfolio management</td><td class="num">0.96% of assets</td><td>AUM advisor</td><td>Yes</td></tr>
+          <tr><td><strong>Annual tax-sequencing analysis</strong></td><td class="num"><strong>Unpriced</strong></td><td><strong>Nobody</strong></td><td><strong>Should be</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3>The supply picture</h3>
+        <p>McKinsey projects a shortfall of roughly 100,000 advisors by 2034. The typical advisor is 48 and more than 44% of the workforce is over 50. Cerulli finds 72% of new advisors leave within five years. Advised relationships are expected to grow from 53 million to at least 67 million while headcount shrinks about 0.2% a year. Demand is rising into a contracting supply.</p>
+      </div>
+      <div>
+        <h3>Why now specifically</h3>
+        <p>The highest-value work here is annual, quantitative, rules-dense and personalized — bracket modelling, IRMAA cliff checking, conversion optimization, funding audits, beneficiary matrices. That is precisely the category of labor whose cost collapsed in the last two years. Work that was uneconomic at a $7,000 retainer is now deliverable at a fraction of the time.</p>
+      </div>
+      <div>
+        <h3>What that implies about pricing</h3>
+        <p>Flat annual retainer, not AUM. A household with $5M and one with $800K need close to the same amount of this analysis, and AUM pricing actively penalizes the strategies that create the most value. Price the work, not the balance — and the conflict that keeps incumbents from recommending conversions disappears.</p>
+      </div>
+      <div>
+        <h3>Where to enter</h3>
+        <p>T1 (funding audit) and A1 (Roth catch-up screen) are cheap, fast, screenable and produce an immediate concrete finding. Both are natural first engagements that lead into D1 and D2, which are the recurring revenue. T2 and A4 bring a second generation into the relationship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Before this becomes a business</p>
+    <h2>The honest constraints</h2>
+    <p class="lede">Three of these have to be resolved before any of the above is sellable, and none is a reason not to proceed.</p>
+    <div class="zone" style="max-width:78ch">
+      <ul>
+        <li><strong>Regulatory perimeter.</strong> Giving advice on securities for compensation implicates investment adviser registration; preparing returns implicates a PTIN; several of these constructs require a licensed attorney to draft. The defensible position is that the deliverable is <em>analysis and coordination</em> — modelling, decision framing, and quarterbacking the attorney and CPA — not advice, drafting, or filing. That perimeter needs a securities lawyer's opinion, not an assumption.</li>
+        <li><strong>Liability.</strong> Roth conversions are irreversible, MAPTs are irreversible, CRTs are irreversible. A model built on a wrong assumption produces a permanent, quantifiable client loss. E&amp;O coverage, documented assumptions, and a hard rule that the CPA signs off on numbers before anything executes.</li>
+        <li><strong>Currency risk.</strong> Roughly a third of the figures in this document were different eighteen months ago and several change every January. The 0.5% charitable floor, the $150,000 Roth catch-up threshold, and the inherited IRA annual-RMD requirement are all recent. Whatever this becomes, the maintenance of the underlying rule set is a first-class part of the product, not an afterthought.</li>
+      </ul>
+    </div>
+    <p class="footnote" style="margin-top:32px;border-top:1px solid var(--rule);padding-top:20px">
+      Figures current as of September 2026 and reflect the One Big Beautiful Bill Act, SECURE 2.0, and the final inherited-IRA and Roth catch-up regulations. §7520 rate for September 2026 is 5.4%. Client-value ranges are illustrative modelled estimates, not guarantees, and vary substantially with state of residence, basis, bracket and timing. This document is internal planning material — it is not tax, legal, or investment advice, and several constructs described here require licensed counsel to implement.
+    </p>
+    <p class="eyebrow" style="margin-top:28px">Primary sources</p>
+    <ul class="srclist">
+      <li><a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">IRS — 2026 retirement plan contribution limits (IR-2025-111)</a></li>
+      <li><a href="https://taxfoundation.org/data/all/federal/2026-tax-brackets/">Tax Foundation — 2026 federal brackets, standard and senior deductions</a></li>
+      <li><a href="https://www.gtlaw.com/en/insights/2025/10/new-limitations-on-charitable-deductions-take-effect-in-2026">Greenberg Traurig — OBBBA charitable deduction limitations effective 2026</a></li>
+      <li><a href="https://www.kiplinger.com/retirement/medicare/medicare-premiums-2026-irmaa-brackets-and-surcharges-for-parts-b-and-d">Kiplinger — 2026 Medicare IRMAA brackets and surcharges</a></li>
+      <li><a href="https://www.truckerhuss.com/newsletter/roth-catchup-regulations/">Trucker Huss — final Roth catch-up regulations</a></li>
+      <li><a href="https://q3adv.com/qualified-charitable-distributions-2026/">Q3 Advisors — 2026 QCD limit</a></li>
+      <li><a href="https://q3adv.com/long-term-care-costs-and-taxes-2026/">Q3 Advisors — 2026 long-term care costs (CareScout survey)</a></li>
+      <li><a href="https://opelon.com/california-probate-fee-calculator/">Opelon LLP — California statutory probate fee schedule</a></li>
+      <li><a href="https://www.jrcinsurancegroup.com/the-complete-list-of-states-with-estate-taxes/">JRC — states with estate taxes, 2026 exemptions and rates</a></li>
+      <li><a href="https://burnerlaw.com/blog/medicaid-trusts-and-step-up-basis/">Burner Prudenti Law — Medicaid trusts and basis step-up</a></li>
+      <li><a href="https://www.jpfirm.com/news-resources/2026-estate-tax-update-15m-exemption-obbba-rules-johnson-pope/">Johnson Pope — 2026 estate tax update, $15M exemption</a></li>
+      <li><a href="https://dqydj.com/millionaires-in-america/">DQYDJ — US household net worth distribution (2023 SCF)</a></li>
+      <li><a href="https://www.harness.co/articles/average-fees-for-financial-advisors">Harness — 2026 financial advisor fee benchmarks</a></li>
+      <li><a href="https://coveringcompanies.journalism.cuny.edu/2026/01/05/americas-wealth-is-growing-the-number-of-financial-advisors-is-not/">CUNY Times Square Investment Journal — advisor supply gap (McKinsey, Cerulli)</a></li>
+      <li><a href="https://revocablevsirrevocabletrust.com/cost">2026 attorney fee ranges for trust drafting</a></li>
+    </ul>
+  </div>
+</section>
+
+</body></html>

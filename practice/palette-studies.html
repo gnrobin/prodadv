@@ -1,0 +1,527 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>Portfolio Palette Studies</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* ==========================================================================
+   PAGE SHELL — deliberately desaturated. The only saturated color on this
+   page comes from the schemes being compared, so the samples read truthfully.
+   ========================================================================== */
+:root{
+  --ground:#FBFBFA;
+  --surface:#FFFFFF;
+  --sunk:#F4F4F1;
+  --ink:#2A2A28;
+  --ink2:#4A4B46;
+  --muted:#77786F;
+  --faint:#9B9C93;
+  --line:#E5E5E0;
+  --line2:#F0F0EC;
+  --focus:#669840;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* the stack the real portfolio uses — mockups must match it exactly */
+  --site:"Google Sans","Google Sans Text","Product Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#171815;
+    --surface:#1F201C;
+    --sunk:#232420;
+    --ink:#EDEDE8;
+    --ink2:#C9CAC2;
+    --muted:#94958C;
+    --faint:#74756D;
+    --line:#32332D;
+    --line2:#282923;
+    --focus:#94A869;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#171815;
+  --surface:#1F201C;
+  --sunk:#232420;
+  --ink:#EDEDE8;
+  --ink2:#C9CAC2;
+  --muted:#94958C;
+  --faint:#74756D;
+  --line:#32332D;
+  --line2:#282923;
+  --focus:#94A869;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--ground); color:var(--ink);
+  font-family:var(--sans); font-size:15px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 24px 90px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.eyebrow{
+  font-family:var(--mono); font-size:11px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--faint);
+}
+h1{font-family:var(--serif);font-size:40px;font-weight:500;letter-spacing:-.015em;
+   line-height:1.12;margin-top:10px;color:var(--ink)}
+.lede{font-size:15.5px;color:var(--ink2);max-width:64ch;margin-top:14px;line-height:1.65}
+
+/* ---------- palette strip ---------- */
+.palette{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:9px;
+  overflow:hidden;margin-top:30px;
+}
+.chip{background:var(--surface);padding:0}
+.chip .sw{height:62px;display:block}
+.chip .meta{padding:9px 11px 11px}
+.chip .hex{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--ink);letter-spacing:.01em}
+.chip .use{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+@media (max-width:760px){.palette{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:420px){.palette{grid-template-columns:repeat(2,1fr)}}
+
+.note{
+  margin-top:16px;border-left:2px solid var(--line);padding:2px 0 2px 16px;
+  font-size:13.5px;color:var(--muted);max-width:70ch;line-height:1.6;
+}
+.note strong{color:var(--ink2);font-weight:600}
+
+/* ---------- section heads ---------- */
+.sec{margin-top:52px}
+.sec-hd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+        padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec-hd h2{font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:-.01em}
+.sec-hd .sub{font-size:13px;color:var(--muted);flex:1;min-width:180px}
+
+/* ---------- preview stage ---------- */
+.stage-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:20px 0 12px;
+}
+.stage-bar .now{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--faint);flex:1;min-width:140px}
+.stage-bar .now b{color:var(--ink);font-weight:600;letter-spacing:.06em}
+.seg{display:inline-flex;background:var(--sunk);border:1px solid var(--line);
+     border-radius:7px;padding:3px;gap:3px}
+.seg button{
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  font-family:var(--sans);font-size:12.5px;font-weight:500;
+  padding:5px 12px;border-radius:5px;cursor:pointer;transition:.14s;
+}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface);border-color:var(--line);
+  color:var(--ink);font-weight:600}
+
+.stage{
+  border:1px solid var(--line);border-radius:11px;overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,.04),0 10px 34px rgba(0,0,0,.05);
+}
+
+/* ==========================================================================
+   MOCKUP — a faithful reproduction of the real portfolio chrome.
+   All tokens are prefixed --m- so they can never collide with the page.
+   These samples are FIXED-COLOR by design: they are paint chips, and the
+   real site is light-only because every framed document is white.
+   ========================================================================== */
+.mock{
+  --m-bg:#F7F7F5; --m-card:#FFFFFF; --m-ink:#434343; --m-muted:#7A7A72;
+  --m-line:#E2E2DC; --m-brand:#669840; --m-brand-ink:#FFFFFF;
+  --m-soft:#EFF4EA; --m-accent:#669840;
+  font-family:var(--site); background:var(--m-bg); color:var(--m-ink);
+  font-size:14px; line-height:1.55; display:flex; flex-direction:column;
+}
+.mock.tall{height:430px}
+.mock.mini{height:132px;pointer-events:none}
+
+/* masthead */
+.m-mast{background:var(--m-card);border-bottom:1px solid var(--m-line);
+  padding:13px 22px;display:flex;align-items:center;gap:14px;flex:none}
+.m-logo{width:38px;height:38px;border-radius:8px;background:var(--m-brand);
+  color:var(--m-brand-ink);display:grid;place-items:center;flex:none;
+  font-weight:600;font-size:14px;letter-spacing:.02em}
+.m-txt{flex:1;min-width:0}
+.m-txt h3{font-size:17px;font-weight:600;color:var(--m-ink);letter-spacing:-.012em}
+.m-txt p{font-size:12.5px;color:var(--m-muted);margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-contact{flex:none;font-size:12.5px;color:var(--m-muted);
+  border:1px solid var(--m-line);border-radius:20px;padding:6px 14px}
+
+/* tab bar */
+.m-tabs{background:var(--m-card);border-bottom:1px solid var(--m-line);
+  padding:0 14px;display:flex;gap:2px;flex:none;overflow:hidden}
+.m-tab{padding:11px 14px 9px;font-size:13px;font-weight:500;color:var(--m-muted);
+  white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.m-tab.on{color:var(--m-ink);font-weight:600;border-bottom-color:var(--m-accent)}
+
+/* toolbar strip */
+.m-strip{background:var(--m-card);border-bottom:1px solid var(--m-line);
+  padding:8px 22px;display:flex;align-items:center;gap:10px;flex:none}
+.m-badge{background:var(--m-soft);color:var(--m-brand);border-radius:20px;
+  padding:3px 10px;font-size:10.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap}
+.m-note{font-size:12.5px;color:var(--m-muted);flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-btn{border:1px solid var(--m-line);color:var(--m-ink);border-radius:7px;
+  padding:6px 12px;font-size:12px;font-weight:500;white-space:nowrap;background:var(--m-card)}
+
+/* content area — always white: it stands in for a framed Doc or HTML app */
+.m-content{flex:1;background:#FFFFFF;padding:26px 30px;overflow:hidden;min-height:0}
+.m-doc h4{font-family:var(--site);font-size:16px;font-weight:600;color:#3C3C3C}
+.m-doc .r{height:8px;border-radius:3px;background:#EDEDEA;margin-top:11px}
+.m-doc .r.w1{width:88%} .m-doc .r.w2{width:76%} .m-doc .r.w3{width:82%}
+.m-doc .r.w4{width:46%}
+.m-doc .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.m-doc .cell{border:1px solid #EDEDEA;border-radius:7px;padding:11px 12px}
+.m-doc .cell .k{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#A6A6A0}
+.m-doc .cell .v{font-size:17px;font-weight:600;color:#3C3C3C;margin-top:4px;
+  font-variant-numeric:tabular-nums}
+
+/* ---------- left-rail variant ---------- */
+.mock.rail{flex-direction:row}
+.mock.rail .m-side{
+  width:212px;flex:none;background:var(--m-card);
+  border-right:1px solid var(--m-line);display:flex;flex-direction:column;
+}
+.mock.rail .m-mast{border-bottom:1px solid var(--m-line);padding:15px 16px;
+  flex-direction:column;align-items:flex-start;gap:10px}
+.mock.rail .m-contact{display:none}
+.mock.rail .m-tabs{flex-direction:column;gap:1px;padding:8px;border-bottom:none;
+  overflow:hidden;flex:1}
+.mock.rail .m-tab{border-bottom:none;border-left:2px solid transparent;
+  margin-bottom:0;border-radius:0 6px 6px 0;padding:8px 12px;
+  overflow:hidden;text-overflow:ellipsis}
+.mock.rail .m-tab.on{border-left-color:var(--m-accent);background:var(--m-soft)}
+.mock.rail .m-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.mock:not(.rail) .m-side{display:contents}
+.mock:not(.rail) .m-main{display:contents}
+
+/* ---------- scheme cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+@media (max-width:840px){.cards{grid-template-columns:1fr}}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:11px;
+  overflow:hidden;text-align:left;padding:0;cursor:pointer;
+  font-family:inherit;color:inherit;transition:border-color .16s, box-shadow .16s;
+  display:flex;flex-direction:column;
+}
+.card:hover{border-color:var(--faint);box-shadow:0 3px 14px rgba(0,0,0,.06)}
+.card[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.card-hd{padding:16px 18px 13px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.card-hd h3{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:-.01em}
+.card-hd .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);margin-left:auto}
+.card-why{padding:0 18px 14px;font-size:13px;color:var(--muted);line-height:1.55}
+.card .mock{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card-ft{padding:11px 18px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.card-ft .dot{width:15px;height:15px;border-radius:4px;border:1px solid rgba(0,0,0,.09)}
+.card-ft .pick{margin-left:auto;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.card[aria-pressed="true"] .card-ft .pick{color:var(--ink);font-weight:600}
+
+/* ---------- code block ---------- */
+.codewrap{margin-top:22px;border:1px solid var(--line);border-radius:11px;
+  background:var(--surface);overflow:hidden}
+.code-hd{padding:11px 16px;border-bottom:1px solid var(--line2);display:flex;
+  align-items:center;gap:10px;flex-wrap:wrap}
+.code-hd .t{font-family:var(--mono);font-size:11px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--faint);flex:1}
+.btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+  border-radius:7px;padding:6px 13px;font-family:var(--sans);font-size:12.5px;
+  font-weight:500;cursor:pointer;transition:.14s;white-space:nowrap;
+}
+.btn:hover{border-color:var(--ink);color:var(--ink)}
+pre{margin:0;padding:16px;overflow-x:auto;background:var(--sunk)}
+code{font-family:var(--mono);font-size:12px;line-height:1.75;color:var(--ink2);
+  white-space:pre;display:block}
+
+.closing{margin-top:46px;padding-top:26px;border-top:1px solid var(--line);
+  max-width:66ch}
+.closing h2{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:12px}
+.closing p{font-size:14.5px;color:var(--ink2);line-height:1.68;margin-bottom:12px}
+.closing em{color:var(--ink);font-style:normal;font-weight:600}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(76px);
+  background:var(--ink);color:var(--ground);padding:10px 20px;border-radius:22px;
+  font-size:12.5px;font-weight:500;transition:transform .26s cubic-bezier(.4,0,.2,1);
+  z-index:50;box-shadow:0 6px 22px rgba(0,0,0,.22);
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Productivity Advisors · portfolio site</div>
+    <h1>Five ways to wear the palette</h1>
+    <p class="lede">Same typeface, same sizes, same structure as the build — only the color
+      changes. Each study is the real header, tab bar, and toolbar at true scale, sitting above
+      a white content area, because every tab you frame will be a white document or app.
+      That white is the honest test: chrome either frames it or fights it.</p>
+  </header>
+
+  <div class="palette" id="palette"></div>
+
+  <p class="note"><strong>One constraint worth stating.</strong> Chartreuse and gold measure
+    about 1.5:1 and 2:1 against white — they are unreadable as text and can only work as rules,
+    fills, and type on dark grounds. Green clears 3.6:1, which carries UI and headings but not
+    body copy. So in every study below the reading text is charcoal, and the bright colors do
+    structural work instead. That is a feature: it is what keeps the palette from shouting.</p>
+
+  <section class="sec">
+    <div class="sec-hd">
+      <h2>Live preview</h2>
+      <span class="sub">Pick a study below to retint it. Toggle the layout to compare.</span>
+    </div>
+    <div class="stage-bar">
+      <span class="now">Showing <b id="nowName">Field Notes</b></span>
+      <div class="seg" role="group" aria-label="Layout">
+        <button id="btnTop" aria-pressed="true">Top tabs</button>
+        <button id="btnRail" aria-pressed="false">Left rail</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="mock tall" id="preview"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-hd">
+      <h2>The studies</h2>
+      <span class="sub">Ordered from most conservative to most committed.</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="sec">
+    <div class="codewrap">
+      <div class="code-hd">
+        <span class="t">Tokens · <span id="codeName">Field Notes</span></span>
+        <button class="btn" id="btnCopy">Copy CSS</button>
+      </div>
+      <pre><code id="code"></code></pre>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>What I'd pick, and why</h2>
+    <p><em>Slate &amp; Signal</em>, if you want one recommendation. A portfolio's job is to make
+      the work look good, and charcoal chrome does something none of the light studies can: it
+      reads as a frame rather than as a page, so a white Google Doc stops looking like it is
+      floating on another white page and starts looking mounted. The orange-red earns its place
+      as the only saturated thing on screen.</p>
+    <p><em>Deep Canopy</em> is the choice if brand recognition matters more than deference —
+      it is unmistakably yours from the first second, and chartreuse on dark green is the one
+      pairing in this palette that genuinely sings. <em>Field Notes</em> is the safe answer and
+      closest to what you already liked; nothing wrong with it, it just does not say much.</p>
+    <p>On layout: with ten tabs, the left rail stops labels from truncating and gives you room
+      for a real name per project rather than an abbreviation. The cost is about 210px of width
+      away from the framed document. Worth it above eight tabs, probably not below six.</p>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* --------------------------------------------------------------------------
+   The palette, annotated by the job each color can actually do.
+   -------------------------------------------------------------------------- */
+const PALETTE = [
+  { hex:'#669840', use:'Green · brand, active states' },
+  { hex:'#94A869', use:'Sage · surfaces, soft fills' },
+  { hex:'#434343', use:'Charcoal · all reading text' },
+  { hex:'#D2D927', use:'Chartreuse · rules on dark only' },
+  { hex:'#D8B628', use:'Gold · accents, never text' },
+  { hex:'#D85227', use:'Orange-red · single accent' }
+];
+
+const SCHEMES = [
+  {
+    id:'field', name:'Field Notes', tag:'Conservative',
+    why:'White chrome, charcoal text, green doing the work at the active tab and the badge. The least opinionated option — it recedes and lets the work carry the page.',
+    dots:['#FFFFFF','#434343','#669840','#EFF4EA'],
+    t:{ '--m-bg':'#F7F7F5','--m-card':'#FFFFFF','--m-ink':'#434343','--m-muted':'#7A7A72',
+        '--m-line':'#E2E2DC','--m-brand':'#669840','--m-brand-ink':'#FFFFFF',
+        '--m-soft':'#EFF4EA','--m-accent':'#669840' }
+  },
+  {
+    id:'sage', name:'Sage Paper', tag:'Warm',
+    why:'Sage-tinted chrome with a gold rule. Softer and more editorial than the others — reads like stationery rather than software. Best if the portfolio sits next to written deliverables.',
+    dots:['#FAFBF7','#434343','#94A869','#D8B628'],
+    t:{ '--m-bg':'#F2F4EE','--m-card':'#FAFBF7','--m-ink':'#434343','--m-muted':'#787E6C',
+        '--m-line':'#DFE4D5','--m-brand':'#94A869','--m-brand-ink':'#FFFFFF',
+        '--m-soft':'#E9EEE0','--m-accent':'#D8B628' }
+  },
+  {
+    id:'hairline', name:'Hairline', tag:'Restrained',
+    why:'Near-white chrome, one chartreuse rule, and a charcoal logomark with chartreuse initials. The most disciplined use of the palette: color appears exactly twice.',
+    dots:['#FFFFFF','#434343','#D2D927','#F5F7E3'],
+    t:{ '--m-bg':'#FCFCFB','--m-card':'#FFFFFF','--m-ink':'#434343','--m-muted':'#85857D',
+        '--m-line':'#EAEAE5','--m-brand':'#434343','--m-brand-ink':'#D2D927',
+        '--m-soft':'#F5F7E3','--m-accent':'#D2D927' }
+  },
+  {
+    id:'slate', name:'Slate & Signal', tag:'Highest contrast',
+    why:'Charcoal chrome against a white document. The framed work stops blending into the page and starts looking mounted. Orange-red is the only saturated element on screen.',
+    dots:['#434343','#FFFFFF','#D85227','#5A5A5A'],
+    t:{ '--m-bg':'#F5F5F4','--m-card':'#434343','--m-ink':'#FFFFFF','--m-muted':'rgba(255,255,255,.68)',
+        '--m-line':'rgba(255,255,255,.15)','--m-brand':'#D85227','--m-brand-ink':'#FFFFFF',
+        '--m-soft':'rgba(216,82,39,.22)','--m-accent':'#D85227' }
+  },
+  {
+    id:'canopy', name:'Deep Canopy', tag:'Most branded',
+    why:'A deep green masthead with chartreuse as the active rule — the one pairing in this palette with real energy. Unmistakably yours, at the cost of some deference to the work.',
+    dots:['#3D5E27','#FFFFFF','#D2D927','#2C4419'],
+    t:{ '--m-bg':'#F4F6F1','--m-card':'#3D5E27','--m-ink':'#FFFFFF','--m-muted':'rgba(255,255,255,.74)',
+        '--m-line':'rgba(255,255,255,.17)','--m-brand':'#D2D927','--m-brand-ink':'#2C4419',
+        '--m-soft':'rgba(210,217,39,.20)','--m-accent':'#D2D927' }
+  }
+];
+
+/* Real tab labels — a mockup with placeholder text tests nothing. */
+const TABS = ['Northwind Pricing App','Build Plan','GTM Backlog','Platform Licensing','Deal Support','Interaction Model'];
+
+const $  = s => document.querySelector(s);
+const el = (t,c) => { const n = document.createElement(t); if(c) n.className = c; return n; };
+
+/* ---------- palette strip ---------- */
+$('#palette').innerHTML = PALETTE.map(p => `
+  <div class="chip">
+    <span class="sw" style="background:${p.hex}"></span>
+    <div class="meta"><div class="hex">${p.hex}</div><div class="use">${p.use}</div></div>
+  </div>`).join('');
+
+/* ---------- mockup markup ----------
+   One markup tree serves both layouts; .rail regroups it with CSS alone. */
+function mockHTML(){
+  return `
+  <div class="m-side">
+    <div class="m-mast">
+      <div class="m-logo">GR</div>
+      <div class="m-txt">
+        <h3>Greg Robin</h3>
+        <p>Salesforce &amp; Revenue Operations</p>
+      </div>
+      <span class="m-contact">Get in touch</span>
+    </div>
+    <div class="m-tabs">
+      ${TABS.map((t,i)=>`<span class="m-tab${i===0?' on':''}">${t}</span>`).join('')}
+    </div>
+  </div>
+  <div class="m-main">
+    <div class="m-strip">
+      <span class="m-badge">Web page</span>
+      <span class="m-note">Interactive quote builder and TCO model</span>
+      <span class="m-btn">Open in new tab</span>
+    </div>
+    <div class="m-content">
+      <div class="m-doc">
+        <h4>Northwind Analytics — Annual Pricing Estimate</h4>
+        <div class="r w1"></div><div class="r w2"></div><div class="r w4"></div>
+        <div class="grid">
+          <div class="cell"><div class="k">Total seats</div><div class="v">180</div></div>
+          <div class="cell"><div class="k">Licensed seats</div><div class="v">108</div></div>
+          <div class="cell"><div class="k">Effective rate</div><div class="v">$569</div></div>
+        </div>
+        <div class="r w3"></div><div class="r w1"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function paint(node, scheme){
+  Object.entries(scheme.t).forEach(([k,v]) => node.style.setProperty(k,v));
+}
+
+/* ---------- preview ---------- */
+const preview = $('#preview');
+preview.innerHTML = mockHTML();
+let active = SCHEMES[0];
+let rail = false;
+
+function apply(scheme){
+  active = scheme;
+  paint(preview, scheme);
+  $('#nowName').textContent = scheme.name;
+  $('#codeName').textContent = scheme.name;
+  $('#code').textContent = cssFor(scheme);
+  document.querySelectorAll('.card').forEach(c =>
+    c.setAttribute('aria-pressed', c.dataset.id === scheme.id));
+}
+
+function setLayout(isRail){
+  rail = isRail;
+  preview.classList.toggle('rail', rail);
+  $('#btnTop').setAttribute('aria-pressed', String(!rail));
+  $('#btnRail').setAttribute('aria-pressed', String(rail));
+}
+
+$('#btnTop').addEventListener('click',  () => setLayout(false));
+$('#btnRail').addEventListener('click', () => setLayout(true));
+
+/* ---------- cards ---------- */
+const cards = $('#cards');
+SCHEMES.forEach(s => {
+  const b = el('button','card');
+  b.type = 'button';
+  b.dataset.id = s.id;
+  b.setAttribute('aria-pressed', String(s.id === active.id));
+  b.innerHTML = `
+    <div class="card-hd"><h3>${s.name}</h3><span class="tag">${s.tag}</span></div>
+    <p class="card-why">${s.why}</p>
+    <div class="mock mini"></div>
+    <div class="card-ft">
+      ${s.dots.map(d=>`<span class="dot" style="background:${d}"></span>`).join('')}
+      <span class="pick">Preview</span>
+    </div>`;
+  const m = b.querySelector('.mock');
+  m.innerHTML = mockHTML();
+  paint(m, s);
+  b.addEventListener('click', () => {
+    apply(s);
+    document.querySelector('.stage').scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+  cards.appendChild(b);
+});
+
+/* ---------- CSS output ----------
+   Emitted with the variable names the shipped file will use after the
+   navy tokens are renamed, so it is a literal paste. */
+function cssFor(s){
+  const t = s.t;
+  return `/* ${s.name} — Productivity Advisors */
+:root{
+  --brand:${t['--m-brand']};
+  --brand-ink:${t['--m-brand-ink']};
+  --brand-soft:${t['--m-soft']};
+  --accent:${t['--m-accent']};
+  --ink:${t['--m-ink']};
+  --muted:${t['--m-muted']};
+  --bg:${t['--m-bg']};
+  --card:${t['--m-card']};
+  --line:${t['--m-line']};
+}`;
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'), 1900);
+}
+
+$('#btnCopy').addEventListener('click', () => {
+  navigator.clipboard?.writeText(cssFor(active))
+    .then(()=>toast(active.name + ' tokens copied'))
+    .catch(()=>toast('Select the block and copy manually'));
+});
+
+apply(SCHEMES[0]);
+</script>
+
+</body></html>

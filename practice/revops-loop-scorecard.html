@@ -1,0 +1,355 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>RevOps Loop Scorecard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: navy masthead band, then a two-column workspace — sticky loop diagram + score on the left, 4 stage question sets on the right — then the action plan. */
+:root{
+  --navy:#1E2761; --navy-2:#2E3A80; --ink:#1A1F33; --muted:#5B6280; --line:#DDE1EE;
+  --bg:#F6F7FB; --surface:#FFFFFF; --track:#E6E9F3; --chip:#EEF1F9;
+  --bad:#C2412D; --warn:#C68A12; --ok:#3F7FBF; --good:#2F8A57;
+  --on-navy:#FFFFFF; --on-navy-muted:#B9C0E0;
+  --sans:"Google Sans","Google Sans Text","Product Sans","DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --navy:#9FAEF0; --navy-2:#BCC6F5; --ink:#E6E8F2; --muted:#9AA1BE; --line:#2C3354;
+  --bg:#0F1324; --surface:#171C33; --track:#262D4B; --chip:#20264180;
+  --bad:#EF7A66; --warn:#E6B44A; --ok:#7FB2E8; --good:#5FC48B;
+  --on-navy:#0F1324; --on-navy-muted:#2E3A80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --navy:#9FAEF0; --navy-2:#BCC6F5; --ink:#E6E8F2; --muted:#9AA1BE; --line:#2C3354;
+  --bg:#0F1324; --surface:#171C33; --track:#262D4B; --chip:#20264180;
+  --bad:#EF7A66; --warn:#E6B44A; --ok:#7FB2E8; --good:#5FC48B;
+  --on-navy:#0F1324; --on-navy-muted:#2E3A80; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:500}
+
+/* masthead */
+.mast{background:var(--navy);color:var(--on-navy)}
+.mast .wrap{padding-block:36px 32px;display:grid;gap:14px}
+.mast .eyebrow{color:var(--on-navy-muted)}
+.mast h1{font-size:clamp(28px,4.4vw,42px);font-weight:700;letter-spacing:-.01em}
+.mast p{margin:0;max-width:66ch;color:var(--on-navy-muted);font-size:16px}
+.mast p strong{color:var(--on-navy);font-weight:500}
+.credit{font-size:13px}
+
+/* workspace */
+.work{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;padding-block:32px}
+@media (max-width:880px){.work{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;display:grid;gap:16px}
+@media (max-width:880px){.side{position:static}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.loop svg{display:block;width:100%;height:auto}
+.overall{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.overall .lvl{font-size:22px;font-weight:700;color:var(--navy)}
+.overall .num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.lvl-desc{margin:8px 0 0;color:var(--muted);font-size:14px}
+.weak{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.weak b{color:var(--ink)}
+.stage-bars{display:grid;gap:10px;margin-top:4px}
+.sb{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:10px;font-size:13px}
+.sb .bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.sb .bar i{display:block;height:100%;border-radius:4px;transition:width .3s}
+.sb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;font-size:14px}
+button:hover{border-color:var(--navy)}
+button:focus-visible,input:focus-visible+label{outline:2px solid var(--navy);outline-offset:2px}
+button.primary{background:var(--navy);border-color:var(--navy);color:var(--on-navy);font-weight:500}
+.sample{font-size:13px;color:var(--muted);background:var(--chip);border-radius:7px;padding:8px 12px}
+.sample[hidden]{display:none}
+
+/* stages */
+.stages{display:grid;gap:24px;min-width:0}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stage-head{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:20px 20px 14px;border-bottom:1px solid var(--line)}
+.step{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--on-navy);display:grid;place-items:center;font-weight:700;font-size:15px}
+.stage-head h2{font-size:20px;font-weight:700;color:var(--navy)}
+.stage-head p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:62ch}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;white-space:nowrap}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .t{font-size:15px}
+.q .t small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media (max-width:620px){.q{grid-template-columns:minmax(0,1fr)}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:6px 10px;font-size:13px;cursor:pointer;color:var(--muted);border-right:1px solid var(--line);white-space:nowrap;user-select:none}
+.seg label:last-of-type{border-right:0}
+.seg input:checked+label{background:var(--navy);color:var(--on-navy);font-weight:500}
+.seg label:hover{color:var(--ink)}
+
+/* plan */
+.plan{padding-block:8px 40px;display:grid;gap:18px}
+.plan h2{font-size:24px;color:var(--navy)}
+.plan>p{margin:0;color:var(--muted);max-width:70ch}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--chip)}
+tr:last-child td{border-bottom:0}
+td.stg{font-weight:700;color:var(--navy);white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;font-variant-numeric:tabular-nums}
+td ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--navy);color:var(--on-navy);border-radius:10px;padding:24px}
+.cta h3{font-size:20px}
+.cta p{margin:6px 0 0;color:var(--on-navy-muted);max-width:60ch}
+.cta .mail{font-weight:500;user-select:all}
+.cta button{background:var(--on-navy);color:var(--navy);border-color:var(--on-navy);font-weight:500}
+@media (max-width:620px){.cta{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .wrap{padding-block:18px 28px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow">Productivity Advisors · AI-Ready GTM Self-Assessment</div>
+    <h1>The RevOps Loop Scorecard</h1>
+    <p>Score your GTM org on the four parts of the loop. <strong>Governance</strong> gives you trustworthy numbers, the <strong>context layer</strong> makes them useful, <strong>systems</strong> deliver them to people, and <strong>rhythm</strong> turns them into decisions. Agents will speed up whatever you already have, good or bad.</p>
+    <p class="credit">Framework by Lonny Sternberg, VP RevOps at Veriforce, from his conversation with Janis on the Weflow podcast. Scorecard and recommendations by Productivity Advisors.</p>
+  </div>
+</header>
+
+<main class="wrap work">
+  <aside class="side">
+    <div class="panel loop">
+      <svg id="loop" viewBox="-70 -24 460 368" role="img" aria-label="RevOps Loop scores by stage"></svg>
+    </div>
+    <div class="panel">
+      <div class="overall"><span class="lvl" id="lvl">—</span><span class="num" id="overallNum"></span></div>
+      <p class="lvl-desc" id="lvlDesc"></p>
+      <div class="stage-bars" id="bars" style="margin-top:14px"></div>
+      <div class="weak" id="weak"></div>
+    </div>
+    <div class="sample" id="sampleNote">Showing a sample mid-market SaaS team. Clear the answers to score your own org.</div>
+    <div class="tools">
+      <button id="clear" type="button">Clear answers</button>
+      <button id="sampleBtn" type="button">Load sample</button>
+      <button id="copy" type="button" class="primary">Copy results</button>
+    </div>
+  </aside>
+
+  <section class="stages" id="stages" aria-label="Assessment questions"></section>
+</main>
+
+<section class="wrap plan" aria-labelledby="planH">
+  <h2 id="planH">Your next quarter's loop plan</h2>
+  <p>Fix the weakest part first. A strong rhythm cannot make up for numbers nobody trusts, and clean data does nothing if it never reaches the people deciding where to spend the week.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Stage</th><th>Score</th><th>Gaps flagged</th><th>Recommended moves</th></tr></thead>
+    <tbody id="planBody"></tbody>
+  </table></div>
+  <div class="cta">
+    <div>
+      <h3>Want a second set of eyes on your loop?</h3>
+      <p>Productivity Advisors runs a short review of your Salesforce org and GTM rhythm against this framework and hands back a prioritized fix list. Send your results to <span class="mail">greg@productivityadvisors.com</span>.</p>
+    </div>
+    <button id="copyMail" type="button">Copy email address</button>
+  </div>
+</section>
+
+<footer><div class="wrap">RevOps Loop framework © Lonny Sternberg, shared on the Weflow podcast hosted by Janis. Assessment, scoring and recommendations © 2026 Productivity Advisors. Answers stay in your browser.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SCALE=["Not yet","Partly","Mostly","Fully"];
+const STAGES=[
+ {id:"gov",name:"Governance",short:"Governance",blurb:"A common language for the whole GTM org, humans and agents alike.",
+  qs:[
+   ["Core metrics (pipeline, bookings, ARR, win rate) each have one documented formula.","Everyone, including any agent, calculates them the same way."],
+   ["Required data capture is defined for each stage and enforced in the CRM.","Validation rules, required fields, stage-gate criteria."],
+   ["Every key metric and field has a named owner accountable for its accuracy.",""],
+   ["Leadership sees the same numbers from one central source.","No competing spreadsheets in the forecast call."],
+   ["Each department owns its own definitions and data, and RevOps arbitrates.","Marketing, Sales, CS and Finance sign off on what they own."]
+  ],
+  fix:[
+   ["Publish a metric dictionary: name, formula, owner, source field, refresh cadence.","Lock the top 10 formulas before any agent calculates them."],
+   ["Add stage-exit criteria and validation rules for the fields your forecast depends on.","Assign field owners and add a monthly data-quality review."],
+   ["Move AI agents onto the same certified reports and definitions as people.","Version-control definitions so changes are announced, not discovered."]
+  ]},
+ {id:"ctx",name:"Context layer",short:"Context",blurb:"The right information, for people and AI, at the right time.",
+  qs:[
+   ["CRM data is clean: duplicates, stale records and orphaned contacts are under control.",""],
+   ["Emails, meetings and calls are captured to the CRM automatically and tied to the right records.","Not dependent on reps logging activity by hand."],
+   ["First-party data (product usage, billing, support) is joined to CRM accounts.",""],
+   ["Third-party data (enrichment, intent, firmographics) is combined into one knowledge layer.",""],
+   ["Your governance definitions exist in a form AI can read and use.","A data dictionary or semantic layer, not tribal knowledge."]
+  ],
+  fix:[
+   ["Run a dedupe and field-usage audit; retire fields nobody fills in.","Turn on automated activity capture so the CRM reflects real engagement."],
+   ["Join product usage and billing to Account in Salesforce (Data Cloud, a warehouse sync, or a lighter connector).","Pick one enrichment source of truth and stop overlapping vendors."],
+   ["Expose the metric dictionary and account context to agents through MCP or a semantic layer.","Measure context freshness: how stale is the data an agent sees?"]
+  ]},
+ {id:"sys",name:"Systems",short:"Systems",blurb:"Processes that let each person get their context on their own when they need it.",
+  qs:[
+   ["We know how each role gets the information it needs.","Dashboards, alerts, agent answers, or a person."],
+   ["We have mapped who needs what, and at which moment in the deal or customer cycle.",""],
+   ["Information shows up where people already work (CRM, Slack, inbox), not in yet another tool.",""],
+   ["There is a defined way for people to share information back so the shared picture improves.","Notes, fields, feedback loops, agent corrections."]
+  ],
+  fix:[
+   ["For each role, write down the five questions they ask most and where the answer lives today.","Kill reports nobody opens; build the two that answer real questions."],
+   ["Map information needs to moments: pre-call, deal review, renewal, QBR.","Push alerts into Slack or the record page instead of asking people to go look."],
+   ["Add write-back paths: one-click field updates, agent-captured call notes, correction flags.","Track adoption per role and treat low use as a design problem."]
+  ]},
+ {id:"rhy",name:"Rhythm",short:"Rhythm",blurb:"Deal reviews, forecast calls, board meetings and planning, run on context signals.",
+  qs:[
+   ["Deal reviews and forecast calls run from the same live context, not side spreadsheets.",""],
+   ["Leaders shift where they spend time each week based on signals.","Short pipeline gets effort; a few big deals might get a plane ticket."],
+   ["Board reporting and annual planning use the same metrics as weekly operations.",""],
+   ["Problems surface early enough to act on them within the quarter.","Coverage gaps, slipping deals, churn risk."],
+   ["Every quarter, RevOps reviews each part of the loop and fixes what is breaking it.",""]
+  ],
+  fix:[
+   ["Set a fixed weekly cadence: pipeline review, forecast call, and a written weekly signal summary.","Retire the side spreadsheet by running the call from CRM views."],
+   ["Define three to five leading signals (coverage, slippage, deal concentration) with action thresholds.","Tie board metrics directly to the operating dashboard."],
+   ["Hold a quarterly loop retro: score all four stages, pick one fix per stage.","Have an agent draft the weekly signal brief; a human owns the decisions."]
+  ]}
+];
+const SAMPLE={gov:[2,2,1,2,1],ctx:[1,2,0,1,0],sys:[1,1,2,0],rhy:[2,1,1,1,0]};
+const LEVELS=[
+ [40,"Fragmented","Numbers are disputed and context is scattered. Adding AI now would amplify the noise. Start with governance."],
+ [65,"Emerging","The foundations exist but there are gaps. Agents can help in narrow, well-governed areas while you close them."],
+ [85,"Operational","The loop runs. Focus on tightening the weakest stage and making context reach people automatically."],
+ [101,"AI-ready","Trusted numbers, rich context and a real operating rhythm. You're ready to put agents to work across GTM."]
+];
+const KEY="revops-loop-v1";
+let ans={};
+
+function load(){
+  try{const s=localStorage.getItem(KEY);if(s){ans=JSON.parse(s);return false}}catch(e){}
+  ans=JSON.parse(JSON.stringify(SAMPLE));return true;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}}
+
+function stageScore(st){
+  const a=ans[st.id]||[];const vals=st.qs.map((_,i)=>a[i]).filter(v=>v!=null);
+  if(!vals.length) return null;
+  return Math.round(vals.reduce((s,v)=>s+v,0)/(st.qs.length*3)*100);
+}
+function answered(st){return (ans[st.id]||[]).filter(v=>v!=null).length}
+function color(p){if(p==null)return"var(--track)";return p<40?"var(--bad)":p<65?"var(--warn)":p<85?"var(--ok)":"var(--good)"}
+function level(p){return LEVELS.find(l=>p<l[0])}
+
+function buildStages(){
+  const root=document.getElementById("stages");
+  root.innerHTML=STAGES.map((st,si)=>`
+   <article class="stage" id="st-${st.id}">
+    <div class="stage-head">
+      <div class="step" aria-hidden="true">${si+1}</div>
+      <div><h2>${st.name}</h2><p>${st.blurb}</p></div>
+      <div class="pct" id="pct-${st.id}">—</div>
+    </div>
+    ${st.qs.map((q,qi)=>`
+     <div class="q">
+      <div class="t" id="qt-${st.id}-${qi}">${q[0]}${q[1]?`<small>${q[1]}</small>`:""}</div>
+      <div class="seg" role="radiogroup" aria-labelledby="qt-${st.id}-${qi}">
+       ${SCALE.map((s,v)=>`<input type="radio" name="${st.id}-${qi}" id="${st.id}-${qi}-${v}" value="${v}"><label for="${st.id}-${qi}-${v}">${s}</label>`).join("")}
+      </div>
+     </div>`).join("")}
+   </article>`).join("");
+  root.addEventListener("change",e=>{
+    const [sid,qi]=e.target.name.split("-");
+    (ans[sid]=ans[sid]||[])[+qi]=+e.target.value;
+    document.getElementById("sampleNote").hidden=true;
+    save();render();
+  });
+}
+function syncInputs(){
+  STAGES.forEach(st=>st.qs.forEach((_,qi)=>{
+    const v=(ans[st.id]||[])[qi];
+    SCALE.forEach((_,k)=>{document.getElementById(`${st.id}-${qi}-${k}`).checked=(v===k)});
+  }));
+}
+
+function arcPath(cx,cy,r,a0,a1){
+  const p=a=>[cx+r*Math.cos((a-90)*Math.PI/180),cy+r*Math.sin((a-90)*Math.PI/180)];
+  const [x0,y0]=p(a0),[x1,y1]=p(a1);
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+}
+function drawLoop(scores,overall){
+  const cx=160,cy=160,r=112,gap=9,span=90-gap*2;
+  let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>`;
+  STAGES.forEach((st,i)=>{
+    const a0=i*90+gap,a1=a0+span,p=scores[i];
+    s+=`<path d="${arcPath(cx,cy,r,a0,a1)}" stroke="var(--track)" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+    if(p) s+=`<path d="${arcPath(cx,cy,r,a0,a0+Math.max(1,span*p/100))}" stroke="${color(p)}" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+    // flow arrow in the gap
+    s+=`<path d="${arcPath(cx,cy,r+26,a1+2,a1+gap*2-2)}" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>`;
+    const mid=(a0+a1)/2,lr=r+40,lx=cx+lr*Math.cos((mid-90)*Math.PI/180),ly=cy+lr*Math.sin((mid-90)*Math.PI/180);
+    const anchor=mid<180?"start":"end";
+    s+=`<text x="${lx.toFixed(1)}" y="${(ly-4).toFixed(1)}" text-anchor="${anchor}" font-size="14" font-weight="700" fill="var(--navy)" font-family="inherit">${i+1}. ${st.short}</text>`;
+    s+=`<text x="${lx.toFixed(1)}" y="${(ly+14).toFixed(1)}" text-anchor="${anchor}" font-size="13" fill="var(--muted)" font-family="inherit" style="font-variant-numeric:tabular-nums">${p==null?"not scored":p+"%"}</text>`;
+  });
+  s+=`<text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="46" font-weight="700" fill="var(--ink)" font-family="inherit" style="font-variant-numeric:tabular-nums">${overall==null?"—":overall}</text>`;
+  s+=`<text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="12" letter-spacing="1.2" fill="var(--muted)" font-family="inherit">LOOP SCORE</text>`;
+  document.getElementById("loop").innerHTML=s;
+}
+
+function render(){
+  const scores=STAGES.map(stageScore);
+  const done=scores.filter(v=>v!=null);
+  const overall=done.length?Math.round(done.reduce((a,b)=>a+b,0)/done.length):null;
+  drawLoop(scores,overall);
+  STAGES.forEach((st,i)=>{const el=document.getElementById("pct-"+st.id);el.textContent=scores[i]==null?"—":scores[i]+"%";el.style.color=color(scores[i])});
+  document.getElementById("bars").innerHTML=STAGES.map((st,i)=>`<div class="sb"><span>${st.short}</span><span class="bar"><i style="width:${scores[i]||0}%;background:${color(scores[i])}"></i></span><span class="v">${scores[i]==null?"—":scores[i]+"%"}</span></div>`).join("");
+  const total=STAGES.reduce((n,s)=>n+s.qs.length,0),ansd=STAGES.reduce((n,s)=>n+answered(s),0);
+  if(overall==null){
+    document.getElementById("lvl").textContent="Not scored";
+    document.getElementById("overallNum").textContent=`0 of ${total} answered`;
+    document.getElementById("lvlDesc").textContent="Answer the statements on the right. Your loop fills in as you go.";
+    document.getElementById("weak").innerHTML="";
+  }else{
+    const L=level(overall);
+    document.getElementById("lvl").textContent=L[1];
+    document.getElementById("overallNum").textContent=`${overall}/100 · ${ansd} of ${total} answered`;
+    document.getElementById("lvlDesc").textContent=L[2];
+    let wi=-1,wv=101;scores.forEach((v,i)=>{if(v!=null&&v<wv){wv=v;wi=i}});
+    document.getElementById("weak").innerHTML=`Weakest link: <b>${STAGES[wi].name}</b> at ${wv}%. The loop is only as strong as this stage.`;
+  }
+  // plan
+  document.getElementById("planBody").innerHTML=STAGES.map((st,i)=>{
+    const p=scores[i],a=ans[st.id]||[];
+    const gaps=st.qs.map((q,qi)=>[q[0],a[qi]]).filter(x=>x[1]!=null&&x[1]<2).map(x=>`<li>${x[0]}</li>`);
+    const tier=p==null?0:p<40?0:p<75?1:2;
+    return `<tr><td class="stg">${i+1}. ${st.name}</td>
+      <td><span class="pill" style="color:${p==null?"var(--muted)":color(p)}">${p==null?"Not scored":p+"%"}</span></td>
+      <td>${gaps.length?`<ul>${gaps.join("")}</ul>`:`<span style="color:var(--muted)">${p==null?"Answer this stage to see gaps.":"No major gaps flagged."}</span>`}</td>
+      <td><ul>${st.fix[tier].map(f=>`<li>${f}</li>`).join("")}</ul></td></tr>`;
+  }).join("");
+}
+
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)}
+async function copyText(txt,msg){
+  try{await navigator.clipboard.writeText(txt);toast(msg)}
+  catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(msg)}catch(_){toast("Select and copy the text manually")}ta.remove()}
+}
+function summary(){
+  const scores=STAGES.map(stageScore),done=scores.filter(v=>v!=null);
+  const overall=done.length?Math.round(done.reduce((a,b)=>a+b,0)/done.length):null;
+  let t=`RevOps Loop Scorecard\nLoop score: ${overall==null?"not scored":overall+"/100 ("+level(overall)[1]+")"}\n\n`;
+  STAGES.forEach((st,i)=>{
+    t+=`${i+1}. ${st.name}: ${scores[i]==null?"not scored":scores[i]+"%"}\n`;
+    const a=ans[st.id]||[];st.qs.forEach((q,qi)=>{if(a[qi]!=null&&a[qi]<2)t+=`   - Gap: ${q[0]} (${SCALE[a[qi]]})\n`});
+  });
+  return t+"\nFramework: Lonny Sternberg (Veriforce), via the Weflow podcast. Scorecard: Productivity Advisors.";
+}
+
+document.getElementById("clear").onclick=()=>{ans={};save();syncInputs();render();document.getElementById("sampleNote").hidden=true;toast("Answers cleared")};
+document.getElementById("sampleBtn").onclick=()=>{ans=JSON.parse(JSON.stringify(SAMPLE));save();syncInputs();render();document.getElementById("sampleNote").hidden=false;toast("Sample loaded")};
+document.getElementById("copy").onclick=()=>copyText(summary(),"Results copied");
+document.getElementById("copyMail").onclick=()=>copyText("greg@productivityadvisors.com","Email address copied");
+
+buildStages();
+const isSample=load();
+document.getElementById("sampleNote").hidden=!isSample;
+syncInputs();render();
+</script>
+
+</body></html>

@@ -1,0 +1,539 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>Odoo Tearsheet</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --ink:#211a28;
+    --ink-soft:#564d61;
+    --ink-faint:#8a8092;
+    --paper:#f4f1f5;
+    --surface:#ffffff;
+    --surface-2:#e9e3ec;
+    --line:#dcd4e0;
+    --accent:#714b67;
+    --accent-ink:#55374c;
+    --accent-tint:#efe4ec;
+    --good:#2b7a58;
+    --good-tint:#e1f0e8;
+    --warn:#a1481f;
+    --warn-tint:#f5e5dc;
+    --shadow: 0 1px 2px rgba(33,26,40,0.05), 0 8px 24px -12px rgba(33,26,40,0.12);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#f1ecf3;
+      --ink-soft:#c1b7c6;
+      --ink-faint:#8d8393;
+      --paper:#17131b;
+      --surface:#1e1922;
+      --surface-2:#272130;
+      --line:#332c3b;
+      --accent:#cf9dc0;
+      --accent-ink:#e6bcda;
+      --accent-tint:#33232f;
+      --good:#6cbd97;
+      --good-tint:#1c2b23;
+      --warn:#d4936a;
+      --warn-tint:#2f2119;
+      --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 8px 24px -12px rgba(0,0,0,0.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#f1ecf3;
+    --ink-soft:#c1b7c6;
+    --ink-faint:#8d8393;
+    --paper:#17131b;
+    --surface:#1e1922;
+    --surface-2:#272130;
+    --line:#332c3b;
+    --accent:#cf9dc0;
+    --accent-ink:#e6bcda;
+    --accent-tint:#33232f;
+    --good:#6cbd97;
+    --good-tint:#1c2b23;
+    --warn:#d4936a;
+    --warn-tint:#2f2119;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 8px 24px -12px rgba(0,0,0,0.55);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:880px;
+    margin:0 auto;
+    padding:56px 28px 80px;
+  }
+
+  /* ---- Masthead ---- */
+  .masthead{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;
+    margin-bottom:6px;
+    flex-wrap:wrap;
+  }
+  .masthead-title{
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:clamp(2.3rem, 5vw, 3.2rem);
+    line-height:1;
+    letter-spacing:-0.015em;
+    text-wrap:balance;
+    margin:0;
+    color:var(--ink);
+  }
+  .masthead-title span{ color:var(--accent-ink); }
+  .masthead-meta{
+    text-align:right;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  .tagline{
+    font-size:1.02rem;
+    color:var(--ink-soft);
+    max-width:62ch;
+    margin:14px 0 0;
+  }
+
+  /* module chips — the real Odoo app suite, used as content not decoration */
+  .modules{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-top:18px;
+  }
+  .module{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.66rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding:5px 9px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    color:var(--ink-soft);
+    background:var(--surface);
+  }
+  .module.core{
+    border-color:var(--accent);
+    color:var(--accent-ink);
+    background:var(--accent-tint);
+  }
+
+  /* ---- Stat strip ---- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin:32px 0 8px;
+  }
+  .stat{
+    background:var(--surface);
+    padding:16px 14px;
+  }
+  .stat-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.62rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-faint);
+    margin:0 0 6px;
+  }
+  .stat-value{
+    font-family:'IBM Plex Mono', monospace;
+    font-variant-numeric:tabular-nums;
+    font-size:1.28rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.15;
+  }
+  .stat-value.accent{ color:var(--accent-ink); }
+  .stat-sub{
+    font-size:0.7rem;
+    color:var(--ink-faint);
+    margin-top:3px;
+  }
+
+  .note{
+    font-size:0.78rem;
+    color:var(--ink-faint);
+    margin:10px 0 0;
+    font-style:italic;
+  }
+
+  /* ---- Sections ---- */
+  section{ margin-top:52px; }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:10px;
+    margin-bottom:20px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--accent-ink);
+    font-weight:600;
+  }
+  .section-head h2{
+    font-family:'Archivo', sans-serif;
+    font-weight:700;
+    font-size:1.42rem;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  p{ line-height:1.65; color:var(--ink-soft); max-width:72ch; }
+  .exec p{ font-size:1.05rem; color:var(--ink); }
+  a{ color:var(--accent-ink); }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.92rem;
+  }
+  th{
+    text-align:left;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--ink-faint);
+    font-weight:600;
+    padding:8px 14px;
+    border-bottom:1px solid var(--ink);
+  }
+  td{
+    padding:11px 14px;
+    border-bottom:1px solid var(--line);
+    color:var(--ink-soft);
+    vertical-align:top;
+  }
+  td:first-child, th:first-child{ padding-left:0; }
+  td:last-child, th:last-child{ padding-right:0; }
+  tr:last-child td{ border-bottom:1px solid var(--ink); }
+  .tnum{ font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
+  .table-wrap{ overflow-x:auto; }
+
+  /* ---- SWOT ---- */
+  .swot{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .swot-box{
+    padding:20px 22px;
+    background:var(--surface);
+  }
+  .swot-box.pos{ background:var(--good-tint); }
+  .swot-box.neg{ background:var(--warn-tint); }
+  .swot-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    font-weight:600;
+    margin:0 0 12px;
+  }
+  .swot-box.pos .swot-title{ color:var(--good); }
+  .swot-box.neg .swot-title{ color:var(--warn); }
+  .swot-box ul{ margin:0; padding-left:18px; }
+  .swot-box li{ margin-bottom:9px; font-size:0.9rem; line-height:1.5; color:var(--ink-soft); }
+  .swot-box li::marker{ color:var(--ink-faint); }
+
+  /* ---- Competitive table row highlight ---- */
+  .odoo-row td{ background:var(--accent-tint); font-weight:600; color:var(--ink); }
+
+  /* ---- Risks ---- */
+  .risks{ display:flex; flex-direction:column; gap:14px; }
+  .risk{
+    display:grid;
+    grid-template-columns:28px 1fr;
+    gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .risk:last-child{ border-bottom:none; }
+  .risk-num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--accent-ink);
+    font-weight:600;
+    font-size:0.85rem;
+  }
+  .risk h3{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:0.98rem;
+    font-weight:700;
+    margin:0 0 4px;
+    color:var(--ink);
+  }
+  .risk p{ margin:0; font-size:0.9rem; }
+
+  /* ---- Sources ---- */
+  .sources{ columns:2; column-gap:32px; font-size:0.82rem; }
+  .sources li{ break-inside:avoid; margin-bottom:9px; line-height:1.4; }
+  .sources a{ text-decoration:none; border-bottom:1px solid var(--line); }
+  .sources a:hover{ border-bottom-color:var(--accent); }
+
+  footer{
+    margin-top:56px;
+    padding-top:18px;
+    border-top:2px solid var(--ink);
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--ink-faint);
+  }
+
+  @media (max-width:720px){
+    .stats{ grid-template-columns:repeat(2,1fr); }
+    .swot{ grid-template-columns:1fr; }
+    .sources{ columns:1; }
+    .masthead{ align-items:flex-start; }
+    .masthead-meta{ text-align:left; }
+  }
+</style>
+
+<div class="sheet">
+
+  <div class="masthead">
+    <div>
+      <h1 class="masthead-title">Od<span>oo</span></h1>
+      <p class="tagline">Open-core, all-in-one business software — a single database of 80+ integrated apps spanning CRM, accounting, inventory, manufacturing, HR, and e-commerce for SMBs and growing mid-market companies.</p>
+      <div class="modules">
+        <span class="module core">CRM</span>
+        <span class="module core">Accounting</span>
+        <span class="module core">Inventory</span>
+        <span class="module core">Manufacturing</span>
+        <span class="module">Sales</span>
+        <span class="module">HR</span>
+        <span class="module">E-commerce</span>
+        <span class="module">POS</span>
+        <span class="module">Project</span>
+        <span class="module">Marketing</span>
+        <span class="module">+ 70 more</span>
+      </div>
+    </div>
+    <div class="masthead-meta">
+      Tearsheet<br>
+      Prepared 02 Sep 2026<br>
+      Sources: 13
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <p class="stat-label">Valuation</p>
+      <p class="stat-value accent">&euro;7B+</p>
+      <p class="stat-sub">General Atlantic stake, Jan 2026</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Billings (2025)</p>
+      <p class="stat-value">&euro;650M</p>
+      <p class="stat-sub">40%+ annual growth reported</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Customers</p>
+      <p class="stat-value">170,000+</p>
+      <p class="stat-sub">across 180 countries</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Headcount</p>
+      <p class="stat-value">~7,000</p>
+      <p class="stat-sub">+2,000 hired in past year</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">G2 rating</p>
+      <p class="stat-value">4.2 / 5</p>
+      <p class="stat-sub">354 reviews</p>
+    </div>
+  </div>
+  <p class="note">Odoo is privately held and does not publish audited financials; revenue, growth, and headcount figures below are drawn from investor and press disclosures and third-party estimates, and are marked accordingly.</p>
+
+  <section class="exec">
+    <div class="section-head"><span class="section-num">00</span><h2>Executive Summary</h2></div>
+    <p>Odoo is a Belgian, founder-led maker of open-core business software: a free, open-source "Community" edition and a paid "Enterprise" edition sit on the same modular platform, spanning more than 80 native apps from CRM and accounting to manufacturing and e-commerce. Started as Tiny SPRL in 2002 and renamed twice on the way to today's brand (2014), the company has grown to roughly 7,000 employees and over 170,000 paying customers in 180 countries while reportedly <strong>operating profitably</strong> — unusual for a company now valued above <strong>&euro;7 billion</strong>. That valuation has climbed almost entirely through <strong>secondary</strong> share sales (existing shareholders cashing out to General Atlantic, CapitalG, Sequoia, BlackRock, AVP, and Alkeon) rather than primary fundraising, suggesting Odoo has largely self-funded its growth. The company's near-term strategic bet, embodied in the late-2025 Odoo 19 release, is native AI agents layered across the suite — an attempt to keep its configuration-heavy, partner-delivered model competitive as AI simplifies ERP setup and use industry-wide.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">01</span><h2>Company Overview</h2></div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Founded</th><td>2002 (as Tiny SPRL); first ERP product, TinyERP, shipped 2005</td></tr>
+      <tr><th>Founder / CEO</th><td>Fabien Pinckaers — founder-led since inception</td></tr>
+      <tr><th>Rebrand history</th><td>TinyERP (2005) &rarr; OpenERP (2008) &rarr; Odoo (2014)</td></tr>
+      <tr><th>Headquarters</th><td>Belgium (Walloon Brabant), with 19 offices worldwide</td></tr>
+      <tr><th>Employees</th><td class="tnum">~7,000 globally (~1,500+ in Belgium); +2,000 added in the past year</td></tr>
+      <tr><th>Funding stage</th><td>Late-stage private / unicorn — growth funded mainly via secondary share sales, not primary rounds</td></tr>
+      <tr><th>Key investors</th><td>General Atlantic, CapitalG, Sequoia Capital, BlackRock, AVP, Alkeon Capital; Wallonie Entreprendre (early backer, partially exited)</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">02</span><h2>Products &amp; Services</h2></div>
+    <p><strong>Community Edition</strong> — free, open-source (LGPLv3) core apps, self-hostable, maintained with input from the independent Odoo Community Association and a global developer base contributing to nearly <strong>40,000 third-party apps and extensions</strong>.</p>
+    <p><strong>Enterprise Edition</strong> — paid, per-user subscription adding proprietary apps (advanced manufacturing, accounting localizations, studio customization, official support) on top of Community, available self-hosted or as SaaS (Odoo.sh / Odoo Online).</p>
+    <p><strong>Odoo Studio</strong> — a no-code layer letting non-developers add fields, views, and automations without touching the underlying Python/PostgreSQL stack.</p>
+    <p><strong>Odoo 19</strong> (2025 release) — the current major version, notable for natively embedded, configurable AI agents across apps, plus pre-built industry packages for construction, hospitality, and manufacturing that reduce custom-development need.</p>
+    <p>Go-to-market runs heavily through a network of roughly <strong>10,000 implementation partners</strong> rather than direct sales alone, which the company credits with creating 250,000+ jobs in its ecosystem — but which also means delivery quality and customer experience vary by partner.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">03</span><h2>Financial Snapshot</h2></div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Metric</th><th>Value</th><th>As of</th></tr>
+      <tr><td>Revenue</td><td class="tnum">&euro;282M (+33% YoY)</td><td>FY2023 (reported)</td></tr>
+      <tr><td>Billings</td><td class="tnum">&euro;650M</td><td>2025 (investor-disclosed)</td></tr>
+      <tr><td>ARR (third-party est.)</td><td class="tnum">~$552M</td><td>2025 (Latka estimate)</td></tr>
+      <tr><td>Forecast billings</td><td class="tnum">&euro;1B</td><td>2027 target (investor-disclosed)</td></tr>
+      <tr><td>Growth rate</td><td class="tnum">40%+ annually</td><td>2026 (investor-disclosed); top-15 markets each 30%+ YoY (Jan 2026)</td></tr>
+      <tr><td>Profitability</td><td>Profitable</td><td>Per General Atlantic, Jan 2026</td></tr>
+      <tr><td>Valuation</td><td class="tnum">&euro;5.26B</td><td>Nov 2024 secondary ($500M, CapitalG/Sequoia/BlackRock)</td></tr>
+      <tr><td>Valuation</td><td class="tnum">&euro;7B+</td><td>Jan 2026 (General Atlantic stake increase)</td></tr>
+      <tr><td>Valuation</td><td class="tnum">&euro;7B+</td><td>2026 (&euro;60M AVP/Alkeon secondary)</td></tr>
+      <tr><td>IPO plans</td><td>Not stated</td><td>&mdash;</td></tr>
+    </table>
+    </div>
+    <p class="note">Odoo's largest recent rounds (Nov 2024, Jan 2026, and the AVP/Alkeon round) were secondary sales of existing shares rather than new capital into the company — a sign of shareholder liquidity and strong buyer demand more than of fresh growth funding.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">04</span><h2>SWOT Analysis</h2></div>
+    <div class="swot">
+      <div class="swot-box pos">
+        <p class="swot-title">Strengths</p>
+        <ul>
+          <li>Reportedly profitable at &euro;7B+ valuation and multi-thousand headcount — capital efficiency rare among companies of this scale.</li>
+          <li>Free, open-source Community edition creates a massive top-of-funnel and a 40,000-app extension ecosystem.</li>
+          <li>Single-database, 80+ app suite avoids the integration overhead of stitching together point solutions.</li>
+          <li>Broad, partner-led distribution (~10,000 partners) extends reach well beyond direct sales capacity.</li>
+        </ul>
+      </div>
+      <div class="swot-box neg">
+        <p class="swot-title">Weaknesses</p>
+        <ul>
+          <li>Steep configuration learning curve; non-trivial customizations typically require developer involvement.</li>
+          <li>Module depth trails category leaders in reporting, warehouse management, and payroll.</li>
+          <li>Support quality is inconsistent and rated below the product itself (3.9/5 on Software Advice).</li>
+          <li>Delivery quality varies by implementation partner, since Odoo itself doesn't control most deployments.</li>
+        </ul>
+      </div>
+      <div class="swot-box pos">
+        <p class="swot-title">Opportunities</p>
+        <ul>
+          <li>Native AI agents (Odoo 19) could lower the configuration barrier that is today's biggest adoption friction.</li>
+          <li>Pre-built vertical packages (construction, hospitality, manufacturing) open faster upmarket expansion.</li>
+          <li>Enormous free-tier user base remains a long runway for future Enterprise-edition conversion.</li>
+          <li>Continued international expansion, building on 30%+ growth already seen across its top 15 markets.</li>
+        </ul>
+      </div>
+      <div class="swot-box neg">
+        <p class="swot-title">Threats</p>
+        <ul>
+          <li>Mid-market incumbents (NetSuite, Microsoft Dynamics 365, SAP Business One) compete from above with deeper functionality.</li>
+          <li>Free open-source alternatives (e.g., ERPNext) compete from below on Odoo's own "open" positioning.</li>
+          <li>Recent US price increases (up to 30% in 2026) plus new annual indexation risk eroding the cost advantage that drives SMB adoption.</li>
+          <li>A rolling 3-version support window and 25% surcharge for unsupported versions create upgrade and retention risk for customized deployments.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">05</span><h2>Competitive Positioning</h2></div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Company</th><th>Segment focus</th><th>Differentiation vs. Odoo</th></tr>
+      <tr class="odoo-row"><td>Odoo</td><td>SMB to mid-market</td><td>Open-core, single-database suite of 80+ apps; free Community tier plus paid Enterprise tier</td></tr>
+      <tr><td>NetSuite (Oracle)</td><td>Fast-growing, multi-entity firms</td><td>Deeper multi-entity financial consolidation; heavier cost and implementation for operations-only needs</td></tr>
+      <tr><td>Microsoft Dynamics 365 Business Central</td><td>Microsoft-stack SMBs</td><td>Native fit with Microsoft 365; can be heavy for simpler operational problems</td></tr>
+      <tr><td>SAP Business One</td><td>Distribution &amp; manufacturing SMEs</td><td>Partner-led delivery model similar to Odoo's, but a steeper implementation burden for basic needs</td></tr>
+      <tr><td>Zoho One</td><td>Small firms wanting many cheap apps</td><td>Lower per-employee bundled pricing; lighter operational and manufacturing depth than Odoo</td></tr>
+      <tr><td>ERPNext</td><td>Technical, self-hosting SMBs</td><td>Fully free and open-source; customer carries all setup, integration, and maintenance itself</td></tr>
+    </table>
+    </div>
+    <p>Odoo occupies the middle of a barbell: cheaper and lighter to start than NetSuite, Dynamics 365, or SAP Business One, but more complete and less DIY than a pure open-source project like ERPNext. Its differentiation rests on breadth (one suite instead of many point tools) and its open-core model, both of which are under pressure — from above as mid-market suites add SMB-friendly tiers, and from below as free/open alternatives mature.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">06</span><h2>Key Risks &amp; Concerns</h2></div>
+    <div class="risks">
+      <div class="risk">
+        <span class="risk-num">01</span>
+        <div><h3>Support &amp; implementation variance</h3><p>Delivery runs mainly through ~10,000 third-party partners rather than Odoo directly; below-average support ratings and inconsistent partner quality could hurt retention as customers scale into more complex use cases.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">02</span>
+        <div><h3>Pricing drift</h3><p>Reported US price increases of up to 30% in 2026, plus a new 7% annual indexation, threaten the cost advantage that has driven adoption among price-sensitive SMBs.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">03</span>
+        <div><h3>Module depth gaps</h3><p>Weaker specialized functionality in reporting, warehouse management, and payroll versus category leaders could cap upmarket expansion without sustained R&amp;D investment.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">04</span>
+        <div><h3>Upgrade &amp; custom-code risk</h3><p>A rolling window of supported versions (currently 17–19) with a 25% surcharge outside it, combined with the need to migrate custom modules before upgrading, creates real technical debt risk for customized deployments.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">05</span>
+        <div><h3>Secondary-heavy funding structure</h3><p>The largest recent capital events (2024, 2026) have been existing shareholders selling stock rather than new money into the company — a sign of capital efficiency, but distinct from primary growth financing and worth noting in any valuation read.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">06</span>
+        <div><h3>Two-sided competitive pressure</h3><p>Well-capitalized mid-market incumbents (SAP, Microsoft, Oracle NetSuite) and free open-source alternatives (ERPNext) squeeze Odoo's positioning from opposite ends of the market simultaneously.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">07</span><h2>Sources</h2></div>
+    <ul class="sources">
+      <li><a href="https://www.generalatlantic.com/media-article/general-atlantic-announces-close-of-further-investment-into-odoo-acquiring-additional-stake-from-wallonie-entreprendre/">General Atlantic — additional stake in Odoo (Jan 2026)</a></li>
+      <li><a href="https://avpcap.com/avp-and-alkeon-announce-e60m-secondary-round-in-odoo-s-a-at-a-valuation-exceeding-e7-billion/">AVP &amp; Alkeon — &euro;60M secondary round in Odoo (2026)</a></li>
+      <li><a href="https://thenextweb.com/news/odoo-tops-7-billion-valuation">The Next Web — Odoo tops &euro;7B valuation</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Odoo">Wikipedia — Odoo</a></li>
+      <li><a href="https://www.odoo.com/page/fabien-pinckaers-biography">Odoo — Fabien Pinckaers biography</a></li>
+      <li><a href="https://getlatka.com/companies/odoo-sa">Latka — Odoo revenue estimate</a></li>
+      <li><a href="https://opsmavix.com/blog/odoo-competitors/">OpsMavix — Odoo competitive landscape</a></li>
+      <li><a href="https://smartstreamerp.com/blog/odoo-pros-and-cons/">SmartStream ERP — Odoo v19 pros and cons (2026)</a></li>
+      <li><a href="https://www.g2.com/products/odoo-odoo-erp/reviews?qs=pros-and-cons">G2 — Odoo ERP reviews, pros &amp; cons</a></li>
+      <li><a href="https://www.capterra.com/p/135618/Odoo/reviews/">Capterra — Odoo reviews (2026)</a></li>
+      <li><a href="https://www.stacksync.com/blog/the-5-billion-company-from-a-village-of-10-000-the-origin-story-of-odoo">Stacksync — origin story of Odoo</a></li>
+      <li><a href="https://techfundingnews.com/belgian-unicorn-odoo-reaches-e7b-valuation-after-general-atlantic-investment/">Tech Funding News — Odoo reaches &euro;7B valuation</a></li>
+      <li><a href="https://pitchbook.com/profiles/company/55205-56">PitchBook — Odoo company profile</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Odoo Tearsheet — for research &amp; screening purposes only</span>
+    <span>Not investment advice</span>
+  </footer>
+
+</div>
+
+</body></html>

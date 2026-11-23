@@ -1,0 +1,605 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The San Francisco Problem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Roboto+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FCFBF8;
+  --surface:#FFFFFF;
+  --story:#EFF3F8;
+  --band:#132A48;
+  --band-ink:#E9EFF6;
+  --band-soft:#A2B8D2;
+  --ink:#1A2433;
+  --ink-soft:#566271;
+  --ink-faint:#8C96A3;
+  --heading:#14304F;
+  --accent:#A2762C;
+  --accent-soft:#F5EDDE;
+  --money:#1C5A45;
+  --money-soft:#E7F0EC;
+  --flag:#8C3826;
+  --flag-soft:#F8ECE9;
+  --rule:#DDE2E9;
+  --rule-strong:#B6C1D0;
+
+  --f-sans:'Google Sans','Google Sans Text',Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --f-serif:Newsreader,Georgia,'Times New Roman',serif;
+  --f-mono:'Roboto Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:clamp(20px,4vw,52px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D151F;--surface:#141F2D;--story:#1A2636;--band:#091422;
+    --band-ink:#DDE7F3;--band-soft:#8FA8C6;
+    --ink:#E0E7F0;--ink-soft:#A5B1C0;--ink-faint:#7A8694;--heading:#9DBDE6;
+    --accent:#D4A55A;--accent-soft:#2B2418;
+    --money:#6FC2A2;--money-soft:#13291F;
+    --flag:#DB8D74;--flag-soft:#2D1C17;
+    --rule:#27354B;--rule-strong:#3C4D69;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D151F;--surface:#141F2D;--story:#1A2636;--band:#091422;
+  --band-ink:#DDE7F3;--band-soft:#8FA8C6;
+  --ink:#E0E7F0;--ink-soft:#A5B1C0;--ink-faint:#7A8694;--heading:#9DBDE6;
+  --accent:#D4A55A;--accent-soft:#2B2418;
+  --money:#6FC2A2;--money-soft:#13291F;
+  --flag:#DB8D74;--flag-soft:#2D1C17;
+  --rule:#27354B;--rule-strong:#3C4D69;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);
+  font-size:17.5px;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad)}
+p{margin:0 0 1.05em;max-width:64ch}
+p:last-child{margin-bottom:0}
+strong{font-weight:650}
+em{font-style:italic}
+
+/* ---------- masthead ---------- */
+.masthead{background:var(--band);color:var(--band-ink);padding:clamp(40px,6vw,76px) 0 clamp(34px,5vw,58px)}
+.kicker{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--band-soft);margin:0 0 20px}
+h1{font-size:clamp(40px,6.6vw,74px);line-height:1.0;font-weight:800;letter-spacing:-.032em;
+  margin:0 0 22px;color:var(--band-ink);text-wrap:balance}
+.deck{font-family:var(--f-serif);font-size:clamp(18px,2.1vw,22px);line-height:1.52;
+  color:var(--band-soft);max-width:58ch;margin:0}
+.deck strong{color:var(--band-ink);font-weight:500}
+
+/* ---------- timeline band ---------- */
+.timeline{background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tl-inner{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--rule)}
+.tl-step{background:var(--surface);padding:18px 16px 20px;display:flex;flex-direction:column;gap:5px}
+.tl-age{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--accent)}
+.tl-no{font-size:26px;font-weight:750;color:var(--heading);letter-spacing:-.03em;line-height:1}
+.tl-t{font-size:13.5px;line-height:1.35;color:var(--ink-soft)}
+@media (max-width:780px){.tl-inner{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(40px,5.5vw,70px) 0}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.025em;line-height:1.12;
+  color:var(--heading);margin:0 0 16px;text-wrap:balance}
+h3{font-size:19px;font-weight:650;margin:0 0 10px;color:var(--ink)}
+.eyebrow{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.lede{font-size:19.5px;color:var(--ink-soft);max-width:60ch}
+
+/* cast table */
+.cast{overflow-x:auto;margin:30px 0 0;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+caption{text-align:left;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);padding:14px 18px 2px}
+th,td{padding:10px 18px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);background:var(--story);
+  border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- chapters ---------- */
+.chapter{border-top:2px solid var(--rule-strong);padding:clamp(34px,4.5vw,54px) 0}
+.ch-head{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.ch-no{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;
+  color:var(--band-ink);background:var(--band);padding:5px 10px;border-radius:3px;white-space:nowrap}
+.ch-age{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent)}
+.ch-title{font-size:clamp(25px,3.2vw,34px);font-weight:700;letter-spacing:-.025em;
+  color:var(--heading);margin:10px 0 0;line-height:1.14;text-wrap:balance;width:100%}
+
+.story{background:var(--story);border-left:3px solid var(--rule-strong);
+  padding:24px clamp(20px,3vw,32px);margin:26px 0}
+.story p{font-family:var(--f-serif);font-size:19px;line-height:1.62;max-width:62ch;color:var(--ink)}
+.story p:first-child::first-letter{font-size:1em}
+
+.part{margin-top:30px}
+.part-lab{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-faint);margin:0 0 10px}
+
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:14px}
+ol.steps li{counter-increment:s;padding-left:38px;position:relative;max-width:62ch}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;
+  width:25px;height:25px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);
+  font-family:var(--f-mono);font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center}
+
+ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
+ul.plain li{padding-left:19px;position:relative;max-width:62ch}
+ul.plain li::before{content:"";position:absolute;left:0;top:.66em;width:8px;height:1.5px;background:var(--rule-strong)}
+
+.worth{background:var(--money-soft);border-left:3px solid var(--money);
+  padding:20px clamp(18px,2.6vw,26px);margin-top:28px;
+  display:flex;gap:clamp(18px,3vw,34px);flex-wrap:wrap;align-items:flex-start}
+.worth .part-lab{color:var(--money)}
+.worth-fig{font-size:38px;font-weight:780;letter-spacing:-.035em;color:var(--money);
+  font-variant-numeric:tabular-nums;line-height:1;flex:none}
+.worth-txt{flex:1 1 320px;min-width:0}
+.worth-txt p{font-size:16px;max-width:52ch;color:var(--ink)}
+
+.watch{background:var(--flag-soft);border-left:3px solid var(--flag);
+  padding:17px clamp(18px,2.6vw,24px);margin-top:20px}
+.watch .part-lab{color:var(--flag)}
+.watch p,.watch li{font-size:16px}
+
+.youcheck{border:1px solid var(--rule);background:var(--surface);padding:20px clamp(18px,2.6vw,24px);margin-top:22px}
+.youcheck .part-lab{color:var(--heading)}
+.youcheck li{font-size:16px;color:var(--ink-soft)}
+
+/* ---------- closing ---------- */
+.closing{background:var(--band);color:var(--band-ink)}
+.closing h2{color:var(--band-ink)}
+.closing p{color:var(--band-soft)}
+.closing strong{color:var(--band-ink);font-weight:600}
+.closing .eyebrow{color:var(--accent)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);margin:30px 0 26px}
+.tally-i{background:var(--band);padding:20px 18px;display:flex;flex-direction:column;gap:5px}
+.tally-f{font-size:27px;font-weight:750;letter-spacing:-.03em;color:#E2B666;
+  font-variant-numeric:tabular-nums;line-height:1}
+.tally-l{font-size:13.5px;color:var(--band-soft);line-height:1.42}
+
+.footnote{font-size:14px;color:var(--ink-soft);max-width:76ch;line-height:1.6}
+.footnote a{color:var(--heading)}
+
+a{color:var(--heading);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--bg:#fff;--surface:#fff;--story:#F0F3F8;--rule:#C9D1DB;--rule-strong:#9AA7B6;
+        --ink:#111;--ink-soft:#3E4753;--heading:#123054;--band:#123054}
+  body{font-size:10.5pt;line-height:1.52}
+  .wrap{max-width:none;padding:0 13mm}
+  @page{margin:13mm 0}
+  .masthead{background:#fff;color:var(--ink);padding:0 0 16px;border-bottom:3px solid var(--band)}
+  .masthead h1{color:var(--band)!important}
+  .deck,.kicker{color:var(--ink-soft)!important}
+  .deck strong{color:var(--band)!important}
+  section{padding:16px 0}
+  .chapter{break-inside:avoid;page-break-inside:avoid;break-before:page;padding:0 0 16px}
+  .timeline,.cast,.worth,.watch,.story,.youcheck,.tally{break-inside:avoid}
+  .closing{background:#fff;color:var(--ink);break-before:page}
+  .closing h2,.closing strong{color:var(--band)!important}
+  .closing p{color:var(--ink-soft)}
+  .tally{background:var(--rule);border-color:var(--rule)}
+  .tally-i{background:#fff}
+  .tally-f{color:var(--band)}
+  .tally-l{color:var(--ink-soft)}
+  .story p{font-size:11pt}
+  .worth-fig{font-size:26pt}
+  table{min-width:0;font-size:9pt}
+  a{text-decoration:none;color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Productivity Advisors &nbsp;·&nbsp; A companion to <em>The Ten-Year Window</em></p>
+    <h1>The San Francisco Problem</h1>
+    <p class="deck">Same couple. Same ages. Same spending. Four million in savings instead of two and a half, a four-million-dollar house, and rental income from the family. <strong>Almost every answer reverses.</strong></p>
+  </div>
+</header>
+
+<div class="timeline">
+  <div class="wrap">
+    <div class="tl-inner">
+      <div class="tl-step"><span class="tl-age">Age 63</span><span class="tl-no">1</span><span class="tl-t">Defer — don't convert</span></div>
+      <div class="tl-step"><span class="tl-age">63 on</span><span class="tl-no">2</span><span class="tl-t">The tax nobody mentions</span></div>
+      <div class="tl-step"><span class="tl-age">68–72</span><span class="tl-no">3</span><span class="tl-t">The thin window</span></div>
+      <div class="tl-step"><span class="tl-age">Any year</span><span class="tl-no">4</span><span class="tl-t">The $556,500 question</span></div>
+      <div class="tl-step"><span class="tl-age">Age 70</span><span class="tl-no">5</span><span class="tl-t">The step-up the county takes back</span></div>
+      <div class="tl-step"><span class="tl-age">Age 74</span><span class="tl-no">6</span><span class="tl-t">The biggest number of all</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Why this is a separate guide</p>
+    <h2>Being wealthier didn't give them more options. It gave them fewer.</h2>
+    <p class="lede">In <em>The Ten-Year Window</em>, Paul and Janet retired into five years of near-zero income and used that gap to move $2 million into a Roth. This couple is the same age, spends the same way, and has more money — and that single move, the most valuable one in the whole first guide, would actively lose them money.</p>
+
+    <div class="cast">
+      <table>
+        <caption>Same people, different balance sheet</caption>
+        <thead><tr><th>Where the money is</th><th class="num">Amount</th><th>What that means</th></tr></thead>
+        <tbody>
+          <tr><td>Taxable investment account</td><td class="num">$2,000,000</td><td>Already taxed. Throws off ~$40,000 a year whether they want it or not.</td></tr>
+          <tr><td>Traditional IRA (rollover)</td><td class="num">$1,000,000</td><td>The only untaxed money they have. Smaller than it looks.</td></tr>
+          <tr><td>Roth IRA</td><td class="num">$1,000,000</td><td>Already done. Nothing left to convert here.</td></tr>
+          <tr><td>Home, bought 2015 for $2,000,000</td><td class="num">$4,000,000</td><td>$2,000,000 of gain, and only $500,000 of it is excludable.</td></tr>
+          <tr><td>Salary, five more years</td><td class="num">$250,000/yr</td><td>Through age 67.</td></tr>
+          <tr><td>Rental income from the family</td><td class="num">$200,000/yr</td><td>Passive. Never stops. Never drops.</td></tr>
+          <tr><td>The property itself, inherited at Janet's 70</td><td class="num">$4,000,000</td><td>Arrives in 2035 with a surprise attached.</td></tr>
+          <tr><td>What they spend</td><td class="num">$250,000/yr</td><td>Comfortably covered. That's the problem.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cast" style="margin-top:28px">
+      <table>
+        <caption>The same six questions, opposite answers</caption>
+        <thead><tr><th>Question</th><th>The Ten-Year Window family</th><th>This family</th></tr></thead>
+        <tbody>
+          <tr><td>Income the year after retiring</td><td>Near zero</td><td><strong>$490,000</strong></td></tr>
+          <tr><td>Should they convert to Roth?</td><td>Yes — $205,000 a year</td><td><strong>No. It costs 45 cents on the dollar.</strong></td></tr>
+          <tr><td>How wide is the window?</td><td>Ten years</td><td><strong>Four years, $34,000 wide</strong></td></tr>
+          <tr><td>First required withdrawal at 73</td><td>$122,000 — a crisis</td><td>$67,600 — fine</td></tr>
+          <tr><td>Biggest single exposure</td><td>Required withdrawals</td><td><strong>The house, and widowhood</strong></td></tr>
+          <tr><td>Best move available</td><td>Convert, every year, for a decade</td><td><strong>Defer more. Never sell the house.</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:26px">The reason is simple once you see it. Their income never falls. Salary, then rental income, then required withdrawals on top of rental income — there is no year in the next thirty in which this couple looks poor on paper. <strong>Everything in the first guide depended on having one.</strong></p>
+  </div>
+</section>
+
+<!-- ===== CH 1 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 1</span><span class="ch-age">Age 63 · Defer, don't convert</span>
+      <h2 class="ch-title">Do the exact opposite of what the other guide says</h2>
+    </div>
+
+    <div class="story">
+      <p>Paul reads an article about Roth conversions and decides this is the year. He's about to retire, he's heard the window closes at 73, and a million dollars sitting in a traditional IRA feels like a problem he should solve.</p>
+      <p>He runs it past his accountant, who asks one question: <em>what's your income this year?</em></p>
+      <p>Two hundred fifty thousand of salary. Two hundred thousand of rental income from the family partnership. Forty thousand of dividends he doesn't reinvest. <strong>Four hundred ninety thousand dollars</strong> — in the highest-earning stretch of his life, the year before he stops working.</p>
+      <p>Converting a dollar in that year costs 32 cents to the federal government, 9.3 cents to California, and — because the conversion pushes income higher — 3.8 cents of a surtax on his rental income. <strong>Forty-five cents on the dollar.</strong> He would be voluntarily paying the highest rate he will ever face, to avoid a lower one later.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>A Roth conversion is a bet that today's tax rate is lower than tomorrow's. For the couple in the first guide, that bet was nearly free money — their rate today was almost zero. For this couple, today's rate is <em>the highest it will ever be</em>. The bet runs backwards.</p>
+      <p>Worse, the problem conversions are meant to solve doesn't exist here. Their traditional IRA is $1 million. Left completely alone for ten years it becomes about $1.79 million, and the first required withdrawal at 73 is roughly <strong>$67,600</strong>. On $400,000 of other income that is an annoyance, not an emergency. The first family faced $122,000 on top of almost nothing — that's what made their decade of conversions worth $232,000. <strong>You cannot solve a problem you don't have.</strong></p>
+      <p>So the move in these five years runs the other direction: not converting income <em>into</em> the tax system, but pushing it out. Every dollar deferred into a 401(k) is a dollar not taxed at 45.1 cents.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What they should do instead</p>
+      <ol class="steps">
+        <li>Max the 401(k) — $24,500 plus the $8,000 catch-up at 50 and over. (Note: because prior-year wages topped $150,000, the catch-up portion must now go in as Roth. The base $24,500 is still a deduction.)</li>
+        <li>If the employer plan offers it, fund a health savings account too — another deduction at the same 45.1% rate.</li>
+        <li>Make charitable gifts <em>in these years, not later</em>, with appreciated shares from the $2 million taxable account. A deduction is worth 41 cents now and about 31 cents after the salary ends.</li>
+        <li>Leave the IRA alone. Revisit conversions in 2031, when the salary stops — Chapter 3.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$14,658</span>
+      <div class="worth-txt">
+        <p class="part-lab">What deferring is worth — every year</p>
+        <p>$32,500 of 401(k) deferral at a 45.1% combined marginal rate. Over five remaining working years, about <strong>$73,000</strong> — and that's before the charitable timing in step three. The conversion Paul was about to make would have <em>cost</em> him roughly the same amount.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>Generic advice is the danger here.</strong> "Everyone should do Roth conversions before 73" is true for the first family and expensive for this one. The advice is identical; the balance sheets are not.</li>
+        <li><strong>A million in a Roth already</strong> means a quarter of their savings is finished. People with a large Roth often assume they should build it further. They've already won that game.</li>
+        <li><strong>California makes every conversion 9.3 cents worse</strong> than the same conversion in Texas or Nevada. Hold that thought for Chapter 5.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CH 2 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 2</span><span class="ch-age">Age 63 onward · The tax nobody mentions</span>
+      <h2 class="ch-title">There is a 3.8% tax on your income you have probably never heard of</h2>
+    </div>
+
+    <div class="story">
+      <p>There's a line near the bottom of Paul and Janet's tax return labelled "Net Investment Income Tax." It says <strong>$9,120</strong>. Neither of them has ever noticed it, and no one has ever mentioned it to them.</p>
+      <p>It was created in 2010 to help fund the Affordable Care Act. It applies at 3.8% to investment income — dividends, interest, capital gains, and <em>passive rental income</em> — once a couple's total income passes <strong>$250,000</strong>.</p>
+      <p>Here is the detail that matters: that $250,000 threshold <strong>has never been adjusted for inflation</strong> and never will be under current law. It was set sixteen years ago and it has not moved a dollar since.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>The first family in the other guide never encountered this tax once, in thirty years. They never had enough investment income and they never had enough total income at the same time.</p>
+      <p>This family is over the line permanently. Their $200,000 of rental income and $40,000 of dividends are investment income by definition, and their total income has not been under $250,000 in years and never will be again. Every dollar of that $240,000 carries an extra 3.8% — about <strong>$9,120 a year, forever</strong>, roughly $270,000 across a thirty-year retirement.</p>
+      <p>There are only three things that reduce it, and only one of them is comfortable:</p>
+      <ul class="plain">
+        <li><strong>Reduce the investment income itself.</strong> Depreciation on the rental property does exactly this — which is why Chapter 5 matters more than it looks.</li>
+        <li><strong>Make the rental non-passive.</strong> If the activity rises to a genuine trade or business with real participation, it can fall outside the surtax, and may also qualify for a 20% qualified business income deduction. On $200,000 that deduction alone would be worth about $16,000 a year. It requires real hours and real records, and the family partnership structure may make it impossible.</li>
+        <li><strong>Hold fewer income-producing assets in the taxable account</strong> — put the bond funds and REITs inside the IRA, where their income doesn't count, and keep growth stocks in the taxable account where they're taxed only when sold. This costs nothing and almost nobody does it.</li>
+      </ul>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What they did</p>
+      <ol class="steps">
+        <li>Moved the bond and REIT holdings into the $1 million traditional IRA, and held the growth stocks in the taxable account. Same portfolio, same risk, less reportable income.</li>
+        <li>Asked the family partnership's accountant whether the rental activity could qualify as a trade or business — and what records would be needed from 2027 forward.</li>
+        <li>Stopped automatically reinvesting dividends in the taxable account and used them for spending instead, so they weren't paying tax on income and then selling other assets to live on.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$9,120</span>
+      <div class="worth-txt">
+        <p class="part-lab">What's on the table every year</p>
+        <p>The surtax as it stands. Asset location alone typically trims a fifth to a third of it at no cost and no risk. If the rental could be made non-passive, the surtax on $200,000 disappears <em>and</em> a $16,000-a-year deduction appears — but that's a question for the partnership's accountant, not a decision they can make alone.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>A Roth conversion raises the income that this tax is measured against.</strong> It isn't investment income itself, but it can drag other income over the line. One more reason Chapter 1 says don't.</li>
+        <li><strong>Selling the house would expose the entire gain to this surtax too</strong> — see the next chapter.</li>
+        <li><strong>The threshold never moves.</strong> Everyone's income drifts up with inflation; the line stays at $250,000. More households cross it every year.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CH 3 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 3</span><span class="ch-age">Ages 68–72 · The thin window</span>
+      <h2 class="ch-title">Four years, $34,000 wide — and one good reason to use it</h2>
+    </div>
+
+    <div class="story">
+      <p>The salary stops at 67. For the first time in forty years, Paul and Janet's income drops — to $240,000.</p>
+      <p>This is their window. It is nothing like the first family's.</p>
+      <p>At $240,000 they are <em>already past</em> the first Medicare surcharge line, which sits at $218,000. They are $10,000 below the surtax threshold from Chapter 2. The next Medicare line is at $274,000. So the space to convert cheaply isn't ten years and $205,000 a year — it's <strong>four years and about $34,000 a year</strong>, and even that first $10,000 is the only part that's genuinely clean.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>Most retirement advice assumes income falls off a cliff when work ends. For a household whose money comes from property rather than a paycheck, it doesn't — it just loses one layer. The rental income is indifferent to whether anyone retired.</p>
+      <p>So the question becomes: is a $136,000 conversion over four years worth the trouble at all? On the arithmetic of required withdrawals alone, barely. Converting at 31.3% to avoid a later 41.3% saves about <strong>$13,600</strong> total. That's a real number but it isn't a strategy.</p>
+      <p><strong>The reason to do it anyway is Chapter 6.</strong> The largest recurring exposure this couple has is not required withdrawals — it's what happens to the survivor's tax return. Every dollar in the Roth is a dollar the survivor never pays tax on at single-filer rates. Judged against that, the thin window stops being about RMDs and starts being insurance.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What they did</p>
+      <ol class="steps">
+        <li>Converted about $34,000 a year for four years — enough to use the 22% bracket, not enough to cross the $274,000 Medicare line.</li>
+        <li>Accepted the small surtax drag above $250,000 as the cost of doing business, after checking that it was smaller than the benefit.</li>
+        <li>Paid the tax from the taxable account, never from the conversion.</li>
+        <li>Re-ran the numbers each November, because the rental income varies and the thresholds move.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$136,000</span>
+      <div class="worth-txt">
+        <p class="part-lab">What actually fits through the window</p>
+        <p>Against the first family's <strong>$2,050,000</strong> — about 7% as much. Worth roughly $13,600 on required-withdrawal arithmetic alone, and considerably more once Chapter 6's survivor rates are counted. Small, worth doing, and nowhere near the centrepiece.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>Don't force it.</strong> There is a version of this family that converts aggressively because they read that they should, crosses two Medicare tiers and the surtax threshold, and ends up worse off than doing nothing.</li>
+        <li><strong>Rental income is lumpy.</strong> A good year at the property can blow through a threshold that was carefully planned around in January.</li>
+        <li><strong>The window closes for good at 73</strong>, when required withdrawals start stacking on top of everything else.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CH 4 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 4</span><span class="ch-age">Any year · The $556,500 question</span>
+      <h2 class="ch-title">The house they can't afford to sell</h2>
+    </div>
+
+    <div class="story">
+      <p>They bought in 2015 for $2 million. It's worth $4 million now. On paper they've made two million dollars and they feel, reasonably, like homeowners who did well.</p>
+      <p>Then Janet mentions downsizing. Something smaller, single-storey, closer to the grandchildren.</p>
+      <p>The arithmetic stops the conversation. A couple can exclude <strong>$500,000</strong> of gain on a primary residence — a figure set in 1997 and never adjusted since. That leaves $1.5 million taxable: 20% federal, 3.8% surtax, and California's 13.3%, because California taxes capital gains as ordinary income.</p>
+      <p><strong>$556,500</strong> to move house.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>The $500,000 exclusion was generous in 1997, when the median American home cost $145,000. It has not moved in twenty-nine years. In San Francisco it now covers a fraction of a typical long-held gain, and it converts the family home into an asset with an exit toll.</p>
+      <p>There is exactly one clean way out, and it is uncomfortable: <strong>die owning it.</strong> At death the cost basis resets to market value and the entire $1.5 million of taxable gain evaporates — the heirs could sell the next week and owe nothing. The tax code pays this family $556,500 to stay put.</p>
+      <p>Two things people reach for that don't work here:</p>
+      <ul class="plain">
+        <li><strong>Moving out of California first.</strong> This works for retirement account withdrawals — federal law bars a state from taxing a former resident's IRA or pension income. It does <em>not</em> work for real estate. California taxes gain on California property no matter where the seller lives.</li>
+        <li><strong>A 1031 exchange.</strong> That's for investment property, not a primary residence. Converting the home to a rental first to qualify is possible and is genuinely complicated — that one needs a CPA, not a guide.</li>
+      </ul>
+      <p>Which leaves an honest trade-off rather than a trick: <strong>$556,500 is the price of flexibility.</strong> For some families that's worth paying at 70 to live somewhere that suits them for twenty years. The failure isn't choosing to sell — it's discovering the number at the closing table.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What they did</p>
+      <ol class="steps">
+        <li>Got the number in writing before making any plans, so the decision was theirs rather than a surprise.</li>
+        <li>Checked their records for capital improvements since 2015 — a remodel, the roof, the foundation work. Every documented dollar raises the basis and cuts the taxable gain. Most people have receipts and never use them.</li>
+        <li>Kept harvesting losses in the $2 million taxable account each year and banking the carryforward, which can offset the house gain if they ever do sell.</li>
+        <li>Decided to stay, and revisit at 80 — by which point the step-up is close enough to be worth waiting for.</li>
+      </ul>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$556,500</span>
+      <div class="worth-txt">
+        <p class="part-lab">What's at stake</p>
+        <p>$1,500,000 of taxable gain at a combined 37.1%. Eliminated entirely by holding to death; reduced by every documented improvement and every harvested loss. This is the single largest number in this family's financial life and it does not appear on any statement.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>Improvement records are worth real money and people throw them away.</strong> $200,000 of documented work is $74,000 of tax. Start a folder today, even for work done years ago.</li>
+        <li><strong>"Hold for the step-up" is advice with a cost</strong> — it quietly commits an 85-year-old to stairs. Price the flexibility honestly rather than treating the tax answer as the only answer.</li>
+        <li><strong>Prop 19 means the children won't keep the low property tax</strong> unless one of them moves in within a year, and even then only $1 million of the increase is excluded.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CH 5 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 5</span><span class="ch-age">Age 70 · The inheritance</span>
+      <h2 class="ch-title">The step-up California takes back</h2>
+    </div>
+
+    <div class="story">
+      <p>Janet turns 70 and inherits the family's rental property — the one that has been paying them $200,000 a year. It's worth $4 million.</p>
+      <p>Their accountant delivers what sounds like excellent news. The cost basis resets to $4 million, which means depreciation starts over from scratch: roughly <strong>$109,000 a year</strong> of paper deduction against the rental income. At their 45.1% combined rate, that's about <strong>$49,200 a year</strong> of real tax saved. A decade's worth of accumulated depreciation recapture from the previous owner is simply wiped away.</p>
+      <p>Then the county assessor's letter arrives.</p>
+      <p>Under Proposition 19, an inherited <em>rental</em> property gets no exclusion at all. The assessment moves from its old Proposition 13 figure — which for a long-held family property might be $600,000 — to full market value. The property tax bill goes from about $7,200 a year to about <strong>$48,000</strong>.</p>
+      <p>The step-up gave them $49,200. The county took back $40,800. <strong>Net: about $8,400.</strong></p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>Everyone in California knows the basis step-up is one of the best things in the tax code. Far fewer know that since 2021, Proposition 19 has clawed most of it back on inherited property that isn't the heir's own home. The federal government gives; the county takes.</p>
+      <p>And there's a second, sharper trap. If the property is held inside a <strong>family LLC or partnership</strong> — as family real estate very often is — the step-up does not happen automatically. The partnership must make an election under <strong>section 754</strong> to adjust the property's basis inside the entity. Without it, Janet gets a stepped-up basis in her <em>partnership interest</em> and the property keeps its old depreciated basis. The $109,000 of annual depreciation simply never appears.</p>
+      <p>This election is made by the partnership, on the partnership's return, with a deadline. It is one of the most expensive easy things to miss in all of estate planning, and the person who needs to make it is usually a sibling or a cousin who has no idea it exists.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What they did</p>
+      <ol class="steps">
+        <li>Found out, <em>years in advance</em>, whether the property was held directly or inside a partnership. It was a partnership.</li>
+        <li>Wrote to the partnership's accountant to confirm a §754 election would be made on the return for the year of death — and got it in writing.</li>
+        <li>Had the new $4 million basis formally allocated between land and building by a qualified appraiser. Only the building depreciates; a sloppy allocation costs real deduction every year for 27.5 years.</li>
+        <li>Budgeted for the property tax increase <em>before</em> it arrived, rather than discovering it in a December bill.</li>
+        <li>Asked whether a cost segregation study was worth it — breaking out components that depreciate faster than 27.5 years, which can front-load a substantial amount of the deduction.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$49,200</span>
+      <div class="worth-txt">
+        <p class="part-lab">What the step-up is worth — and what survives</p>
+        <p>$109,000 a year of restarted depreciation at a 45.1% rate. Proposition 19's reassessment takes roughly <strong>$40,800</strong> of it back in property tax, leaving about <strong>$8,400</strong> net. But miss the §754 election and the whole $49,200 disappears while the $40,800 property tax increase arrives anyway — turning a modest win into a $40,800 annual loss.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>The §754 election is the whole ballgame</strong> and it isn't theirs to make. Start that conversation with the family and their accountant now, not during a funeral week.</li>
+        <li><strong>Depreciation isn't free money</strong> — it reduces basis, and if the property is ever sold the deduction is recaptured at up to 25%. Held to the next death, it's forgiven again.</li>
+        <li><strong>Prop 19's one-year clock</strong> applies to the exclusion claim on a primary residence. Rentals get nothing, but the deadline matters for the family home.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CH 6 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 6</span><span class="ch-age">Age 74 · The survivor</span>
+      <h2 class="ch-title">The biggest recurring number in this family's life</h2>
+    </div>
+
+    <div class="story">
+      <p>Paul dies at 76. Janet is 74.</p>
+      <p>Almost nothing about the money changes. The rental income continues at $200,000. The dividends continue. The required withdrawals continue. She loses the smaller of the two Social Security checks and keeps the larger.</p>
+      <p>The following April she files as a single person for the first time in fifty years. Her income is about <strong>$368,000</strong> — nearly what it was when Paul was alive. Her federal tax bill is <strong>$26,168 higher.</strong></p>
+      <p>Then Medicare recalculates. The income lines for a single person are half what they are for a couple, so her surcharge jumps two tiers. Call it another $4,000.</p>
+      <p>More than <strong>$30,000 a year</strong>, starting in the year she buries her husband, continuing for as long as she lives.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>For the family in the first guide, widowhood cost about $12,800 a year. For this family it is more than double — and the reason is precisely that their income doesn't fall. A couple whose money comes from a portfolio can draw less when they need less. A couple whose money comes from a building cannot. The rent arrives whether there are two people or one.</p>
+      <p>That makes the survivor's tax rate this family's largest ongoing exposure — larger than the surtax in Chapter 2, larger than anything the thin window in Chapter 3 can offset on its own. Over a twelve-year survivorship it is roughly <strong>$360,000</strong>.</p>
+      <p>And it reframes everything. The conversions in Chapter 3 looked marginal when measured against required withdrawals. Measured against the survivor's single-filer rates, every dollar moved into the Roth is a dollar that never gets taxed at those rates. That's the real argument for using the thin window — not RMDs, which aren't a problem here, but this.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What they did</p>
+      <ol class="steps">
+        <li>Had their accountant prepare Janet's return as a single filer, on the current year's actual numbers, while both were well. It took an afternoon and changed how they thought about the next decade.</li>
+        <li>Used the thin window every year, having now understood what it was actually buying.</li>
+        <li>Reviewed every beneficiary designation — the IRA, the Roth, the old group life policy from a job Paul left in 2009.</li>
+        <li>Made sure Janet knew, specifically, what the property partnership was, who ran it, and who to call. Most survivors inherit an asset and a mystery at the same time.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$360,000</span>
+      <div class="worth-txt">
+        <p class="part-lab">What it costs over a survivorship</p>
+        <p>About <strong>$30,000 a year</strong> of additional federal tax and Medicare premiums, over twelve years. Partially — not fully — offset by conversions made while both spouses were alive. This is the clearest case in the whole guide for doing something now that only pays off much later.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>Lopsided accounts make it worse.</strong> Here the IRA is Paul's, so Janet inherits the whole withdrawal obligation along with single-filer brackets.</li>
+        <li><strong>Beneficiary forms beat wills.</strong> A retirement account goes to the name on the form, regardless of what any will or trust says.</li>
+        <li><strong>The surviving spouse usually knows least about the illiquid asset</strong> — and here that asset produces most of the income.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="wrap">
+    <p class="eyebrow">Adding it up</p>
+    <h2>Different money, different answers — and one enormous consolation</h2>
+    <p class="lede" style="color:var(--band-soft)">This family cannot do what the first family did. Their income never falls, so the great decade-long conversion play isn't available at any price. What they have instead is a set of smaller, stranger levers — and one very large gift they'll never see.</p>
+
+    <div class="tally">
+      <div class="tally-i"><span class="tally-f">$73,000</span><span class="tally-l">Deferring instead of converting, five working years</span></div>
+      <div class="tally-i"><span class="tally-f">$556,500</span><span class="tally-l">The house gain, erased by never selling</span></div>
+      <div class="tally-i"><span class="tally-f">$49,200</span><span class="tally-l">Annual depreciation — if the §754 election happens</span></div>
+      <div class="tally-i"><span class="tally-f">$360,000</span><span class="tally-l">The survivor's penalty, partly offset</span></div>
+    </div>
+
+    <p><strong>The consolation.</strong> Because so much of this family's wealth sits in assets that are never sold — $2 million of appreciated securities, a $4 million house, a $4 million building — their children inherit all of it with the cost basis reset to market value. Decades of gain, on roughly $10 million of assets, simply vanish at death. The first family's children inherited a tax bill attached to a retirement account. <strong>These children inherit the assets clean.</strong> The thing that makes this couple's life complicated is the same thing that makes their estate simple.</p>
+
+    <p><strong>And an honest warning.</strong> The first guide could be followed by anyone with a phone and an afternoon. This one cannot. The §754 election belongs to a partnership the couple doesn't control. The question of whether the rental is a trade or business needs a CPA. The land-and-building allocation needs an appraiser. Making the house decision well needs someone who will model it rather than guess.</p>
+
+    <p>That isn't a reason to avoid any of it. It's the reason this household should be paying someone to coordinate it — and the reason the fee is justified, which it frankly isn't for the first family.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="footnote">
+      Paul and Janet are composite, not real. Figures are modelled using 2026 federal brackets, 2026 California brackets, published IRMAA thresholds, the $250,000 net investment income tax threshold, the $500,000 principal-residence exclusion, Proposition 19 as currently enacted, and IRS life expectancy tables. Several inputs are assumptions rather than facts: a 2% yield on the taxable account, 6% growth, a 75/25 building-to-land allocation, a $600,000 pre-transfer assessed value on the inherited property, and 2039 and 2051 as dates of death. Results move substantially with any of them. Property tax is modelled at roughly 1.2% including local assessments. Figures are current as of October 2026 and reflect the One Big Beautiful Bill Act and SECURE 2.0; several change every January. This guide is educational and is not tax, legal, or investment advice — the §754 election, the trade-or-business question, and any decision about the house all require professional advice specific to this household before action.
+    </p>
+  </div>
+</section>
+
+</body></html>

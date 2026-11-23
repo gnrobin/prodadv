@@ -1,0 +1,536 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>Zoho One Tearsheet</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --ink:#1c1a17;
+    --ink-soft:#5b564e;
+    --ink-faint:#8c877d;
+    --paper:#ececE6;
+    --surface:#ffffff;
+    --surface-2:#e2e0d8;
+    --line:#d8d5cb;
+    --accent:#b3261e;
+    --accent-ink:#8f1e18;
+    --accent-tint:#f7e4e2;
+    --good:#28714f;
+    --good-tint:#e1efe6;
+    --warn:#95591c;
+    --warn-tint:#f3e7d7;
+    --shadow: 0 1px 2px rgba(28,26,23,0.05), 0 8px 24px -12px rgba(28,26,23,0.12);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#efece5;
+      --ink-soft:#bcb6a9;
+      --ink-faint:#8b8578;
+      --paper:#181713;
+      --surface:#201e19;
+      --surface-2:#2a2721;
+      --line:#38352c;
+      --accent:#ff8177;
+      --accent-ink:#ffaba3;
+      --accent-tint:#3a201d;
+      --good:#6fbd94;
+      --good-tint:#1c2b22;
+      --warn:#d19a56;
+      --warn-tint:#312512;
+      --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 8px 24px -12px rgba(0,0,0,0.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#efece5;
+    --ink-soft:#bcb6a9;
+    --ink-faint:#8b8578;
+    --paper:#181713;
+    --surface:#201e19;
+    --surface-2:#2a2721;
+    --line:#38352c;
+    --accent:#ff8177;
+    --accent-ink:#ffaba3;
+    --accent-tint:#3a201d;
+    --good:#6fbd94;
+    --good-tint:#1c2b22;
+    --warn:#d19a56;
+    --warn-tint:#312512;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 8px 24px -12px rgba(0,0,0,0.55);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:880px;
+    margin:0 auto;
+    padding:56px 28px 80px;
+  }
+
+  /* ---- Masthead ---- */
+  .masthead{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;
+    margin-bottom:6px;
+    flex-wrap:wrap;
+  }
+  .masthead-title{
+    font-family:'Manrope', sans-serif;
+    font-weight:800;
+    font-size:clamp(2.3rem, 5vw, 3.2rem);
+    line-height:1;
+    letter-spacing:-0.02em;
+    text-wrap:balance;
+    margin:0;
+    color:var(--ink);
+  }
+  .masthead-title span{ color:var(--accent-ink); }
+  .masthead-meta{
+    text-align:right;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  .tagline{
+    font-size:1.02rem;
+    color:var(--ink-soft);
+    max-width:64ch;
+    margin:14px 0 0;
+  }
+
+  .modules{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-top:18px;
+  }
+  .module{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.66rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding:5px 9px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    color:var(--ink-soft);
+    background:var(--surface);
+  }
+  .module.core{
+    border-color:var(--accent);
+    color:var(--accent-ink);
+    background:var(--accent-tint);
+  }
+
+  /* ---- Stat strip ---- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin:32px 0 8px;
+  }
+  .stat{
+    background:var(--surface);
+    padding:16px 14px;
+  }
+  .stat-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.62rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-faint);
+    margin:0 0 6px;
+  }
+  .stat-value{
+    font-family:'JetBrains Mono', monospace;
+    font-variant-numeric:tabular-nums;
+    font-size:1.24rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.15;
+  }
+  .stat-value.accent{ color:var(--accent-ink); }
+  .stat-sub{
+    font-size:0.7rem;
+    color:var(--ink-faint);
+    margin-top:3px;
+  }
+
+  .note{
+    font-size:0.78rem;
+    color:var(--ink-faint);
+    margin:10px 0 0;
+    font-style:italic;
+  }
+
+  /* ---- Sections ---- */
+  section{ margin-top:52px; }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:10px;
+    margin-bottom:20px;
+  }
+  .section-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--accent-ink);
+    font-weight:600;
+  }
+  .section-head h2{
+    font-family:'Manrope', sans-serif;
+    font-weight:700;
+    font-size:1.42rem;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  p{ line-height:1.65; color:var(--ink-soft); max-width:72ch; }
+  .exec p{ font-size:1.05rem; color:var(--ink); }
+  a{ color:var(--accent-ink); }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.92rem;
+  }
+  th{
+    text-align:left;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--ink-faint);
+    font-weight:600;
+    padding:8px 14px;
+    border-bottom:1px solid var(--ink);
+  }
+  td{
+    padding:11px 14px;
+    border-bottom:1px solid var(--line);
+    color:var(--ink-soft);
+    vertical-align:top;
+  }
+  td:first-child, th:first-child{ padding-left:0; }
+  td:last-child, th:last-child{ padding-right:0; }
+  tr:last-child td{ border-bottom:1px solid var(--ink); }
+  .tnum{ font-family:'JetBrains Mono', monospace; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
+  .table-wrap{ overflow-x:auto; }
+
+  /* ---- SWOT ---- */
+  .swot{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .swot-box{
+    padding:20px 22px;
+    background:var(--surface);
+  }
+  .swot-box.pos{ background:var(--good-tint); }
+  .swot-box.neg{ background:var(--warn-tint); }
+  .swot-title{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    font-weight:600;
+    margin:0 0 12px;
+  }
+  .swot-box.pos .swot-title{ color:var(--good); }
+  .swot-box.neg .swot-title{ color:var(--warn); }
+  .swot-box ul{ margin:0; padding-left:18px; }
+  .swot-box li{ margin-bottom:9px; font-size:0.9rem; line-height:1.5; color:var(--ink-soft); }
+  .swot-box li::marker{ color:var(--ink-faint); }
+
+  /* ---- Competitive table row highlight ---- */
+  .zoho-row td{ background:var(--accent-tint); font-weight:600; color:var(--ink); }
+
+  /* ---- Risks ---- */
+  .risks{ display:flex; flex-direction:column; gap:14px; }
+  .risk{
+    display:grid;
+    grid-template-columns:28px 1fr;
+    gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .risk:last-child{ border-bottom:none; }
+  .risk-num{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--accent-ink);
+    font-weight:600;
+    font-size:0.85rem;
+  }
+  .risk h3{
+    font-family:'Source Sans 3', sans-serif;
+    font-size:0.98rem;
+    font-weight:700;
+    margin:0 0 4px;
+    color:var(--ink);
+  }
+  .risk p{ margin:0; font-size:0.9rem; }
+
+  /* ---- Sources ---- */
+  .sources{ columns:2; column-gap:32px; font-size:0.82rem; }
+  .sources li{ break-inside:avoid; margin-bottom:9px; line-height:1.4; }
+  .sources a{ text-decoration:none; border-bottom:1px solid var(--line); }
+  .sources a:hover{ border-bottom-color:var(--accent); }
+
+  footer{
+    margin-top:56px;
+    padding-top:18px;
+    border-top:2px solid var(--ink);
+    display:flex;
+    justify-content:space-between;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--ink-faint);
+  }
+
+  @media (max-width:720px){
+    .stats{ grid-template-columns:repeat(2,1fr); }
+    .swot{ grid-template-columns:1fr; }
+    .sources{ columns:1; }
+    .masthead{ align-items:flex-start; }
+    .masthead-meta{ text-align:left; }
+  }
+</style>
+
+<div class="sheet">
+
+  <div class="masthead">
+    <div>
+      <h1 class="masthead-title">Zoho <span>One</span></h1>
+      <p class="tagline">Zoho Corporation's flagship bundle — 45+ of Zoho's own business apps (CRM, finance, HR, marketing, ops) under one login, one admin console, and one bill.</p>
+      <div class="modules">
+        <span class="module core">CRM</span>
+        <span class="module core">Books</span>
+        <span class="module core">Desk</span>
+        <span class="module core">People</span>
+        <span class="module">Projects</span>
+        <span class="module">Campaigns</span>
+        <span class="module">Analytics</span>
+        <span class="module">Creator</span>
+        <span class="module">Recruit</span>
+        <span class="module">Workplace</span>
+        <span class="module">+ 35 more</span>
+      </div>
+    </div>
+    <div class="masthead-meta">
+      Tearsheet<br>
+      Prepared 02 Sep 2026<br>
+      Sources: 12
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <p class="stat-label">Parent revenue</p>
+      <p class="stat-value accent">~$1.5B</p>
+      <p class="stat-sub">FY25, +20% YoY</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Funding raised</p>
+      <p class="stat-value">$0</p>
+      <p class="stat-sub">bootstrapped, 30 years</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Customers</p>
+      <p class="stat-value">1M+</p>
+      <p class="stat-sub">paying orgs, Mar 2026</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Employees</p>
+      <p class="stat-value">19,000+</p>
+      <p class="stat-sub">globally</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Capterra rating</p>
+      <p class="stat-value">4.1 / 5</p>
+      <p class="stat-sub">134 reviews</p>
+    </div>
+  </div>
+  <p class="note">Figures below cover Zoho Corporation as a whole; the company does not break out Zoho One's own revenue or customer count separately from its wider app portfolio.</p>
+
+  <section class="exec">
+    <div class="section-head"><span class="section-num">00</span><h2>Executive Summary</h2></div>
+    <p>Zoho One is the all-apps bundle from Zoho Corporation, a 30-year-old, family-owned software company out of Chennai and Austin that has never taken venture funding or gone public. Launched in 2017, Zoho One packages more than 45 of Zoho's own applications — CRM, accounting, helpdesk, HR, marketing, analytics, and more — into a single per-employee or per-user subscription, aimed squarely at businesses trying to stop paying for (and stitching together) a dozen separate SaaS vendors. The parent company crossed <strong>1 million paying customer organizations</strong> and 150 million users at its 30th anniversary in March 2026, employs over <strong>19,000</strong> people, and reported roughly <strong>$1.5 billion</strong> in FY25 revenue growing 20% year-over-year — while remaining profitable throughout, entirely self-funded. A January 2025 leadership change moved co-founder Sridhar Vembu from CEO to Chief Scientist (focused on AI R&amp;D), handing the CEO role to long-time co-founder Shailesh Kumar Davey.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">01</span><h2>Company Overview</h2></div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Founded</th><td>1996, as AdventNet Inc. (Sridhar Vembu &amp; Tony Thomas); renamed Zoho Corporation in 2009</td></tr>
+      <tr><th>Headquarters</th><td>Austin, Texas &amp; Chennai, India (dual HQ); APAC hub in Singapore; operations in 80+ countries</td></tr>
+      <tr><th>Employees</th><td class="tnum">19,000+ globally (Mar 2026)</td></tr>
+      <tr><th>Leadership</th><td>Shailesh Kumar Davey (Group CEO, since Jan 2025); Sridhar Vembu (Co-founder &amp; Chief Scientist, R&amp;D/AI); Tony Thomas (US operations); Rajesh Ganesan (CEO, ManageEngine); Mani Vembu (head, Zoho.com division)</td></tr>
+      <tr><th>Ownership</th><td>Privately held by founders/family — Radha Vembu 47.8%, Sekar Vembu 35.2%, Tony Thomas 8%, Sridhar Vembu 5%</td></tr>
+      <tr><th>Funding stage</th><td>Fully bootstrapped — no venture capital raised, no IPO, across 30 years</td></tr>
+      <tr><th>Corporate structure</th><td>Four divisions: Zoho (business apps, incl. Zoho One), ManageEngine (IT management), Qntrl (workflow orchestration), TrainerCentral (online training)</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">02</span><h2>Products &amp; Services — Zoho One</h2></div>
+    <p><strong>What it is</strong> — a single subscription unifying 45+ Zoho applications (CRM, Books, Desk, People, Projects, Campaigns, Analytics, Creator, Recruit, Workplace, and more) under one admin console and one customer/employee data model, launched in 2017 as Zoho's answer to its own sprawling app catalog.</p>
+    <p><strong>Pricing</strong> — two plan structures: an <em>All-Employee</em> plan at $37/employee/month (annual) or $45/month (monthly), which requires licensing every employee at the company regardless of who actually uses the software; and a <em>Flexible User</em> plan at $90/user/month (annual) or $105/month (monthly), licensing only active users.</p>
+    <p><strong>What's excluded</strong> — Payroll, Commerce, Contracts, and higher Creator tiers sit outside the bundle and are sold as separate add-ons.</p>
+    <p><strong>Value proposition</strong> — independent cost modeling puts the break-even versus buying apps individually at around four standalone Zoho apps; for a 10-person team running CRM, Books, Desk, and Projects, Zoho One runs roughly $370/month against ~$555/month buying those same four apps separately.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">03</span><h2>Financial Snapshot</h2></div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Metric</th><th>Value</th><th>As of</th></tr>
+      <tr><td>Revenue</td><td class="tnum">&#8377;12,000+ crore (~$1.4&ndash;1.5B)</td><td>FY2025 (company-reported)</td></tr>
+      <tr><td>Net profit</td><td class="tnum">&#8377;3,191 crore (~$380M)</td><td>FY2025 (company-reported)</td></tr>
+      <tr><td>Revenue growth</td><td class="tnum">20% YoY</td><td>2025</td></tr>
+      <tr><td>Revenue trajectory</td><td class="tnum">~$2B target</td><td>2026 (press coverage)</td></tr>
+      <tr><td>ARR (third-party est.)</td><td class="tnum">~$1.5B</td><td>2025 (Latka estimate)</td></tr>
+      <tr><td>Customers</td><td class="tnum">1,000,000+ paying orgs</td><td>Mar 2026, +32% YoY</td></tr>
+      <tr><td>Total users</td><td class="tnum">150M+</td><td>Mar 2026</td></tr>
+      <tr><td>External funding raised</td><td class="tnum">$0</td><td>Since founding, 1996</td></tr>
+      <tr><td>Valuation</td><td>No market valuation (private, unfunded)</td><td>&mdash;</td></tr>
+      <tr><td>IPO plans</td><td>None stated; 30-year track record of avoiding one</td><td>&mdash;</td></tr>
+    </table>
+    </div>
+    <p class="note">Zoho does not separate Zoho One's own revenue from the wider Zoho app portfolio in its disclosures; figures above are company-wide.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">04</span><h2>SWOT Analysis</h2></div>
+    <div class="swot">
+      <div class="swot-box pos">
+        <p class="swot-title">Strengths</p>
+        <ul>
+          <li>Extraordinary capital efficiency — profitable and self-funded for 30 years with no outside capital.</li>
+          <li>45+ apps under one login and one bill sharply undercuts the cost of an equivalent best-of-breed SaaS stack.</li>
+          <li>Enormous existing distribution (1M+ customers, 150M+ users) to cross-sell the full bundle into.</li>
+          <li>Flagship apps (CRM, Books) benefit from 15–20 years of iteration and genuine feature depth.</li>
+        </ul>
+      </div>
+      <div class="swot-box neg">
+        <p class="swot-title">Weaknesses</p>
+        <ul>
+          <li>Steep learning curve; deeper automation requires webhook and Deluge-scripting skills most SMBs lack in-house.</li>
+          <li>Uneven app quality and UI polish across the 45+ app catalog — newer modules lag the flagship apps.</li>
+          <li>Customer support responsiveness draws consistent complaints, especially outside business hours.</li>
+          <li>All-Employee plan requires licensing 100% of headcount, inflating cost for firms with many non-software-using staff.</li>
+        </ul>
+      </div>
+      <div class="swot-box pos">
+        <p class="swot-title">Opportunities</p>
+        <ul>
+          <li>Deep upsell runway from 1M+ existing single- or few-app customers into the full Zoho One bundle.</li>
+          <li>Founder Sridhar Vembu's full-time shift to Chief Scientist signals a concentrated AI push across the suite.</li>
+          <li>January 2026 ERP launch extends ambitions further upmarket, beyond core SMB territory.</li>
+          <li>Post-2023 fatigue with fragmented SaaS stacks plays directly to the "one vendor, one bill" pitch.</li>
+        </ul>
+      </div>
+      <div class="swot-box neg">
+        <p class="swot-title">Threats</p>
+        <ul>
+          <li>Microsoft 365/Dynamics and Google Workspace keep adding business-app features from the productivity-suite side.</li>
+          <li>Best-of-breed specialists (HubSpot, Salesforce) continue to out-feature individual Zoho apps for buyers willing to pay more.</li>
+          <li>A January 2025 founder-to-non-founder CEO transition carries normal execution risk during an AI-driven product cycle.</li>
+          <li>A multi-year history of documented security vulnerabilities (2021–2026) is a recurring trust concern for a vendor holding CRM, finance, and HR data together.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">05</span><h2>Competitive Positioning</h2></div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Company</th><th>Segment focus</th><th>Differentiation vs. Zoho One</th></tr>
+      <tr class="zoho-row"><td>Zoho One</td><td>SMB to lower mid-market</td><td>45+ apps, single vendor, lowest total cost of ownership</td></tr>
+      <tr><td>Microsoft 365 + Dynamics 365</td><td>SMB to enterprise</td><td>Best-in-class productivity and document fidelity; CRM/ERP sold separately at meaningfully higher combined cost</td></tr>
+      <tr><td>Google Workspace</td><td>SMB / collaboration-first teams</td><td>Strongest for pure email and collaboration; no native CRM, ERP, or HR — third-party add-ons required</td></tr>
+      <tr><td>HubSpot</td><td>SMB to mid-market, CRM/marketing</td><td>Deeper, more polished CRM and marketing tools; no HR/finance/ops breadth; far higher per-seat cost at scale</td></tr>
+      <tr><td>Odoo</td><td>SMB to mid-market, open-core ERP</td><td>Closest structural analog — one vendor, many apps; stronger in manufacturing/inventory, weaker in CRM/support/no-code than Zoho</td></tr>
+      <tr><td>Salesforce</td><td>Enterprise CRM/platform</td><td>Far deeper CRM and platform capability; not a full-suite competitor outside CRM/marketing, at substantially higher cost</td></tr>
+    </table>
+    </div>
+    <p>Zoho One's pitch is consolidation and price: for organizations willing to accept a steeper learning curve and less individually polished apps, it replaces four, five, or more separate vendor contracts with one. Its closest true rival in structure is Odoo, another single-vendor, many-app suite; its more common real-world competition is a Microsoft or Google productivity subscription paired with two or three specialist SaaS tools that together cost noticeably more.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">06</span><h2>Key Risks &amp; Concerns</h2></div>
+    <div class="risks">
+      <div class="risk">
+        <span class="risk-num">01</span>
+        <div><h3>Quality &amp; support inconsistency</h3><p>Across 45+ apps, flagship modules are mature but many others lag in polish, and support responsiveness draws recurring complaints — a risk to account expansion and renewal as customers push deeper into the bundle.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">02</span>
+        <div><h3>All-employee pricing friction</h3><p>The lower headline price on the annual All-Employee plan requires licensing 100% of headcount, which can make the effective cost higher than expected for organizations with many staff who don't touch the software.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">03</span>
+        <div><h3>Leadership transition risk</h3><p>The January 2025 move from founder-CEO Sridhar Vembu to Shailesh Kumar Davey is framed as a deliberate, internally succeeded handoff, but any founder-to-non-founder CEO change carries normal execution risk, especially during an AI-driven product cycle.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">04</span>
+        <div><h3>Security track record</h3><p>Multiple documented vulnerabilities between 2021 and 2026 are a recurring concern for a vendor consolidating CRM, financial, and HR data for over a million organizations under one login.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">05</span>
+        <div><h3>Competitive squeeze from both directions</h3><p>Microsoft and Google are adding more business-app functionality to their productivity suites from above, while AI-native point solutions threaten to out-innovate individual Zoho apps from below.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">06</span>
+        <div><h3>No external capital or listing</h3><p>Zoho's 30-year bootstrapped run signals financial discipline, but it also means no external governance or public-disclosure standards apply — partners and customers get materially less financial transparency than with a funded or public competitor.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">07</span><h2>Sources</h2></div>
+    <ul class="sources">
+      <li><a href="https://en.wikipedia.org/wiki/Zoho_Corporation">Wikipedia — Zoho Corporation</a></li>
+      <li><a href="https://www.business-standard.com/companies/news/sridhar-vembu-steps-down-as-zoho-ceo-shailesh-kumar-davey-to-succeed-125012701252_1.html">Business Standard — Vembu steps down as CEO</a></li>
+      <li><a href="https://www.businesstoday.in/latest/corporate/story/zoho-founder-sridhar-vembu-steps-down-as-ceo-his-surprising-new-role-revealed-462150-2025-01-27">Business Today — Vembu's new role as Chief Scientist</a></li>
+      <li><a href="https://www.malaymail.com/news/money/mediaoutreach/2026/03/05/zoho-corporation-surpasses-one-million-paying-organisations-as-customers/452138">Malay Mail — Zoho surpasses 1M paying organizations (30th anniversary)</a></li>
+      <li><a href="https://www.thearcweb.com/article/zoho-corp-manage-engine-billion-revenue-sridhar-vembu-shailesh-davey-pXk0yqANA9Jsq8kj">The Arc — Zoho headed toward $2B ARR in 2026</a></li>
+      <li><a href="https://getlatka.com/companies/zoho">Latka — Zoho revenue estimate</a></li>
+      <li><a href="https://aaxonix.com/resources/zoho-one-pricing-explained/">Aaxonix — Zoho One pricing explained (2026)</a></li>
+      <li><a href="https://www.capterra.com/p/166175/Zoho-One/reviews/">Capterra — Zoho One reviews</a></li>
+      <li><a href="https://zmcor.com/blog/posts/zoho-one-vs-microsoft-365-business-2026.html">ZMCor — Zoho One vs. Microsoft 365 Business (2026)</a></li>
+      <li><a href="https://futurumgroup.com/insights/will-zohos-value-generation-approach-drive-more-success-with-enterprises/">Futurum Group — ZohoDay 2026, million-customer milestone</a></li>
+      <li><a href="https://www.businessworld.in/article/zoho-logs-20-revenue-growth-signals-momentum-in-ai-led-enterprise-software-594218">BW Businessworld — Zoho logs 20% revenue growth</a></li>
+      <li><a href="https://krave.substack.com/p/how-zoho-became-a-125-billion-company">Krave — How Zoho became a $12.5B company without outside investors</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Zoho One Tearsheet — for research &amp; screening purposes only</span>
+    <span>Not investment advice</span>
+  </footer>
+
+</div>
+
+</body></html>

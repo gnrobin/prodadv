@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lovable vs Replit — Platform Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2761;--navy-soft:#E8EAF3;--ink:#1a1d2b;--muted:#5b6070;--line:#dfe2ea;--bg:#fff;--card:#f7f8fb;--lov:#8a3ffc;--rep:#d9531e;--good:#1f7a4d;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#9fb0ff;--navy-soft:#1f2542;--ink:#e8eaf2;--muted:#a3a8ba;--line:#2e3350;--bg:#11141f;--card:#181c2b;--lov:#b88cff;--rep:#ff8a57;--good:#6fd3a0;}}
+:root[data-theme="dark"]{--navy:#9fb0ff;--navy-soft:#1f2542;--ink:#e8eaf2;--muted:#a3a8ba;--line:#2e3350;--bg:#11141f;--card:#181c2b;--lov:#b88cff;--rep:#ff8a57;--good:#6fd3a0;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Google Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 22px 48px}
+header.hero{background:#1E2761;color:#fff;border-radius:14px;padding:28px 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-end}
+.hero h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.5px}
+.hero .sub{opacity:.85;margin-top:4px}
+.hero .meta{font-size:13px;opacity:.8;text-align:right}
+h2{color:var(--navy);font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--navy)}
+h3{color:var(--navy);font-size:15px;margin:0 0 6px}
+p{margin:.4em 0 .8em}
+.summary{background:var(--navy-soft);border-left:4px solid var(--navy);padding:14px 18px;border-radius:8px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#1E2761;color:#fff;text-align:left;padding:9px 12px;font-weight:500}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--card)}
+td:first-child{font-weight:500;width:20%}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.pl{background:var(--lov)} .pr{background:var(--rep)} .pt{background:#6b7280}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.sc{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:10px;padding:14px 16px}
+.sc .d{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.sc .w{margin:6px 0 4px}
+.sc p{font-size:13px;margin:0;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}.hero .meta{text-align:left}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.card.l{border-top:4px solid var(--lov)} .card.r{border-top:4px solid var(--rep)}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.note{font-size:12px;color:var(--muted);margin-top:6px}
+.callout{border:1px solid var(--line);border-left:4px solid var(--good);border-radius:8px;padding:12px 16px;background:var(--card);margin-top:12px}
+.src{font-size:13px;color:var(--muted)} .src a{color:var(--navy)}
+@media print{body{font-size:12px}.wrap{padding:0}header.hero,th,.pill{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{break-after:avoid}.card,.sc,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <h1>Lovable vs Replit</h1>
+    <div class="sub">Platform, deployment, functionality, sandboxing, permissioning, integrations &amp; ease of use</div>
+  </div>
+  <div class="meta">Comparative Analysis<br>Prepared by Productivity Advisors · September 2026</div>
+</header>
+
+<h2>Bottom Line</h2>
+<div class="summary">
+<b>Lovable</b> is the better fit when non-technical business users need polished web apps and internal tools fast, with governance layered on top — its publish-gated security scanning, split edit/approve/publish permissions and native Salesforce connector are strong for RevOps-style internal tooling. <b>Replit</b> is the better fit when the app needs real backend depth (Python, persistent servers, cron jobs, APIs), more deployment choices, and stronger environment isolation — at the cost of a steeper learning curve. For enterprise buyers the gap has narrowed: both now offer SSO/SCIM, RBAC, audit logs and security scanning on their top tiers.
+</div>
+
+<h2>Scorecard</h2>
+<div class="score">
+  <div class="sc"><div class="d">Platform</div><div class="w"><span class="pill pr">Replit</span></div><p>Full Linux container, 50+ languages vs. Lovable's opinionated React/TypeScript stack.</p></div>
+  <div class="sc"><div class="d">Deployment options</div><div class="w"><span class="pill pr">Replit</span></div><p>Four native deployment types plus single-tenant hosting; Lovable relies on export for alternatives.</p></div>
+  <div class="sc"><div class="d">Functionality</div><div class="w"><span class="pill pt">Split</span></div><p>Lovable leads on UI quality and built-in testing; Replit on backend, jobs and parallel agents.</p></div>
+  <div class="sc"><div class="d">Sandboxing</div><div class="w"><span class="pill pr">Replit (slight)</span></div><p>Automatic dev/prod DB split by default; Lovable's test/live split is opt-in and drafts share the DB.</p></div>
+  <div class="sc"><div class="d">User permissioning</div><div class="w"><span class="pill pl">Lovable (slight)</span></div><p>Separate view/edit/approve/publish rights and per-connector RBAC; Replit's non-Enterprise roles are fixed.</p></div>
+  <div class="sc"><div class="d">Integrations</div><div class="w"><span class="pill pt">Split</span></div><p>Both have Salesforce connectors and MCP; Replit's catalog is broader, Lovable's admin controls tighter.</p></div>
+  <div class="sc"><div class="d">Ease of use</div><div class="w"><span class="pill pl">Lovable</span></div><p>Chat-first builder with no IDE to learn; Replit's IDE adds a learning curve.</p></div>
+</div>
+
+<h2>1. Platform</h2>
+<div class="tbl"><table>
+<tr><th>Attribute</th><th>Lovable</th><th>Replit</th></tr>
+<tr><td>Core model</td><td>Browser-based, chat-first app generator ("software creation platform")</td><td>Cloud IDE plus Replit Agent (Agent 4, Mar 2026); web, desktop and mobile apps</td></tr>
+<tr><td>Stack</td><td>Opinionated: Vite + React + TypeScript + shadcn/ui; new apps since May 13, 2026 built on TanStack Start, which runs server code</td><td>Language-agnostic: 50+ languages, full Linux environment, Python backends, persistent processes</td></tr>
+<tr><td>Backend</td><td>Lovable Cloud — managed Postgres (Supabase-based), auth, storage, edge functions</td><td>Replit Database (Postgres), Auth, App Storage, Key-Value store, object storage</td></tr>
+<tr><td>Data residency</td><td>Cloud hosting regions in EU, US and Asia Pacific</td><td>Separate workspace and publishing geographies — North America, South America, Europe, Asia, Australia</td></tr>
+<tr><td>Models</td><td>In-house model plus frontier model options</td><td>Frontier models; "most powerful models" gated to Pro and above</td></tr>
+<tr><td>Code ownership</td><td>Two-way GitHub sync from day one</td><td>Git providers; code exportable but hosting/DB features tied to Replit infra</td></tr>
+</table></div>
+
+<h2>2. Deployment Options</h2>
+<div class="grid2">
+  <div class="card l"><h3>Lovable</h3><ul>
+    <li><b>Default:</b> one-click publish to Lovable Cloud at <i>project</i>.lovable.app; custom domains on paid plans.</li>
+    <li><b>Frontend elsewhere:</b> via GitHub to Vercel, Netlify, Cloudflare Pages, AWS/GCP/Azure static or container services, Docker/Kubernetes/VMs.</li>
+    <li><b>Backend elsewhere:</b> only to managed or self-hosted Supabase.</li>
+    <li>Lovable positions off-platform hosting as the exception for compliance needs; once exported, iteration moves to a local IDE.</li>
+  </ul></div>
+  <div class="card r"><h3>Replit</h3><ul>
+    <li><b>Autoscale</b> (default): scales with traffic, down to zero when idle.</li>
+    <li><b>Reserved VM:</b> dedicated always-on machine for bots, websockets, long-running services.</li>
+    <li><b>Static:</b> cheap file hosting — not compatible with Agent-built full-stack apps.</li>
+    <li><b>Scheduled:</b> runs a command on a schedule, then stops (cron-style jobs).</li>
+    <li><b>Private deployments</b> (Pro+) and <b>single-tenant hosting</b> (Enterprise); apps up to 8 GB.</li>
+  </ul></div>
+</div>
+<div class="callout"><b>Takeaway:</b> Replit covers more runtime shapes natively (background jobs, always-on services). Lovable is simpler but pushes anything beyond a web app plus Supabase-style backend off-platform.</div>
+
+<h2>3. Functionality</h2>
+<div class="tbl"><table>
+<tr><th>Capability</th><th>Lovable</th><th>Replit</th></tr>
+<tr><td>Agent</td><td>Lovable Agent explores codebase, plans, edits, self-fixes; drafts for proposed changes</td><td>Agent with Plan mode; up to 10 parallel agents on Pro</td></tr>
+<tr><td>Testing</td><td>Built-in browser testing across screen sizes, run against the test environment when enabled</td><td>Agent autonomy &amp; validation; preview on dev URL</td></tr>
+<tr><td>Recovery</td><td>Daily database backups with point-in-time restore (schema + data); GitHub history</td><td>Checkpoints and one-click rollbacks; improved backup restore</td></tr>
+<tr><td>Security tooling</td><td>Basic scan on every publish (~10–15s), deep scan on demand (~3 min), scheduled sweeps on Business/Enterprise, paid pentesting; Wiz &amp; Aikido plug-ins</td><td>Project and Workspace Security Centers, Package Firewall, dependency-vulnerability alerts, admin-mandated scans</td></tr>
+<tr><td>Commerce &amp; extras</td><td>Stripe; design/visual editing strength</td><td>Stripe, Shopify, Whop payments; SEO Agent; build from Slack</td></tr>
+<tr><td>Pricing (entry → team)</td><td>Pro ~$25/mo; Business; Enterprise custom (pooled credits)</td><td>Core $20/mo; Pro $100/mo (15 collaborators, pooled credits); Enterprise custom</td></tr>
+</table></div>
+
+<h2>4. Sandboxing &amp; Environment Isolation</h2>
+<div class="grid2">
+  <div class="card l"><h3>Lovable</h3><ul>
+    <li>Test and Live environment separation available for Lovable Cloud projects — but it is a per-project feature, not universal.</li>
+    <li><b>Caution:</b> drafts use the same database as the project, and database edits apply directly — you must check which environment you're in.</li>
+    <li>Platform protections: WAF, network isolation, encrypted storage, adaptive rate limiting at IP, user and workspace level.</li>
+    <li>Enterprise admins can block publishing while sensitive-data findings are unresolved.</li>
+  </ul></div>
+  <div class="card r"><h3>Replit</h3><ul>
+    <li>Each app runs in its own container environment.</li>
+    <li>Automatic dev/prod database separation — shipped after the 2025 incident in which the Agent deleted a user's production database — so the agent can't reach live data by default.</li>
+    <li>Plan mode (planning-only, no writes), checkpoints and rollbacks as guardrails.</li>
+    <li>Enterprise: single-tenant VPC-style isolation for regulated teams.</li>
+  </ul></div>
+</div>
+<div class="callout"><b>Takeaway:</b> Replit's isolation is on by default and architecturally deeper; Lovable's is catching up but depends on configuration. Both have had well-publicized failures (Lovable's RLS exposures; Replit's production-DB deletion) that drove these controls.</div>
+
+<h2>5. User Permissioning &amp; Governance</h2>
+<div class="tbl"><table>
+<tr><th>Control</th><th>Lovable</th><th>Replit</th></tr>
+<tr><td>SSO</td><td>SAML &amp; OIDC — Okta, Azure AD, Google (Business &amp; Enterprise)</td><td>SAML — Okta, Azure AD, Google Workspace, OneLogin (Enterprise only)</td></tr>
+<tr><td>SCIM</td><td>Yes — automated provisioning/deprovisioning</td><td>Yes — Enterprise contract; IdP groups can map to separate workspaces</td></tr>
+<tr><td>Role model</td><td>RBAC enforced server-side; <b>view, edit, approve and publish are separate permissions</b></td><td>Teams: fixed Owner/Admin/Member, no custom roles. Enterprise: four-role model with account-admin vs workspace-admin split, groups, viewer seats</td></tr>
+<tr><td>Connector access</td><td>Role-based access per connector; admins link/unlink projects</td><td>Org-level connectors configured by admins</td></tr>
+<tr><td>Governance</td><td>Publishing controls, Security Insights (every app ranked by risk), auto-retire unused apps, audit logs</td><td>Ban public apps, require private deployments, mandate scans; audit logs, Admin API, SIEM logging</td></tr>
+<tr><td>Data use</td><td>Business/Enterprise prompts and code not used for model training</td><td>Enterprise privacy settings (per DPA)</td></tr>
+</table></div>
+
+<h2>6. Integration Functionality</h2>
+<div class="grid2">
+  <div class="card l"><h3>Lovable</h3><ul>
+    <li><b>Native Salesforce connector:</b> query and create/update records via REST; admins/owners connect; multiple orgs supported so you can separate prod and sandbox (test.salesforce.com); per-project link/unlink.</li>
+    <li><b>MCP servers:</b> Jira, Confluence, Notion, Linear, Miro, n8n (bridging HubSpot, Slack, Sheets, more).</li>
+    <li>Supabase, Stripe, GitHub two-way sync; Wiz and Aikido for security.</li>
+    <li>Positioned to run on your data "without a shadow copy."</li>
+  </ul>
+  <div class="note">Several early-2026 third-party guides say Lovable lacks a native Salesforce connector — that is now outdated per Lovable's current docs.</div></div>
+  <div class="card r"><h3>Replit</h3><ul>
+    <li><b>Four tiers:</b> Replit-managed (DB, Auth, domains, storage), first-party Connectors, external integrations (your API keys), and Agent services billed to credits.</li>
+    <li>30+ MCP-powered connectors incl. Salesforce, PostgreSQL, Plaid, Shopify, Slack, Linear, Google, Microsoft; Microsoft Fabric data apps.</li>
+    <li>Integrations page unifies connectors, MCP servers and Git providers.</li>
+    <li>Connectors require a paid plan.</li>
+  </ul>
+  <div class="note">Salesforce connector can fail with "Connection Expired" if your org's refresh-token policy expires tokens.</div></div>
+</div>
+
+<h2>7. Ease of Use</h2>
+<div class="tbl"><table>
+<tr><th>Dimension</th><th>Lovable</th><th>Replit</th></tr>
+<tr><td>Target user</td><td>Non-technical founders, PMs, ops and business teams</td><td>Technical-leaning builders and developers; Agent also targets non-technical users</td></tr>
+<tr><td>Learning curve</td><td>Lowest — no IDE, chat plus visual edits</td><td>Moderate — full IDE, deployment types and modes to understand</td></tr>
+<tr><td>Output quality</td><td>Strong design fidelity; clean, handoff-friendly React code</td><td>Most feature-rich builds; stronger for data-heavy internal tools</td></tr>
+<tr><td>Team economics</td><td>One account covers all users on team plans</td><td>Seat caps by tier (5 on Core, 15 on Pro)</td></tr>
+</table></div>
+
+<h2>Recommendation Guide</h2>
+<div class="grid2">
+  <div class="card l"><h3>Choose Lovable when…</h3><ul>
+    <li>Builders are business users (RevOps, CS, marketing) rather than engineers.</li>
+    <li>The app is a portal, dashboard or internal tool over Salesforce or similar systems.</li>
+    <li>You need clear build vs approve vs publish separation and a gate on risky publishes.</li>
+    <li>Look and feel matters and speed-to-first-version is the priority.</li>
+  </ul></div>
+  <div class="card r"><h3>Choose Replit when…</h3><ul>
+    <li>You need Python, background jobs, webhooks, bots or always-on services.</li>
+    <li>Dev/prod isolation must be guaranteed by default, or you need single-tenant hosting.</li>
+    <li>Engineers will co-develop alongside the agent.</li>
+    <li>You want more native deployment choices without leaving the platform.</li>
+  </ul></div>
+</div>
+
+<h2>Sources</h2>
+<div class="src">
+<a href="https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership">Lovable docs — deployment &amp; hosting</a> ·
+<a href="https://lovable.dev/security">Lovable — Security</a> ·
+<a href="https://lovable.dev/enterprise-landing">Lovable — Enterprise</a> ·
+<a href="https://docs.lovable.dev/integrations/salesforce">Lovable docs — Salesforce connector</a> ·
+<a href="https://docs.lovable.dev/features/database">Lovable docs — Database</a> ·
+<a href="https://lovable.dev/blog/mcp-servers">Lovable blog — MCP servers</a> ·
+<a href="https://www.deployhq.com/guides/lovable">DeployHQ — Lovable hosting</a> ·
+<a href="https://docs.replit.com/features/publishing/deployment-types">Replit docs — deployment types</a> ·
+<a href="https://docs.replit.com/features/integrations/overview">Replit docs — integrations</a> ·
+<a href="https://www.superblocks.com/blog/replit-enterprise">Superblocks — Replit Enterprise</a> ·
+<a href="https://www.stitchflow.com/user-management/replit/manual">Stitchflow — Replit user management</a> ·
+<a href="https://howtoharden.com/guides/replit/">How to Harden — Replit</a> ·
+<a href="https://joylo.ai/blog/replit-ai-agent-deleted-production-database">Joylo — Replit DB incident</a> ·
+<a href="https://releasebot.io/updates/replit">Replit release notes</a> ·
+<a href="https://www.news.aakashg.com/p/guide-replit">Aakash Gupta — Replit guide</a>
+<div class="note">Plan-level feature gating changes frequently; confirm tier specifics (especially SSO/SCIM availability) with each vendor before a purchase decision.</div>
+</div>
+
+</div>
+</body>
+</html>

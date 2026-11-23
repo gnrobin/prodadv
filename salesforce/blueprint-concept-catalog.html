@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Blueprint Concept Catalog</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@400;500&display=swap">
+<style>
+/* Layout: single print column, letter width; four-object overview grid, then one record-type table per object */
+:root{
+  --navy:#1E3A5F; --navy-ink:#14273F; --bg:#FFFFFF; --fg:#1C2430; --muted:#5B6878;
+  --rule:#D5DDE8; --tint:#EEF3F9; --built:#1F6B4A; --built-bg:#E3F2EA; --used:#7A5A12; --used-bg:#F7EED8;
+  --new:#3B4FA0; --new-bg:#E6EAF8; --head-fg:#FFFFFF;
+  --sans:"Google Sans","Product Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"Google Sans Code","SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --navy:#8FB0DA; --navy-ink:#C9DAF0; --bg:#11161D; --fg:#E3E8EF; --muted:#9AA7B8; --rule:#2B3542; --tint:#18212C;
+  --built:#7FD1A8; --built-bg:#173326; --used:#E3C27A; --used-bg:#33290F; --new:#AAB8F0; --new-bg:#1E2545; --head-fg:#0E1520; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --navy:#8FB0DA; --navy-ink:#C9DAF0; --bg:#11161D; --fg:#E3E8EF; --muted:#9AA7B8; --rule:#2B3542; --tint:#18212C;
+  --built:#7FD1A8; --built-bg:#173326; --used:#E3C27A; --used-bg:#33290F; --new:#AAB8F0; --new-bg:#1E2545; --head-fg:#0E1520; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5}
+.page{max-width:1000px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.runhead{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:6px;letter-spacing:.02em}
+h1{font-size:34px;font-weight:700;margin:22px 0 2px;color:var(--navy-ink);text-wrap:balance;letter-spacing:-.01em}
+.sub{font-size:17px;color:var(--navy);margin:0 0 4px;font-weight:500}
+.date{color:var(--muted);font-style:italic;margin:0 0 18px}
+p{margin:0 0 10px;max-width:72ch}
+h2{font-size:19px;color:var(--navy-ink);margin:0;text-wrap:balance}
+.objs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.obj{border:1px solid var(--rule);border-top:3px solid var(--navy);padding:10px 12px;background:var(--tint);min-width:0}
+.obj b{display:block;color:var(--navy-ink);font-size:14px}
+.obj .api{font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-bottom:6px;overflow-wrap:anywhere}
+.obj .cnt{font-size:24px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1}
+.obj .cnt span{font-size:11.5px;font-weight:400;color:var(--muted);margin-left:4px}
+.legend{font-size:12px;color:var(--muted);margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+section.o{margin-top:26px;break-inside:avoid-page}
+.ohead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.ohead .api{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.why{font-size:13px;color:var(--fg);margin:8px 0 0;max-width:none}
+.why b{color:var(--navy-ink)}
+.tw{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:12.8px}
+th{background:var(--navy);color:var(--head-fg);text-align:left;font-weight:500;padding:7px 9px;font-size:12px;letter-spacing:.02em}
+td{border-bottom:1px solid var(--rule);padding:8px 9px;vertical-align:top}
+td.n{font-family:var(--mono);color:var(--muted);width:28px;font-variant-numeric:tabular-nums}
+td.c{width:23%}
+td.c b{color:var(--navy-ink);font-size:13.5px;display:block}
+td.c small{color:var(--muted);font-size:11.5px}
+td.u{width:17%}
+td.s{width:68px}
+.pill{display:inline-block;font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.built{color:var(--built);background:var(--built-bg)} .used{color:var(--used);background:var(--used-bg)} .new{color:var(--new);background:var(--new-bg)}
+.foot{margin-top:28px;border-top:1px solid var(--rule);padding-top:6px;font-size:11px;color:var(--muted);text-align:center}
+@media screen and (max-width:720px){.objs{grid-template-columns:repeat(2,1fr)}}
+@media screen and (max-width:560px){h1{font-size:27px}}
+@media print{@page{size:letter;margin:.55in}.page{padding:0;max-width:none}tr{break-inside:avoid}}
+</style>
+
+<div class="page">
+  <div class="runhead"><span>Blueprint Concept Catalog | Working Draft</span><span>Productivity Advisors</span></div>
+  <h1>Salesforce Blueprint Concept Catalog</h1>
+  <p class="sub">Four custom objects, sixteen record types</p>
+  <p class="date">October 2026</p>
+
+  <p>Every blueprint here is a custom object built for a recurring RevOps problem. Each object carries a shared core of fields (owner, account, status, dates, resolution) and uses record types for the variations, so one tab, one sharing model and one set of reports covers every use case on it. New needs land as a record type on an existing object before anyone proposes a fifth.</p>
+
+  <div class="objs">
+    <div class="obj"><b>Customer Interaction</b><span class="api">Customer_Interaction__c</span><div class="cnt">5<span>record types</span></div></div>
+    <div class="obj"><b>Deal Support</b><span class="api">Deal_Support_Ticket__c</span><div class="cnt">4<span>record types</span></div></div>
+    <div class="obj"><b>Rev Ops Request</b><span class="api">RevOps_Request__c</span><div class="cnt">3<span>record types</span></div></div>
+    <div class="obj"><b>Implementation Project</b><span class="api">Implementation_Project__c</span><div class="cnt">4<span>record types</span></div></div>
+  </div>
+
+  <!-- 1 -->
+  <section class="o">
+    <div class="ohead"><h2>Customer Interaction</h2><span class="api">Customer_Interaction__c · child of Account</span></div>
+    <p class="why"><b>The problem:</b> the customer moments that matter get buried in Activity sprawl, and managers can't see them. <b>The object:</b> one structured record per high-signal interaction, rolled up to the Account and reportable by owner, quarter and type.</p>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Record type</th><th>What it captures</th><th>Primary users</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1.1</td><td class="c"><b>Key Interaction</b></td><td>Meeting notes worth surfacing to leadership, flagged for a weekly emailed report with a direct link to each record.</td><td class="u">AEs, CSMs, Sales Managers</td></tr>
+        <tr><td class="n">1.2</td><td class="c"><b>QBR</b></td><td>Deal coaching on a rep's top deals: Economic Buyer and Champion status, MEDDICC gaps, red flags and the manager's post-coaching forecast confidence.</td><td class="u">Sales Managers, AEs</td></tr>
+        <tr><td class="n">1.3</td><td class="c"><b>Account Plan</b></td><td>A strategic plan for a key account with target and actual revenue, turned into a quarterly KPI Attainment %.</td><td class="u">Account Owners, VP Sales</td></tr>
+        <tr><td class="n">1.4</td><td class="c"><b>Escalation</b><small>includes Save Play</small></td><td>Formal escalations and at-risk plays: severity, owner, trigger, action taken and outcome, so churn interventions are measured rather than recalled.</td><td class="u">CSMs, CS leadership</td></tr>
+        <tr><td class="n">1.5</td><td class="c"><b>Win/Loss Review</b></td><td>Structured post-decision interviews tied to the closed Opportunity: competitor, decision criteria, deciding factor and customer verbatims.</td><td class="u">RevOps, PMM, Sales leadership</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="o">
+    <div class="ohead"><h2>Deal Support</h2><span class="api">Deal_Support_Ticket__c · child of Account, lookup to Opportunity</span></div>
+    <p class="why"><b>The problem:</b> the help a deal needs from Deal Desk, SEs and Legal is requested by email and Slack, invisible to the forecast. <b>The object:</b> one intake tied to the Opportunity, with assignee, needed-by date and resolution on every request.</p>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Record type</th><th>What it captures</th><th>Primary users</th></tr></thead>
+      <tbody>
+        <tr><td class="n">2.1</td><td class="c"><b>Deal Desk Request</b></td><td>Non-standard pricing, discounts and terms worked from request to approved price to Sales Order number.</td><td class="u">AEs, Deal Desk, Finance</td></tr>
+        <tr><td class="n">2.2</td><td class="c"><b>Sales Engineering Request</b><small>pre-sales and post-sales</small></td><td>Demo, POC and technical-validation requests, so SE capacity and its effect on win rate are reportable.</td><td class="u">AEs, SEs, SE Manager</td></tr>
+        <tr><td class="n">2.3</td><td class="c"><b>Legal Request</b></td><td>NDA, MSA redline, DPA and order-form review with document type, version and turnaround.</td><td class="u">AEs, Legal</td></tr>
+        <tr><td class="n">2.4</td><td class="c"><b>RFP</b></td><td>RFP intake with due dates, a written go/no-go decision, SME assignments and outcome, so RFP win rate is a number.</td><td class="u">AEs, SEs, Proposal team</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="o">
+    <div class="ohead"><h2>Rev Ops Request</h2><span class="api">RevOps_Request__c · optional lookups to Account and Opportunity</span></div>
+    <p class="why"><b>The problem:</b> Ops work arrives by DM, owner and comp changes happen without an audit trail, and nobody can show the team's load. <b>The object:</b> a typed internal queue where every request has an approver, a defined output and a measurable turnaround.</p>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Record type</th><th>What it captures</th><th>Primary users</th></tr></thead>
+      <tbody>
+        <tr><td class="n">3.1</td><td class="c"><b>System Change Request</b><small>includes report, dashboard and data requests</small></td><td>New fields, picklist values, automation, integrations and reporting asks, with change type, business reason, approval and release date. Lightweight change control for the org.</td><td class="u">All GTM, RevOps / Admins</td></tr>
+        <tr><td class="n">3.2</td><td class="c"><b>Territory &amp; Account Change</b></td><td>Ownership transfers, territory moves and named-account changes, each with reason, approver and effective date before any owner field changes.</td><td class="u">AEs, Sales Managers, RevOps</td></tr>
+        <tr><td class="n">3.3</td><td class="c"><b>Comp &amp; Crediting Request</b><small>disputes · splits · quota relief · partner payout</small></td><td>Tied to the Opportunity and pay period, with amount in question, root cause and dollars adjusted. Payee Type covers reps and partners.</td><td class="u">Reps, Partners, Comp / RevOps, Finance</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="o">
+    <div class="ohead"><h2>Implementation Project</h2><span class="api">Implementation_Project__c · child of Account, lookup to Opportunity</span></div>
+    <p class="why"><b>The problem:</b> go-lives slip quietly in spreadsheets and nobody sees it until the post-mortem. <b>The object:</b> one project per customer or partner rollout, with health, target go-live, an overdue flag and measured slippage, linked to the won deal.</p>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Record type</th><th>What it captures</th><th>Primary users</th></tr></thead>
+      <tbody>
+        <tr><td class="n">4.1</td><td class="c"><b>Customer Onboarding</b></td><td>Kickoff, configuration, data, training and go-live for a new customer. A project can't be marked live until its prerequisites are met.</td><td class="u">Implementation, CS</td></tr>
+        <tr><td class="n">4.2</td><td class="c"><b>Partner Onboarding</b></td><td>Agreement, integration and enablement for a new partner. A partner can't be marked live until the agreement is signed.</td><td class="u">Channel, Implementation</td></tr>
+        <tr><td class="n">4.3</td><td class="c"><b>Pilot / POC</b></td><td>A time-boxed evaluation with success criteria, start and end dates and a convert or no-convert decision, so pilot-to-paid conversion is reportable.</td><td class="u">AEs, SEs, CS</td></tr>
+        <tr><td class="n">4.4</td><td class="c"><b>Migration</b><small>re-platform off a legacy product, version or plan</small></td><td>Moving a customer to the current product or plan, with cutover date and status, so leadership can see how many remain and which are stuck.</td><td class="u">CS, Implementation, Product</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <div class="foot">Blueprint Concept Catalog | Productivity Advisors | October 2026</div>
+</div>
+
+</body></html>

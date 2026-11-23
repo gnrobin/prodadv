@@ -1,0 +1,242 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Go Nimbly Tearsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono&display=swap">
+<style>
+:root{
+  --navy:#1E2761; --navy-2:#2E3A85; --ink:#1B1F33; --muted:#5A6078; --line:#DCDFEA;
+  --bg:#FFFFFF; --panel:#F4F5FA; --panel-2:#E9EBF5; --accent:#C8A24A;
+  --good:#1F7A4D; --warn:#A86A00; --bad:#B23A3A; --good-bg:#E6F3EC; --warn-bg:#FBF1DE; --bad-bg:#F8E6E6;
+  --head-ink:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --navy:#8EA0F0; --navy-2:#AEBBF5; --ink:#E6E8F2; --muted:#A3A8BF; --line:#2F3552;
+    --bg:#11142A; --panel:#181C38; --panel-2:#20254A; --accent:#D9B865;
+    --good:#6BCB97; --warn:#E6B75A; --bad:#EE8A8A; --good-bg:#15302A; --warn-bg:#352A12; --bad-bg:#3A1C22;
+    --head-ink:#11142A;
+  }
+}
+:root[data-theme="dark"]{
+  --navy:#8EA0F0; --navy-2:#AEBBF5; --ink:#E6E8F2; --muted:#A3A8BF; --line:#2F3552;
+  --bg:#11142A; --panel:#181C38; --panel-2:#20254A; --accent:#D9B865;
+  --good:#6BCB97; --warn:#E6B75A; --bad:#EE8A8A; --good-bg:#15302A; --warn-bg:#352A12; --bad-bg:#3A1C22;
+  --head-ink:#11142A;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 "Google Sans","Product Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:0 48px}
+.wrap{max-width:1000px;margin:0 auto}
+header.mast{background:var(--navy);color:var(--head-ink);margin:0 -16px;padding:36px 16px 28px}
+header.mast .in{max-width:1000px;margin:0 auto;display:grid;gap:14px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+.tag{font-size:17px;opacity:.9;max-width:62ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;border:1px solid currentColor;border-radius:999px;padding:3px 10px;opacity:.9}
+h2{font-size:21px;color:var(--navy);margin:40px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--navy);text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px;color:var(--ink)}
+p{margin:0 0 12px;max-width:75ch}
+.summary{background:var(--panel);border-left:4px solid var(--accent);padding:16px 18px;margin-top:24px}
+.summary p{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);padding:14px 16px}
+.kpi .v{font-size:24px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+.tbl{overflow-x:auto;margin:8px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{background:var(--navy);color:var(--head-ink);text-align:left;padding:9px 12px;font-weight:500;white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--panel)}
+td.k{font-weight:500;color:var(--muted);width:30%}
+.note{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.box{background:var(--panel);padding:16px 18px}
+.box ul{margin:6px 0 0;padding-left:18px}
+.box li{margin-bottom:6px}
+.swot .box h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.swot .s h3{color:var(--good)} .swot .w h3{color:var(--bad)} .swot .o h3{color:var(--navy)} .swot .t h3{color:var(--warn)}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.hi{background:var(--bad-bg);color:var(--bad)} .md{background:var(--warn-bg);color:var(--warn)} .lo{background:var(--good-bg);color:var(--good)}
+.comp{border:1px solid var(--line);padding:18px;display:grid;gap:10px}
+.comp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.comp-h h3{font-size:18px;color:var(--navy);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:500}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:14.5px}
+.vs div{background:var(--panel);padding:10px 12px}
+.vs .lab{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.stack{display:grid;gap:14px}
+ol.risks{padding-left:20px;margin:0} ol.risks li{margin-bottom:10px}
+.src{font-size:13px;columns:2 320px;column-gap:28px;padding-left:18px}
+.src li{margin-bottom:5px;break-inside:avoid}
+a{color:var(--navy-2)} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foot{margin-top:32px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media print{header.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}.comp,.box,.kpi{break-inside:avoid}}
+</style>
+
+<header class="mast"><div class="in">
+  <div class="eyebrow">Company Tearsheet · Private · Updated September 18, 2026</div>
+  <h1>Go Nimbly</h1>
+  <p class="tag">"The OG RevOps agency": a fractional RevOps and AI-enabled GTM systems firm serving mid-market and enterprise B2B SaaS.</p>
+  <div class="chips"><span class="chip">Services / consulting</span><span class="chip">Bootstrapped</span><span class="chip">Salesforce + HubSpot</span><span class="chip">Gong &amp; Clay partner</span><span class="chip">gonimbly.com</span></div>
+</div></header>
+
+<main class="wrap">
+
+<div class="summary"><p><strong>Executive summary.</strong> Go Nimbly is one of the longest-running pure-play RevOps consultancies (founded around 2013–14). It sells embedded, fractional RevOps teams (architects, admins, analysts) to $50M+ ARR SaaS companies such as Twilio, Zendesk, Rippling and Intercom. It is bootstrapped and profitable, keeps costs down with a Latin America delivery bench, and is repositioning from CRM plumbing to "AI-enabled GTM," using Gong and Clay partnerships as distribution. Its main pressure is a crowded middle. AI-native boutiques (LeanScale, Domestique) are undercutting it on price and speed, and Salesforce SIs and roll-ups (Lane Four, Walker Sands/RevPartners) are adding scale around it.</p></div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">~80–100</div><div class="l">Operators &amp; technologists (2025–26)</div></div>
+  <div class="kpi"><div class="v">~$10M</div><div class="l">Est. revenue, 2024 (third-party, low confidence)</div></div>
+  <div class="kpi"><div class="v">600+</div><div class="l">Gong implementations over ~2 yrs</div></div>
+  <div class="kpi"><div class="v">$0</div><div class="l">Outside capital raised</div></div>
+</div>
+
+<h2>Company overview</h2>
+<div class="tbl"><table><tbody>
+<tr><td class="k">Founded</td><td>2013 (Crunchbase / CB Insights); the founder describes it as ~2014</td></tr>
+<tr><td class="k">Headquarters</td><td>San Francisco, CA; distributed team with significant Latin America hiring</td></tr>
+<tr><td class="k">CEO / Founder</td><td>Jen Igartua (ex-Bluewolf, the Salesforce SI later bought by IBM)</td></tr>
+<tr><td class="k">Headcount</td><td>~80 (Clay partner listing), ~100 (Dec 2025 podcast); older estimates of 36–60 look stale. ~90% FTE, not contractors</td></tr>
+<tr><td class="k">Ownership / funding</td><td>Bootstrapped; no institutional rounds on record</td></tr>
+<tr><td class="k">Target customer</td><td>Mid-market to enterprise and post-IPO B2B SaaS (often $50M+ ARR); also fintech and healthcare</td></tr>
+<tr><td class="k">Reference clients</td><td>Twilio, Zendesk, Rippling, Intercom, Plaid, Gong, Snowflake, Confluent, Modern Treasury, Superhuman, Watershed, Coursera, Braze, Vanta</td></tr>
+<tr><td class="k">Partner status</td><td>Clay Elite Studio partner; Gong Collective partner; Salesforce and HubSpot delivery</td></tr>
+</tbody></table></div>
+
+<h2>Products &amp; services</h2>
+<div class="grid2">
+  <div class="box"><h3>Fractional RevOps team</h3><p class="note" style="margin:0">A flexible subscription for architect, specialist, analyst and admin capacity. It can run from ~10 hrs/week up to a full project team. Go Nimbly customizes each engagement and does not sell packaged offerings.</p></div>
+  <div class="box"><h3>GTM systems build</h3><p class="note" style="margin:0">Account hierarchy and CRM data, enrichment and lead scoring, lead-to-opportunity routing, PLG automation, funnel analytics, and quote-to-cash.</p></div>
+  <div class="box"><h3>AI-enabled GTM architecture</h3><p class="note" style="margin:0">Moving clients "from random acts of AI" to an orchestrated stack. Covers GTM copilots, signal and intent plays, AI outbound, and inbound enrichment (Clay).</p></div>
+  <div class="box"><h3>Partner practices</h3><p class="note" style="margin:0">A dedicated Gong implementation and optimization practice, plus Clay builds. These work as a lead-gen channel into larger RevOps retainers.</p></div>
+</div>
+<p class="note" style="margin-top:10px">Method: "Phase 0" planning (8–12 weeks) → gap assessment → roadmap → execution. Brand/community: RevFest (a 2027 edition is announced) and an active blog (headless CRM, Gong AI credit model, Salesforce MFA).</p>
+
+<h2>Financial snapshot</h2>
+<div class="tbl"><table><thead><tr><th>Metric</th><th>Value</th><th>Source / confidence</th></tr></thead><tbody>
+<tr><td>Revenue</td><td>~$10M (2024), up from ~$1M (2018)</td><td>GetLatka estimate. Low confidence: ~80–100 staff at typical consulting yields implies $15–25M is also plausible</td></tr>
+<tr><td>Profitability</td><td>Profitable; manages to EBITDA and margin</td><td>CEO interview (Dock, 2024)</td></tr>
+<tr><td>Deal size</td><td>$5K+/mo floor (3-mo min) on Clay work; core retainers ~$20K/mo to six figures</td><td>Clay directory; GTM Engineer podcast (Dec 2025)</td></tr>
+<tr><td>Pricing model</td><td>Custom, role- and hours-based; no public rate card</td><td>Third-party comparison (AriseGTM)</td></tr>
+<tr><td>Funding / valuation</td><td>None raised; no valuation disclosed</td><td>Crunchbase, PitchBook listings</td></tr>
+</tbody></table></div>
+
+<h2>SWOT</h2>
+<div class="grid2 swot">
+  <div class="box s"><h3>Strengths</h3><ul>
+    <li>Category brand: early mover on "RevOps agency" with a marquee SaaS logo wall</li>
+    <li>Platform-agnostic depth across Salesforce and HubSpot, plus Gong and Clay specialization</li>
+    <li>Bootstrapped and profitable; LatAm bench supports margins</li>
+    <li>Partner channels (600+ Gong implementations) create steady top-of-funnel</li></ul></div>
+  <div class="box w"><h3>Weaknesses</h3><ul>
+    <li>Execution-first; seen as lighter on GTM strategy and positioning</li>
+    <li>Pricing is opaque and there are no outcome guarantees</li>
+    <li>Thin customer-success stack coverage; delivery pace varies by scope (reviewer feedback)</li>
+    <li>Heavy concentration in SaaS, a sector under budget pressure</li></ul></div>
+  <div class="box o"><h3>Opportunities</h3><ul>
+    <li>AI-agent and MCP orchestration on top of CRM ("headless CRM" era)</li>
+    <li>Agentforce / Data Cloud and HubSpot Breeze implementations</li>
+    <li>Productized AI GTM offers with fixed-fee packaging</li>
+    <li>Expanding into fintech and healthcare; RevFest as a demand engine</li></ul></div>
+  <div class="box t"><h3>Threats</h3><ul>
+    <li>AI compresses billable admin/build hours, so the hours-based model is exposed</li>
+    <li>AI-native boutiques win on speed and price (LeanScale, Domestique)</li>
+    <li>Roll-ups bundle RevOps with agency services (Walker Sands + RevPartners, June 2026)</li>
+    <li>Clients insourcing "GTM engineer" roles; Gong/Clay own partner programs shift terms</li></ul></div>
+</div>
+
+<h2>Competitive landscape: top 5 in the niche</h2>
+<p>Niche defined as <em>outsourced, execution-heavy RevOps for venture-backed / mid-market B2B SaaS</em>. That rules out pure strategy firms (Winning by Design) and generalist Salesforce SIs, which are noted below as adjacent.</p>
+
+<div class="tbl"><table><thead><tr><th>Firm</th><th>HQ · Founded</th><th>Size</th><th>Platform lean</th><th>Sweet spot</th><th>Threat</th></tr></thead><tbody>
+<tr><td><strong>Go Nimbly</strong></td><td>SF · 2013</td><td>~80–100</td><td>SFDC + HubSpot, Gong, Clay</td><td>$50M+ ARR SaaS, post-IPO</td><td>—</td></tr>
+<tr><td>LeanScale</td><td>SF · n/a</td><td>10–50</td><td>HubSpot + SFDC, Clay, MCP</td><td>VC-backed growth stage</td><td><span class="pill hi">High</span></td></tr>
+<tr><td>Domestique</td><td>Denver · n/a</td><td>60+</td><td>SFDC + HubSpot</td><td>Growth-stage B2B SaaS</td><td><span class="pill hi">High</span></td></tr>
+<tr><td>Lane Four</td><td>Toronto · 2013</td><td>65+</td><td>SFDC-first, HubSpot, Agentforce</td><td>High-growth startups ($5B+ client capital raised)</td><td><span class="pill hi">High</span></td></tr>
+<tr><td>RevPartners</td><td>US · n/a</td><td>250+ combined w/ Walker Sands</td><td>HubSpot + Clay (Elite)</td><td>HubSpot-run SaaS</td><td><span class="pill md">Medium ↑</span></td></tr>
+<tr><td>Skaled</td><td>Austin · 2013</td><td>~28</td><td>Tool-agnostic</td><td>Sales-led / outbound B2B</td><td><span class="pill md">Medium</span></td></tr>
+</tbody></table></div>
+
+<div class="stack" style="margin-top:16px">
+
+<div class="comp">
+  <div class="comp-h"><h3>1 · LeanScale</h3><span class="pill hi">High threat</span></div>
+  <div class="facts"><span><b>Founder:</b> Anthony Enrico (3× VP RevOps at VC-backed B2B)</span><span><b>Rate:</b> ~$150–250/hr</span><span><b>Pitch:</b> "AI-native GTM Ops team"</span></div>
+  <p style="margin:0">The closest like-for-like model: an embedded, stable ops team rather than rotating consultants. Its marketing leads with Claude/MCP connections and a "GTM Brain" knowledge base.</p>
+  <div class="vs"><div><span class="lab">Where it beats Go Nimbly</span>Operator-founder story, cheaper entry point, sharper AI-native messaging for Series A–C buyers.</div><div><span class="lab">Where Go Nimbly wins</span>Enterprise logos, bigger bench and redundancy, deeper Gong/Clay credentials, complex Salesforce orgs.</div></div>
+</div>
+
+<div class="comp">
+  <div class="comp-h"><h3>2 · Domestique</h3><span class="pill hi">High threat</span></div>
+  <div class="facts"><span><b>Co-founders:</b> Alex Biale, Rhys Williams</span><span><b>Team:</b> 60+ "peloton"</span><span><b>Clients:</b> Gainsight, Pax8</span></div>
+  <p style="margin:0">Pitches "AI-augmented operators" and MCP deployments across Salesforce and HubSpot. First Page Sage ranked it #1 among 2026 fractional RevOps agencies, one place above Go Nimbly.</p>
+  <div class="vs"><div><span class="lab">Where it beats Go Nimbly</span>Momentum and an AI-forward story; full-funnel implementation including CS tooling (a noted Go Nimbly gap).</div><div><span class="lab">Where Go Nimbly wins</span>Longer track record, bigger-name enterprise references, established partner channels.</div></div>
+</div>
+
+<div class="comp">
+  <div class="comp-h"><h3>3 · Lane Four</h3><span class="pill hi">High threat</span></div>
+  <div class="facts"><span><b>CEO:</b> Andrew Sinclair</span><span><b>Team:</b> 65+ Salesforce &amp; RevOps experts</span><span><b>Moves:</b> VSS partnership (2024); acquired NuAge Experts (US expansion)</span></div>
+  <p style="margin:0">A Salesforce-native RevOps shop that is expanding into "full revenue architecture" with outside capital and acquisitions. It offers Agentforce services, so it competes directly for Salesforce-heavy SaaS work.</p>
+  <div class="vs"><div><span class="lab">Where it beats Go Nimbly</span>Salesforce partner-ecosystem depth, Agentforce positioning, capital to buy capacity.</div><div><span class="lab">Where Go Nimbly wins</span>US enterprise brand, HubSpot parity, Gong/Clay specialization, community (RevFest).</div></div>
+</div>
+
+<div class="comp">
+  <div class="comp-h"><h3>4 · RevPartners (a Walker Sands company)</h3><span class="pill md">Medium, rising</span></div>
+  <div class="facts"><span><b>CEO:</b> Brendan Tolleson</span><span><b>Acquired:</b> June 10, 2026 by Walker Sands</span><span><b>Clients:</b> Eventbrite, Zoom, GardaWorld</span></div>
+  <p style="margin:0">A HubSpot and Clay Elite partner with a "Revenue Performance Model." The Walker Sands deal bundles RevOps with brand, creative and media, a combined offer Go Nimbly can't match.</p>
+  <div class="vs"><div><span class="lab">Where it beats Go Nimbly</span>HubSpot-first accounts; bundled marketing plus ops budgets; scale after the acquisition.</div><div><span class="lab">Where Go Nimbly wins</span>Salesforce and enterprise complexity; independence and focus.</div></div>
+</div>
+
+<div class="comp">
+  <div class="comp-h"><h3>5 · Skaled</h3><span class="pill md">Medium threat</span></div>
+  <div class="facts"><span><b>Founder:</b> Jake Dunlap</span><span><b>Est. rev:</b> ~$12.7M (2024, Latka)</span><span><b>Clients:</b> Canva, Grammarly</span></div>
+  <p style="margin:0">A sales-consulting-led firm that bundles RevOps, outbound analytics and an "AI GTM System." It wins the CRO conversation before a systems firm is brought in.</p>
+  <div class="vs"><div><span class="lab">Where it beats Go Nimbly</span>Strategy and sales-process credibility, founder thought-leadership, modular offers.</div><div><span class="lab">Where Go Nimbly wins</span>Technical systems depth and a larger delivery bench.</div></div>
+</div>
+</div>
+
+<p class="note" style="margin-top:14px"><strong>Adjacent:</strong> Winning by Design (revenue architecture and training; ~$52M est. revenue, $15–40K/mo retainers) competes for the strategy budget, and fractional talent networks (SalesOps.io, Iceberg RevOps) compete on price for admin-level work.</p>
+
+<h3 style="margin-top:22px">Positioning read</h3>
+<p>Go Nimbly holds the "scaled, enterprise-credible, platform-agnostic" spot. Pressure is coming from both sides. Smaller AI-native boutiques are resetting price and speed expectations for growth-stage buyers. Capital-backed consolidators (Lane Four, Walker Sands) are adding breadth. Its defensible edges are its partner channels (Gong, Clay), its reference customers, and its community brand. The strategic question is whether it can productize AI-GTM outcomes before hours-based billing erodes.</p>
+
+<h2>Key risks &amp; concerns</h2>
+<ol class="risks">
+  <li><strong>Business model: AI deflation of billable hours.</strong> Admin, reporting and routing work is the fastest to automate, and revenue tied to role-hours shrinks as clients expect more output per hour.</li>
+  <li><strong>Customer concentration in SaaS.</strong> Tech budget cuts and RevOps headcount freezes hit retainers directly. Diversifying into fintech and healthcare is still early.</li>
+  <li><strong>Partner dependency.</strong> A meaningful share of pipeline likely flows through Gong and Clay programs, and changes to partner tiers, pricing (e.g., Gong AI credits) or in-house services would hit demand.</li>
+  <li><strong>Talent and delivery.</strong> Retaining senior architects against in-house "GTM engineer" roles, and reviewer notes about uneven delivery pace.</li>
+  <li><strong>Competitive consolidation.</strong> PE-backed roll-ups can outspend a bootstrapped firm on sales, AI tooling and M&amp;A, which may also make Go Nimbly an acquisition target.</li>
+  <li><strong>Data quality.</strong> Headcount and revenue figures come from third parties and conflict (36 → 100 staff). Treat financials as directional.</li>
+</ol>
+
+
+<h2>Sources</h2>
+<ol class="src">
+  <li><a href="https://www.gonimbly.com/">Go Nimbly: company site</a></li>
+  <li><a href="https://www.gonimbly.com/blog">Go Nimbly: blog (2026 posts)</a></li>
+  <li><a href="https://www.clay.com/experts/partner/go-nimbly">Clay: Go Nimbly partner listing</a></li>
+  <li><a href="https://collective.gong.io/partners/go-nimbly">Gong Collective: Go Nimbly</a></li>
+  <li><a href="https://thegtmengineer.substack.com/p/world-class-revops-ownership-execution">The GTM Engineer: Jen Igartua interview (Dec 2025)</a></li>
+  <li><a href="https://www.dock.us/grow-and-tell/ep-30-jen-igartua">Dock Grow &amp; Tell: Building Go Nimbly</a></li>
+  <li><a href="https://getlatka.com/companies/go-nimbly">GetLatka: Go Nimbly estimates</a></li>
+  <li><a href="https://www.cbinsights.com/company/leanscale/alternatives-competitors">CB Insights: LeanScale competitors</a></li>
+  <li><a href="https://arisegtm.com/blog/arisegtm-vs-go-nimbly-which-fractional-revops-partner-is-for-you">AriseGTM: vs Go Nimbly</a></li>
+  <li><a href="https://firstpagesage.com/business/the-best-fractional-revops-agencies/">First Page Sage: Best fractional RevOps agencies 2026</a></li>
+  <li><a href="https://www.tripledart.com/blog/best-revops-agencies">TripleDart: Best RevOps agencies 2026</a></li>
+  <li><a href="https://artemisgtm.ai/guides/best-revops-consultancies/">Artemis GTM: Best RevOps consultancies</a></li>
+  <li><a href="https://www.leanscale.team/about-us">LeanScale: About</a></li>
+  <li><a href="https://www.salesforge.ai/directory/agencies/leanscale">Salesforge: LeanScale profile</a></li>
+  <li><a href="https://www.domestique.info/about">Domestique: About</a></li>
+  <li><a href="https://lanefour.com/our-company/">Lane Four: Our company</a></li>
+  <li><a href="https://lanefour.com/news/lane-four-acquires-nuage-experts-llc-expanding-u-s-presence-and-salesforce-expertise/">Lane Four acquires NuAge Experts</a></li>
+  <li><a href="https://www.walkersands.com/about/blog/walker-sands-acquires-revpartners/">Walker Sands acquires RevPartners (Jun 2026)</a></li>
+  <li><a href="https://getlatka.com/companies/skaled-consulting">GetLatka: Skaled estimates</a></li>
+  <li><a href="https://getlatka.com/companies/winning-by-design">GetLatka: Winning by Design</a></li>
+</ol>
+
+<div class="foot">Prepared by Productivity Advisors · Public-source research as of September 18, 2026 · Private-company figures are third-party estimates and not verified.</div>
+</main>
+
+</body></html>

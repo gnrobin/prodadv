@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrata Tearsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1E2761; --navy-2:#2B3990; --ink:#1B1F2A; --muted:#5A6272;
+    --line:#DDE1EA; --tint:#F4F6FB; --accent:#C8963E; --paper:#FFFFFF; --bg:#ECEFF5;
+    --pos:#1F7A4D; --neg:#A63A2B;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Google Sans',Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55}
+  .sheet{max-width:960px;margin:28px auto;background:var(--paper);box-shadow:0 2px 14px rgba(30,39,97,.10)}
+  header{background:var(--navy);color:#fff;padding:30px 44px 26px}
+  .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#C9CFEA;font-weight:500}
+  h1{margin:6px 0 4px;font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+  .sub{color:#DDE2F5;font-size:15px;max-width:68ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:12.5px;color:#C9CFEA}
+  .meta b{color:#fff;font-weight:500}
+  .rule{height:4px;background:var(--accent)}
+  main{padding:8px 44px 36px}
+  section{margin-top:28px}
+  h2{font-size:17px;color:var(--navy);margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--navy);
+    font-weight:700;letter-spacing:.01em}
+  h3{font-size:13.5px;color:var(--navy);margin:0 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  p{margin:0 0 10px}
+  .lede{font-size:16px;line-height:1.6}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .kpi{background:var(--tint);border-left:4px solid var(--navy);padding:12px 14px}
+  .kpi .v{font-size:24px;font-weight:700;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:4px}
+  .tablewrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px;font-weight:500;font-size:12.5px;letter-spacing:.03em}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even) td{background:var(--tint)}
+  td.k{font-weight:500;color:var(--navy);white-space:nowrap;width:26%}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{border:1px solid var(--line);border-top:3px solid var(--navy);padding:13px 15px}
+  .card ul,.swot ul,.risks{margin:0;padding-left:18px}
+  .card li,.swot li{margin-bottom:5px}
+  .swot{border:1px solid var(--line);padding:13px 15px}
+  .swot.s{border-top:3px solid var(--pos)} .swot.w{border-top:3px solid var(--neg)}
+  .swot.o{border-top:3px solid var(--navy-2)} .swot.t{border-top:3px solid var(--accent)}
+  .risks li{margin-bottom:9px}
+  .risks b{color:var(--navy)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .flag{background:#FFF8EA;border-left:4px solid var(--accent);padding:10px 14px;font-size:13.5px;margin-top:12px}
+  .timeline{display:grid;grid-template-columns:88px 1fr;gap:0 14px;font-size:14px}
+  .timeline div{padding:7px 0;border-bottom:1px solid var(--line)}
+  .timeline .d{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+  ol.src{font-size:12.5px;color:var(--muted);padding-left:20px;margin:0;columns:2;column-gap:28px}
+  ol.src li{margin-bottom:5px;break-inside:avoid}
+  a{color:var(--navy-2)}
+  footer{padding:14px 44px 22px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:720px){
+    header{padding:24px 20px} main{padding:4px 20px 28px} footer{padding:14px 20px 20px}
+    .kpis{grid-template-columns:repeat(2,1fr)} .grid2,.grid3{grid-template-columns:1fr}
+    h1{font-size:27px} ol.src{columns:1} td.k{white-space:normal}
+  }
+  @page{size:letter;margin:.5in}
+  @media print{
+    body{background:#fff;font-size:11.5pt}
+    .sheet{box-shadow:none;margin:0;max-width:none}
+    header,th,.kpi,.rule,tbody tr:nth-child(even) td,.flag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section,.card,.swot,tr,.kpi{break-inside:avoid}
+    h2{break-after:avoid}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+<header>
+  <div class="eyebrow">Company Tearsheet &middot; Vertical SaaS / PropTech</div>
+  <h1>Entrata, Inc.</h1>
+  <div class="sub">Multifamily property management operating system. Sponsor-controlled, GAAP-profitable, and on file for a NYSE IPO under the ticker ENT.</div>
+  <div class="meta">
+    <span><b>HQ</b> Lehi, Utah</span>
+    <span><b>Founded</b> 2003</span>
+    <span><b>CEO</b> Adam Edmunds</span>
+    <span><b>Status</b> Private; S-1 on file (not yet priced)</span>
+    <span><b>Prepared</b> November 16, 2026</span>
+  </div>
+</header>
+<div class="rule"></div>
+<main>
+
+<section>
+  <h2>Executive Summary</h2>
+  <p class="lede">Entrata sells a single-login operating system (ERP, CRM, payments and property operations) to large U.S. apartment owners and operators, covering about 2.5 million units, roughly 10% of the U.S. multifamily market. It grew revenue 24% to $509M in 2025 with GAAP net income of $51M, and held that pace through the first half of 2026 while operating margin expanded to 25%.</p>
+  <p>The company filed its S-1 in May 2026 and its second amendment on September 1, 2026; no price range or listing date had been set in the sources reviewed. The central debate is valuation: Blackstone's May 2025 mark was $4.3B, while public comps imply closer to $2.7–3.3B, and the AI story (100+ embedded agents, an OpenAI collaboration, the new Entrata Pro tier) has not yet shown up as accelerating growth.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v">$509M</div><div class="l">FY2025 revenue (+24% YoY)</div></div>
+    <div class="kpi"><div class="v">$295M</div><div class="l">H1 2026 revenue (+23% YoY)</div></div>
+    <div class="kpi"><div class="v">117%</div><div class="l">Net revenue retention (2024, 2025)</div></div>
+    <div class="kpi"><div class="v">~2.5M</div><div class="l">Units on platform (~10% U.S. share)</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Company Overview</h2>
+  <div class="tablewrap">
+  <table>
+    <tbody>
+      <tr><td class="k">Founded</td><td>July 2003 as Property Solutions International by Dave Bateman; renamed Entrata in 2015</td></tr>
+      <tr><td class="k">Headquarters</td><td>4205 Chapel Ridge Road, Lehi, Utah; engineering presence in Pune, India</td></tr>
+      <tr><td class="k">Employees</td><td>2,198 as of March 31, 2026 (S-1). One S-1 analysis cites ~3,150 FTEs; third-party trackers range from ~1,900 to ~2,800.</td></tr>
+      <tr><td class="k">Ownership</td><td>Controlled by Silver Lake (acquired the founder's majority stake in March 2022). Other holders include Blackstone and Dragoneer. Three share classes; expected to be a "controlled company" post-IPO.</td></tr>
+      <tr><td class="k">Capital raised</td><td>~$707M: $507M led by Silver Lake (July 2021) and $200M from Blackstone (May 2025). Bootstrapped for its first 18 years.</td></tr>
+      <tr><td class="k">Last valuation</td><td>$4.3B (Blackstone round, May 2025)</td></tr>
+      <tr><td class="k">IPO status</td><td>Confidential filing Dec 17, 2025; public S-1 May 28, 2026; S-1/A No. 2 Sept 1, 2026. NYSE: ENT. Lead underwriters Goldman Sachs, J.P. Morgan, Barclays. Estimated raise ~$500M.</td></tr>
+      <tr><td class="k">Customers</td><td>233 customers above $500K ARR (84% of ARR); 4 of the NMHC top-10 operators</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3>Leadership</h3>
+      <ul>
+        <li><b>Adam Edmunds</b>, CEO &amp; Director (since 2021; former President of Podium, founder of Allegiance)</li>
+        <li><b>Chase Harrington</b>, President, CRO &amp; Director</li>
+        <li><b>Mark Hansen</b>, CFO</li>
+        <li><b>Catherine Wong</b>, COO &amp; Chief Product Officer</li>
+        <li><b>Jason Taylor</b>, CTO &amp; CISO</li>
+        <li><b>Nico Dato</b>, CMO</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Board (selected)</h3>
+      <ul>
+        <li>Kyle Paster (Silver Lake)</li>
+        <li>William Koefoed</li>
+        <li>John Rudella</li>
+        <li>Adena Hefets (joined June 2026)</li>
+      </ul>
+      <p class="note">Founder Dave Bateman stepped down as chairman in early 2022 following a public controversy and no longer controls the company.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Products &amp; Services</h2>
+  <p>Entrata positions itself as one platform replacing roughly seven point systems per customer. Pricing is a per-unit subscription plus transaction fees on payments, insurance, screening and other embedded services; contracts typically run three to five years and include payments processing.</p>
+  <div class="grid3">
+    <div class="card">
+      <h3>Entrata OS (Core)</h3>
+      <ul>
+        <li>Accounting / ERP on a unified data layer</li>
+        <li>Leasing CRM, marketing sites, screening</li>
+        <li>Facilities and maintenance</li>
+        <li>Student, affordable, military and conventional verticals</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>AI layer</h3>
+      <ul>
+        <li><b>ELI Essentials</b> (embedded) and <b>ELI+</b> (paid): Leasing, Payments, Renewals, Maintenance AI</li>
+        <li><b>OXP Studio</b>: governance for 100+ agents (Mar 2026)</li>
+        <li><b>Entrata Pro</b> tier: ELI Console, Agent Studio, AI Admin, Analytics (Sept–Oct 2026)</li>
+        <li><b>Forge</b>: in-house multifamily language model</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Resident &amp; fintech</h3>
+      <ul>
+        <li><b>Homebody</b> resident app (RXP): payments, services, loyalty</li>
+        <li>Rent credit reporting (RentPlus, via Rent Dynamics)</li>
+        <li>Payments, renters insurance, screening ("Embedded Technology Solutions")</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3>GTM profile</h3>
+      <ul>
+        <li>Mega-enterprise motion: implied ~$1.8M average ARR across the 233 largest accounts</li>
+        <li>Growth is expansion-led (117% NRR) more than new-logo-led</li>
+        <li>ARPU ~$216 per unit per year, about 2x AppFolio's; top customers reach ~$580</li>
+        <li>Sales &amp; marketing roughly 13% of revenue</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Recent moves (2026)</h3>
+      <ul>
+        <li>June: long-term OpenAI collaboration for agent development</li>
+        <li>Partnerships: Agora (investment management), Cobu (community), ParkStash (parking)</li>
+        <li>Prior M&amp;A: Colleen AI ($53.2M, June 2024); Rent Dynamics (July 2023)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Financial Snapshot</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Metric ($M)</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">H1 2025</th><th class="n">H1 2026</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Total revenue</td><td class="n">412.0</td><td class="n">509.3</td><td class="n">238.8</td><td class="n">294.6</td></tr>
+      <tr><td class="k">YoY growth</td><td class="n">n/a</td><td class="n">24%</td><td class="n">n/a</td><td class="n">23%</td></tr>
+      <tr><td class="k">Subscription-related</td><td class="n">354.7</td><td class="n">437.7</td><td class="n">205.3</td><td class="n">249.5</td></tr>
+      <tr><td class="k">Embedded Technology Solutions</td><td class="n">57.3</td><td class="n">71.6</td><td class="n">33.5</td><td class="n">45.1</td></tr>
+      <tr><td class="k">Gross margin (GAAP)</td><td class="n">~56%</td><td class="n">~60%</td><td class="n">~59%</td><td class="n">~63%</td></tr>
+      <tr><td class="k">Operating income</td><td class="n">13% margin</td><td class="n">82.6 (16%)</td><td class="n">n/a</td><td class="n">74.4 (25%)</td></tr>
+      <tr><td class="k">Net income</td><td class="n">~22</td><td class="n">50.7</td><td class="n">n/a</td><td class="n">n/a</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Source: Entrata S-1 and S-1/A No. 2. Gross margins are calculated from reported revenue and cost of revenue. Q2 2026 revenue was $151.1M (+24%), an annualized run-rate of about $605M. Embedded Technology Solutions grew 35% in H1 2026 versus 22% for subscription.</p>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th colspan="2">Operating metrics</th></tr></thead>
+      <tbody>
+        <tr><td class="k">ARR (Q1 2026)</td><td>~$574M, +23.1% YoY</td></tr>
+        <tr><td class="k">Net retention</td><td>117%</td></tr>
+        <tr><td class="k">Gross retention</td><td>97% (2025), down from 99%</td></tr>
+        <tr><td class="k">RPO</td><td>$279M</td></tr>
+        <tr><td class="k">Rule of 40</td><td>~41 trailing</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th colspan="2">Balance sheet &amp; valuation</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Term loan</td><td>$400M (JPMorgan, ~6.4%); $75M undrawn revolver</td></tr>
+        <tr><td class="k">Special dividend</td><td>$356.3M paid Nov 2025</td></tr>
+        <tr><td class="k">Last private mark</td><td>$4.3B (~8.4x trailing revenue)</td></tr>
+        <tr><td class="k">Comp-implied EV</td><td>~$2.7B trailing / ~$3.3B forward (one analyst view at ~5.4x)</td></tr>
+        <tr><td class="k">Market size</td><td>Company core SAM $13.6B; an outside estimate puts today's serviceable market near $5B</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>SWOT Analysis</h2>
+  <div class="grid2">
+    <div class="swot s"><h3>Strengths</h3><ul>
+      <li>Rare profile: 20%+ growth with real GAAP profit at $500M+ scale</li>
+      <li>Sticky system of record; 97–99% gross retention and long contracts</li>
+      <li>Enterprise concentration in the largest, consolidating operators</li>
+      <li>Single data layer gives embedded AI direct access to lease, ledger and resident records</li>
+    </ul></div>
+    <div class="swot w"><h3>Weaknesses</h3><ul>
+      <li>Gross margin (~63%) sits below pure-SaaS peers because of payments mix</li>
+      <li>Growth is steady at ~23%, not accelerating</li>
+      <li>Leverage from a dividend recap; sponsor-controlled governance</li>
+      <li>Gross retention slipped two points, tied to legacy acquired point solutions</li>
+      <li>No disclosed AI adoption or AI revenue metrics</li>
+    </ul></div>
+    <div class="swot o"><h3>Opportunities</h3><ul>
+      <li>ARPU expansion from ~$216 toward the ~$580 seen at top customers</li>
+      <li>Monetizing agents through ELI+ and the Entrata Pro tier</li>
+      <li>Resident fintech via Homebody (fastest-growing revenue line)</li>
+      <li>Adjacent markets: HOAs, mixed-use, international</li>
+      <li>IPO proceeds to delever and fund M&amp;A</li>
+    </ul></div>
+    <div class="swot t"><h3>Threats</h3><ul>
+      <li>Entrenched incumbents (Yardi, RealPage) and a well-funded public peer (AppFolio)</li>
+      <li>AI-native challengers such as EliseAI building around the system of record</li>
+      <li>Resident-fee litigation and regulatory attention on "junk fees"</li>
+      <li>Compressed multiples for software IPOs without accelerating growth</li>
+      <li>Underlying unit base grows only ~2–3% per year</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Competitive Positioning</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Competitor</th><th>Ownership / scale</th><th>Where it competes</th><th>Read vs. Entrata</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Yardi</td><td>Private, founder-owned; valuation estimates of $15–25B</td><td>Broadest ERP suite across residential and commercial; largest REITs</td><td>Deepest incumbent. Entrata sells a more modern, single-login experience.</td></tr>
+      <tr><td class="k">RealPage</td><td>Thoma Bravo ($10B+ take-private)</td><td>Enterprise multifamily; pricing and analytics; its own OpenAI-backed agent program</td><td>Most direct enterprise rival and matching Entrata's AI narrative.</td></tr>
+      <tr><td class="k">AppFolio</td><td>Public (APPF); ~$995M TTM revenue, ~9.5M units, ~20% growth</td><td>SMB and mid-market, moving up</td><td>Closest public comp at ~5.4x revenue; about half Entrata's ARPU.</td></tr>
+      <tr><td class="k">MRI Software</td><td>Private, sponsor-backed</td><td>Commercial and residential ERP</td><td>Named in the S-1 competitor set; less multifamily-focused.</td></tr>
+      <tr><td class="k">EliseAI</td><td>Private; $350M raise at $4B valuation, $200M+ ARR</td><td>AI leasing and operations agents layered on any PMS</td><td>The AI-native threat to ELI+; valued near Entrata on a fraction of the revenue.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:10px">Entrata's lane is the enterprise end of multifamily with one integrated platform rather than a federation of acquired modules. The market is crowded at the top, and outside analysts doubt any vendor reaches a dominant share, which caps the "winner-take-most" premium investors pay for some vertical software.</p>
+</section>
+
+<section>
+  <h2>Key Risks &amp; Concerns</h2>
+  <ul class="risks">
+    <li><b>IPO timing and valuation.</b> The S-1 has been public since May with no price range in the amendments reviewed. A listing below the $4.3B private mark is plausible on current comps.</li>
+    <li><b>Resident-fee litigation.</b> A proposed nationwide class action filed in Colorado federal court in June 2026 alleges tenants were auto-enrolled in the $9.95/month RentPlus credit-reporting service and that property managers shared in the fees. The S-1 also discloses regulatory inquiries tied to screening and rent reporting. This touches the fastest-growing revenue line.</li>
+    <li><b>AI execution.</b> Product cadence is strong, but the company has not disclosed agent adoption or attach rates, and competitors have comparable frontier-model partnerships.</li>
+    <li><b>Leverage and control.</b> A $400M term loan funded a $356M dividend to holders ahead of the IPO. Silver Lake will retain control, limiting minority influence.</li>
+    <li><b>Margin structure.</b> Payments and embedded services grow faster than subscription and carry lower gross margin, so mix shift can weigh on reported margins.</li>
+    <li><b>Customer concentration.</b> 233 accounts drive 84% of ARR; operator consolidation helps expansion but raises the cost of any single loss.</li>
+    <li><b>End-market sensitivity.</b> Revenue scales with units and resident transactions; a slow multifamily cycle or fee regulation would slow expansion.</li>
+  </ul>
+  <div class="flag"><b>Data notes.</b> Financials come from SEC filings. Employee counts conflict across sources (2,198 in the S-1 vs. ~3,150 FTEs in one analysis). Several third-party databases still show a stale ~$200M revenue figure from 2021. Competitor valuations are analyst estimates, not disclosed figures.</div>
+</section>
+
+<section>
+  <h2>Timeline</h2>
+  <div class="timeline">
+    <div class="d">2003</div><div>Founded as Property Solutions International; bootstrapped for 18 years</div>
+    <div class="d">Jul 2021</div><div>$507M round led by Silver Lake; Adam Edmunds named CEO</div>
+    <div class="d">Mar 2022</div><div>Silver Lake acquires founder's majority stake</div>
+    <div class="d">Jun 2024</div><div>Acquires Colleen AI; launches ELI+</div>
+    <div class="d">May 2025</div><div>Blackstone invests $200M at $4.3B</div>
+    <div class="d">Nov 2025</div><div>$356.3M special dividend funded by cash and a $400M term loan</div>
+    <div class="d">Mar 2026</div><div>Launches agentic PMS with 100+ embedded agents and OXP Studio</div>
+    <div class="d">May 2026</div><div>Files S-1 for NYSE listing (ENT)</div>
+    <div class="d">Jun 2026</div><div>OpenAI collaboration announced; RentPlus class action filed</div>
+    <div class="d">Sep 2026</div><div>S-1/A No. 2 with Q2 results; Entrata Pro introduced at Summit</div>
+  </div>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ol class="src">
+    <li><a href="https://www.sec.gov/Archives/edgar/data/2028464/000162828026059692/entrata-sx1a2.htm">Entrata S-1/A No. 2, SEC (Sept 1, 2026)</a></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/2028464/000162828026038608/entrata-sx1.htm">Entrata Form S-1, SEC (May 28, 2026)</a></li>
+    <li><a href="https://www.renaissancecapital.com/IPO-Center/News/119397/rental-property-software-platform-entrata-files-for-an-estimated-500">Renaissance Capital: Entrata files for IPO</a></li>
+    <li><a href="https://www.cp24.com/news/money/2026/05/28/silver-lake-backed-entrata-reveals-23-revenue-jump-in-us-ipo-filing/">Reuters via CP24: IPO filing coverage</a></li>
+    <li><a href="https://appraisal.substack.com/p/entrata-s-1-breakdown">The Appraisal: Entrata S-1 breakdown</a></li>
+    <li><a href="https://alexandre.substack.com/p/entratas-ipo-s-1-breakdown">Overlooked: Entrata S-1 breakdown</a></li>
+    <li><a href="https://www.newsletter.lukesophinos.com/p/linear-184-entratas-ipo-a-new-public">Linear #184: Entrata's IPO</a></li>
+    <li><a href="https://stockanalysis.com/stocks/ent/company/">StockAnalysis: ENT company profile</a></li>
+    <li><a href="https://www.entrata.com/press/entrata-introduces-the-multifamily-industrys-first-agentic-property-management-system-with-100-embedded-ai-agents">Entrata press: agentic PMS (Mar 2026)</a></li>
+    <li><a href="https://www.entrata.com/press/entrata-collaborates-with-openai">Entrata press: OpenAI collaboration (Jun 2026)</a></li>
+    <li><a href="https://www.entrata.com/product-updates">Entrata product updates (Oct 2026)</a></li>
+    <li><a href="https://www.law360.com/articles/2484639">Law360: Entrata sued over auto-enroll credit reporting fees</a></li>
+    <li><a href="https://www.tradingview.com/news/tradingview:a1ee3f34b40e0:0-entrata-multifamily-property-management-software-files-for-nyse-ipo/">TradingView: S-1 filing summary and competitor set</a></li>
+    <li><a href="https://valueaddvc.com/pulse/company/entrata">ValueAdd VC: Entrata and EliseAI valuation notes</a></li>
+  </ol>
+</section>
+
+</main>
+<footer>
+  <span>Productivity Advisors &middot; Company Tearsheet</span>
+  <span>Research as of November 16, 2026. Informational only; not investment advice.</span>
+</footer>
+</div>
+</body>
+</html>

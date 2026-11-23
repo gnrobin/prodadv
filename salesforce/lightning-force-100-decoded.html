@@ -1,0 +1,563 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lightning Force 100 Decoded</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ground:#F4F6F9;
+    --surface:#FFFFFF;
+    --surface-2:#EDF1F6;
+    --ink:#0F2340;
+    --ink-2:#3A4A63;
+    --ink-3:#66748C;
+    --line:#D8DFE9;
+    --line-strong:#B9C4D4;
+    --accent:#1B5E9B;
+    --accent-soft:#E3EDF7;
+    --flag:#9A6320;
+    --flag-soft:#F6EDDF;
+    --stop:#8C3A3A;
+    --go:#2C6E52;
+    --shadow:0 1px 2px rgba(15,35,64,.06),0 8px 24px -16px rgba(15,35,64,.28);
+    --sans:'Google Sans','Google Sans Text','Product Sans',Manrope,system-ui,-apple-system,sans-serif;
+    --mono:'Google Sans Mono','IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#0A1220;
+      --surface:#111C2E;
+      --surface-2:#18243A;
+      --ink:#E6EDF7;
+      --ink-2:#B4C1D6;
+      --ink-3:#8494AD;
+      --line:#243347;
+      --line-strong:#33455E;
+      --accent:#78B4E8;
+      --accent-soft:#14283F;
+      --flag:#D9A45F;
+      --flag-soft:#2A2113;
+      --stop:#D98787;
+      --go:#7FC4A2;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0A1220;
+    --surface:#111C2E;
+    --surface-2:#18243A;
+    --ink:#E6EDF7;
+    --ink-2:#B4C1D6;
+    --ink-3:#8494AD;
+    --line:#243347;
+    --line-strong:#33455E;
+    --accent:#78B4E8;
+    --accent-soft:#14283F;
+    --flag:#D9A45F;
+    --flag-soft:#2A2113;
+    --stop:#D98787;
+    --go:#7FC4A2;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1060px;
+    margin:0 auto;
+    padding-inline:20px;
+    padding-block:0 72px;
+    display:flex;
+    flex-direction:column;
+    gap:52px;
+  }
+  h1,h2,h3{text-wrap:balance;margin:0;line-height:1.18;letter-spacing:-.015em}
+  p{margin:0}
+  .prose{max-width:66ch}
+
+  /* ---- masthead ---- */
+  .mast{
+    padding-block:52px 0;
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .eyebrow{
+    font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  }
+  .eyebrow .div{width:16px;height:1px;background:var(--line-strong)}
+  .eyebrow .muted{color:var(--ink-3);font-weight:600}
+  h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+  .standfirst{font-size:clamp(17px,2.2vw,19.5px);color:var(--ink-2);max-width:60ch;line-height:1.5}
+  .standfirst strong{color:var(--ink);font-weight:700}
+
+  /* ---- verdict bar ---- */
+  .verdict{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  }
+  .verdict > div{background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:5px}
+  .verdict dt{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
+  .verdict dd{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+  .verdict dd small{display:block;font-size:13px;font-weight:500;color:var(--ink-2);line-height:1.45;margin-top:3px}
+
+  /* ---- section ---- */
+  section{display:flex;flex-direction:column;gap:20px}
+  .shead{display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:14px}
+  .shead .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+  h2{font-size:clamp(21px,3vw,26px);font-weight:700}
+  h3{font-size:16px;font-weight:700;letter-spacing:0}
+
+  /* ---- SKU decoder ---- */
+  .decoder{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:26px 24px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:22px;
+  }
+  .sku-line{
+    font-family:var(--mono);font-size:clamp(13px,2.1vw,16.5px);font-weight:500;
+    display:flex;flex-wrap:wrap;gap:6px 0;align-items:flex-end;line-height:1.4;
+  }
+  .seg{padding:3px 7px;border-radius:5px;border-bottom:2px solid currentColor;white-space:nowrap}
+  .seg.a{background:var(--accent-soft);color:var(--accent)}
+  .seg.b{background:var(--flag-soft);color:var(--flag)}
+  .seg.c{background:var(--surface-2);color:var(--ink-2)}
+  .sku-line .plain{padding:3px 2px;color:var(--ink-3)}
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
+  .legend > div{display:flex;flex-direction:column;gap:5px}
+  .legend .key{font-family:var(--mono);font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px}
+  .legend .key::before{content:"";width:9px;height:9px;border-radius:2px;flex:none}
+  .legend .k-a .key::before{background:var(--accent)}
+  .legend .k-b .key::before{background:var(--flag)}
+  .legend .k-c .key::before{background:var(--line-strong)}
+  .legend .k-a .key{color:var(--accent)}
+  .legend .k-b .key{color:var(--flag)}
+  .legend .k-c .key{color:var(--ink-2)}
+  .legend p{font-size:14px;color:var(--ink-2);line-height:1.5}
+
+  /* ---- lineage ---- */
+  .lineage{display:flex;flex-direction:column;gap:0}
+  .step{
+    display:grid;grid-template-columns:104px 1fr;gap:22px;
+    padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .step:first-child{border-top:1px solid var(--line)}
+  .step .era{
+    font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink-3);
+    font-variant-numeric:tabular-nums;padding-top:2px;
+  }
+  .step .body{display:flex;flex-direction:column;gap:4px}
+  .step .name{font-weight:700;font-size:15.5px}
+  .step .name span{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--ink-2)}
+  .step .note{font-size:14px;color:var(--ink-2);line-height:1.5}
+  .step.now{background:var(--accent-soft);margin-inline:-14px;padding-inline:14px;border-radius:6px;border-bottom-color:transparent}
+  .step.now .era{color:var(--accent)}
+
+  /* ---- table ---- */
+  .tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:660px;font-size:14.5px}
+  caption{text-align:left;padding:16px 20px 0;font-size:13px;color:var(--ink-3);caption-side:bottom;line-height:1.5}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{
+    font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink-3);background:var(--surface-2);border-bottom:1px solid var(--line-strong);
+    position:sticky;top:0;
+  }
+  thead th:first-child{width:31%}
+  tbody th{font-weight:600;color:var(--ink);font-size:14.5px}
+  td{color:var(--ink-2);font-variant-numeric:tabular-nums}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+  tr.group th{
+    background:var(--surface-2);font-size:11px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-3);
+  }
+  td.legacy{background:color-mix(in srgb,var(--flag-soft) 55%,transparent)}
+  .no{color:var(--stop);font-weight:600}
+  .yes{color:var(--go);font-weight:600}
+  .num{font-family:var(--mono);font-weight:600;color:var(--ink)}
+  .qm{font-family:var(--mono);color:var(--flag);font-weight:600}
+
+  /* ---- callout ---- */
+  .callout{
+    border:1px solid var(--line);border-left:3px solid var(--flag);
+    background:var(--surface);border-radius:0 10px 10px 0;padding:18px 22px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .callout h3{font-size:14.5px;color:var(--flag);letter-spacing:.01em}
+  .callout p{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+
+  /* ---- checklist ---- */
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .check{background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:7px}
+  .check .q{font-weight:700;font-size:15px;line-height:1.35}
+  .check .why{font-size:14px;color:var(--ink-2);line-height:1.5}
+  .check .where{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+
+  /* ---- sourcing ---- */
+  .src{display:flex;flex-direction:column;gap:12px}
+  .src-row{
+    display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;
+    padding:13px 0;border-bottom:1px solid var(--line);
+  }
+  .src-row:first-of-type{border-top:1px solid var(--line)}
+  .tag{
+    font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 8px;border-radius:4px;display:inline-block;white-space:nowrap;
+  }
+  .tag.doc{background:var(--accent-soft);color:var(--accent)}
+  .tag.trade{background:var(--surface-2);color:var(--ink-2)}
+  .tag.unv{background:var(--flag-soft);color:var(--flag)}
+  .src-row p{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+  .src-row p strong{color:var(--ink);font-weight:600}
+
+  footer{
+    border-top:1px solid var(--line);padding-top:18px;
+    font-size:13px;color:var(--ink-3);line-height:1.6;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  footer a{color:var(--accent)}
+
+  @media (max-width:640px){
+    .verdict{grid-template-columns:1fr}
+    .step{grid-template-columns:1fr;gap:6px}
+    .src-row{grid-template-columns:1fr;gap:8px}
+  }
+  @media print{
+    body{background:#fff}
+    .wrap{padding-block:0 0;gap:34px}
+    .tscroll,.decoder,.checks,.verdict{box-shadow:none}
+    section{break-inside:avoid}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">
+      <span>Salesforce Licensing Note</span>
+      <span class="div"></span>
+      <span class="muted">Productivity Advisors &middot; 9 September 2026</span>
+    </div>
+    <h1>Lightning Force 100 &mdash; what it was, what replaced it</h1>
+    <p class="standfirst">A line item reading <strong>Lightning Force 100 &ndash; Enterprise Edition (Administrator)</strong> is a legacy platform SKU. Salesforce does not sell it to new customers, has never published entitlement documentation under that name, and will map it to Platform Starter or Platform Plus at renewal. Those two are not equivalent to each other &mdash; the gap is 10 custom objects versus 110.</p>
+  </header>
+
+  <dl class="verdict">
+    <div>
+      <dt>Still sold?</dt>
+      <dd>No<small>Renewal-only. Not quotable on new business.</small></dd>
+    </div>
+    <div>
+      <dt>What it actually is</dt>
+      <dd>Force.com App licence<small>Rebranded when Force.com Platform became Lightning Platform.</small></dd>
+    </div>
+    <div>
+      <dt>Modern equivalent</dt>
+      <dd>Platform Starter / Plus<small>Which one depends on the object tier in your order form.</small></dd>
+    </div>
+  </dl>
+
+  <section>
+    <div class="shead">
+      <span class="num">01</span>
+      <h2>Reading the line item</h2>
+    </div>
+    <p class="prose">Salesforce order-form strings concatenate four separate things. Only one of them is the product.</p>
+
+    <div class="decoder">
+      <div class="sku-line">
+        <span class="seg a">Lightning Force</span><span class="plain">&nbsp;</span><span class="seg b">100</span><span class="plain">&nbsp;&ndash;&nbsp;</span><span class="seg c">Enterprise Edition</span><span class="plain">&nbsp;</span><span class="seg c">(Administrator)</span>
+      </div>
+      <div class="legend">
+        <div class="k-a">
+          <span class="key">Lightning Force</span>
+          <p>The product family. This is the Force.com App Subscription licence with the Lightning prefix bolted on during the 2016&ndash;18 platform rebrand. Same licence, new marketing name.</p>
+        </div>
+        <div class="k-b">
+          <span class="key">100</span>
+          <p>The custom-object tier. Salesforce never documented a &ldquo;100&rdquo; tier publicly, so read the number off your order form&rsquo;s entitlement table rather than assuming it means exactly 100.</p>
+        </div>
+        <div class="k-c">
+          <span class="key">Enterprise Edition</span>
+          <p>The org edition the seats sit under &mdash; not a property of the platform licence itself. Platform licences require EE or above and cannot be mixed across edition levels.</p>
+        </div>
+        <div class="k-c">
+          <span class="key">(Administrator)</span>
+          <p>The seat designation within that order &mdash; the admin entitlement bundled with the platform purchase. It is not a separate product and carries no separate price.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <span class="num">02</span>
+      <h2>Naming lineage</h2>
+    </div>
+    <p class="prose">The entitlements barely moved across four renames. If a client insists they &ldquo;used to have Force.com,&rdquo; this is the chain they are describing.</p>
+
+    <div class="lineage">
+      <div class="step">
+        <span class="era">2007&ndash;2015</span>
+        <div class="body">
+          <div class="name">Force.com App Subscription <span>&mdash; original family</span></div>
+          <div class="note">Sold by app count and object tier. Custom apps only; core CRM objects withheld by contract.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="era">2015&ndash;2016</span>
+        <div class="body">
+          <div class="name">Employee Apps Starter / Plus <span>&mdash; App Cloud era</span></div>
+          <div class="note">Tiers formalised at 10 and 110 custom objects, listed at $25 and $100 per user per month.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="era">2016&ndash;2018</span>
+        <div class="body">
+          <div class="name">Lightning Force <em>n</em> / Lightning Platform Starter &amp; Plus <span>&mdash; Lightning rebrand</span></div>
+          <div class="note">Force.com Platform became Lightning Platform. <strong>This is where a &ldquo;Lightning Force 100&rdquo; line item comes from.</strong> Order-form naming ran ahead of the documentation, which is why the SKU has no help article.</div>
+        </div>
+      </div>
+      <div class="step now">
+        <span class="era">2019&ndash;now</span>
+        <div class="body">
+          <div class="name">Platform Starter / Platform Plus <span>&mdash; current SKUs</span></div>
+          <div class="note">&ldquo;Lightning&rdquo; dropped from the name. Object tiers unchanged at 10 and 110. This is what a renewal quote will use.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <span class="num">03</span>
+      <h2>Entitlement comparison</h2>
+    </div>
+
+    <div class="tscroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Entitlement</th>
+            <th scope="col">Lightning Force 100 <em>(legacy)</em></th>
+            <th scope="col">Platform Starter</th>
+            <th scope="col">Platform Plus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th colspan="4" scope="colgroup">Commercial</th></tr>
+          <tr>
+            <th scope="row">Order-form status</th>
+            <td class="legacy">Renewal only</td>
+            <td>Current</td>
+            <td>Current</td>
+          </tr>
+          <tr>
+            <th scope="row">List price / user / month</th>
+            <td class="legacy"><span class="qm">not published</span></td>
+            <td><span class="num">$25</span></td>
+            <td><span class="num">$100</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Minimum org edition</th>
+            <td class="legacy">Enterprise</td>
+            <td>Enterprise</td>
+            <td>Enterprise</td>
+          </tr>
+
+          <tr class="group"><th colspan="4" scope="colgroup">Capacity</th></tr>
+          <tr>
+            <th scope="row">Custom objects per licence</th>
+            <td class="legacy"><span class="qm">~100 &mdash; read the order form</span></td>
+            <td><span class="num">10</span></td>
+            <td><span class="num">110</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Custom tabs</th>
+            <td class="legacy">Unlimited</td>
+            <td>Unlimited</td>
+            <td>Unlimited</td>
+          </tr>
+          <tr>
+            <th scope="row">Data storage per user</th>
+            <td class="legacy"><span class="qm">check order form</span></td>
+            <td><span class="num">20 MB</span></td>
+            <td><span class="num">20 MB</span></td>
+          </tr>
+          <tr>
+            <th scope="row">API access</th>
+            <td class="legacy"><span class="yes">Yes</span></td>
+            <td><span class="yes">Yes</span></td>
+            <td><span class="yes">Yes</span></td>
+          </tr>
+
+          <tr class="group"><th colspan="4" scope="colgroup">Standard objects included</th></tr>
+          <tr>
+            <th scope="row">Accounts, Contacts</th>
+            <td class="legacy"><span class="yes">Full</span></td>
+            <td><span class="yes">Full</span></td>
+            <td><span class="yes">Full</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Reports, Dashboards</th>
+            <td class="legacy"><span class="yes">Full</span></td>
+            <td><span class="yes">Full</span></td>
+            <td><span class="yes">Full</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Tasks, Events, Files, Content, Documents</th>
+            <td class="legacy"><span class="yes">Full</span></td>
+            <td><span class="yes">Full</span></td>
+            <td><span class="yes">Full</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Cases</th>
+            <td class="legacy">Internal / employee use</td>
+            <td>Internal / employee use</td>
+            <td>Internal / employee use</td>
+          </tr>
+          <tr>
+            <th scope="row">Knowledge</th>
+            <td class="legacy">Read only</td>
+            <td>Read only</td>
+            <td>Read only</td>
+          </tr>
+
+          <tr class="group"><th colspan="4" scope="colgroup">Standard objects withheld</th></tr>
+          <tr>
+            <th scope="row">Leads, Opportunities, Campaigns</th>
+            <td class="legacy"><span class="no">No</span></td>
+            <td><span class="no">No</span></td>
+            <td><span class="no">No</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Products, Price Books, Quotes, Orders, Contracts</th>
+            <td class="legacy"><span class="no">No</span></td>
+            <td><span class="no">No</span></td>
+            <td><span class="no">No</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Entitlements, Service Appointments</th>
+            <td class="legacy"><span class="no">No</span></td>
+            <td><span class="no">No</span></td>
+            <td><span class="no">No</span></td>
+          </tr>
+
+          <tr class="group"><th colspan="4" scope="colgroup">Build &amp; admin</th></tr>
+          <tr>
+            <th scope="row">Flow, Apex, Lightning App Builder</th>
+            <td class="legacy"><span class="yes">Yes</span></td>
+            <td><span class="yes">Yes</span></td>
+            <td><span class="yes">Yes</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Roles &amp; advanced sharing</th>
+            <td class="legacy"><span class="yes">Yes</span></td>
+            <td><span class="yes">Yes</span></td>
+            <td><span class="yes">Yes</span></td>
+          </tr>
+          <tr>
+            <th scope="row">AppExchange managed packages</th>
+            <td class="legacy"><span class="yes">Yes</span></td>
+            <td><span class="yes">Yes</span></td>
+            <td><span class="yes">Yes</span></td>
+          </tr>
+        </tbody>
+        <caption>Amber cells are order-form-dependent, not documented by Salesforce. Objects in a publicly listed AppExchange managed package do not count against the custom-object limit.</caption>
+      </table>
+    </div>
+
+    <div class="callout">
+      <h3>The clause behind the withheld objects</h3>
+      <p>Platform licences exclude core CRM objects by contract, not by technical limit. Rebuilding Leads or Opportunities as custom objects to keep users on a $25 seat is the exact behaviour the licence text prohibits &mdash; and it is what Salesforce looks for in a licence review. If a custom object on a Platform seat is functionally an Opportunity, treat it as an audit exposure.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <span class="num">04</span>
+      <h2>What to check before the renewal call</h2>
+    </div>
+    <p class="prose">The migration risk is not the price line. It is that a legacy tier at roughly 100 objects has no exact modern counterpart: Starter is a 10x cut, Plus is an upsell.</p>
+
+    <div class="checks">
+      <div class="check">
+        <div class="q">Count custom objects actually in use per Platform user</div>
+        <div class="why">If the real number is under 10, Starter is a genuine saving. Between 10 and 110, Plus is the only landing spot and the per-seat cost quadruples.</div>
+        <div class="where">Setup &rarr; Object Manager, filtered to custom</div>
+      </div>
+      <div class="check">
+        <div class="q">Pull the original order form&rsquo;s entitlement table</div>
+        <div class="why">It is the only authoritative statement of what &ldquo;100&rdquo; entitles. Do not rely on the SKU name or on Salesforce Help, neither of which documents this tier.</div>
+        <div class="where">Contract PDF, entitlement exhibit</div>
+      </div>
+      <div class="check">
+        <div class="q">Confirm no Platform user touches a withheld object</div>
+        <div class="why">A single Opportunity page layout assigned to a Platform profile turns a clean renewal into a true-up conversation.</div>
+        <div class="where">Profile &amp; permission set object settings</div>
+      </div>
+      <div class="check">
+        <div class="q">Plan for permission sets being stripped</div>
+        <div class="why">Changing a user&rsquo;s licence type removes every permission set assigned to them. Export assignments before the change and re-apply after &mdash; there is no undo.</div>
+        <div class="where">PermissionSetAssignment, export via SOQL</div>
+      </div>
+      <div class="check">
+        <div class="q">Ask for grandfathered pricing to be held</div>
+        <div class="why">Legacy tiers often carry rates well below current list. Ask for the old rate to carry on the new SKU rather than accepting a straight remap.</div>
+        <div class="where">Renewal negotiation</div>
+      </div>
+      <div class="check">
+        <div class="q">Negotiate a true-down right</div>
+        <div class="why">If the object audit shows most seats fit Starter, you want the contractual right to reduce Plus quantities at the next renewal rather than carrying shelfware.</div>
+        <div class="where">Renewal negotiation</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <span class="num">05</span>
+      <h2>Confidence in each claim</h2>
+    </div>
+    <p class="prose">Worth knowing which of these you can quote to a client as fact and which you should attribute or verify first.</p>
+
+    <div class="src">
+      <div class="src-row">
+        <span class="tag doc">Documented</span>
+        <p><strong>10 and 110 custom objects; standard object access; 20 MB per user.</strong> Stated in Salesforce Help&rsquo;s feature table for Platform Starter, Plus and Platform Login. Safe to quote.</p>
+      </div>
+      <div class="src-row">
+        <span class="tag trade">Trade press</span>
+        <p><strong>$25 and $100 per user per month.</strong> Consistent across Salesforce partner and pricing sources from 2017 through 2026, but list price is not contract price. Confirm against a current quote before putting a number in front of a client.</p>
+      </div>
+      <div class="src-row">
+        <span class="tag trade">Trade press</span>
+        <p><strong>The naming chain from Force.com App Subscription onward.</strong> Well attested across partner blogs and the Trailblazer Community; Salesforce has not published a formal mapping document.</p>
+      </div>
+      <div class="src-row">
+        <span class="tag unv">Unverified</span>
+        <p><strong>That &ldquo;100&rdquo; means exactly 100 custom objects.</strong> Inferred from the tier-naming convention. Salesforce publishes nothing under this SKU name, and the accepted Trailblazer Community answer confirms only that it is a rebranded Force.com App licence. The order form governs.</p>
+      </div>
+      <div class="src-row">
+        <span class="tag unv">Unverified</span>
+        <p><strong>Cases scope on the legacy tier.</strong> Sources conflict on whether Cases are fully available or limited to internal employee use; the Salesforce Help table covering these licences is scoped to Experience Cloud contexts. Check the org&rsquo;s actual profile settings rather than the documentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Prepared for internal use at Productivity Advisors. Entitlements described here are governed by the customer&rsquo;s executed order form and the Salesforce Master Subscription Agreement, which supersede any summary.</div>
+    <div>Primary sources: Salesforce Help &mdash; <em>Features Available with Lightning Platform Starter, Lightning Platform Plus, and Salesforce Platform Login Licenses</em>; Trailblazer Community thread <em>What is Lightning Force 100</em>; Soliant Consulting, <em>App Cloud Licensing</em>; Salesforce Ben, <em>Guide to Salesforce Platform Licenses</em>.</div>
+  </footer>
+
+</div>
+
+</body></html>

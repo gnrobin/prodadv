@@ -1,0 +1,232 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Grifols Tearsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --navy:#1E2761; --navy-2:#2E3A85; --ink:#1B1F33; --muted:#5A6078; --line:#DCDFEA;
+  --bg:#FFFFFF; --panel:#F4F5FA; --accent:#C8A24A;
+  --good:#1F7A4D; --warn:#A86A00; --bad:#B23A3A; --good-bg:#E6F3EC; --warn-bg:#FBF1DE; --bad-bg:#F8E6E6;
+  --head-ink:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --navy:#8EA0F0; --navy-2:#AEBBF5; --ink:#E6E8F2; --muted:#A3A8BF; --line:#2F3552;
+    --bg:#11142A; --panel:#181C38; --accent:#D9B865;
+    --good:#6BCB97; --warn:#E6B75A; --bad:#EE8A8A; --good-bg:#15302A; --warn-bg:#352A12; --bad-bg:#3A1C22;
+    --head-ink:#11142A;
+  }
+}
+:root[data-theme="dark"]{
+  --navy:#8EA0F0; --navy-2:#AEBBF5; --ink:#E6E8F2; --muted:#A3A8BF; --line:#2F3552;
+  --bg:#11142A; --panel:#181C38; --accent:#D9B865;
+  --good:#6BCB97; --warn:#E6B75A; --bad:#EE8A8A; --good-bg:#15302A; --warn-bg:#352A12; --bad-bg:#3A1C22;
+  --head-ink:#11142A;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 "Google Sans","Product Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:0 48px}
+.wrap{max-width:1000px;margin:0 auto}
+header.mast{background:var(--navy);color:var(--head-ink);margin:0 -16px;padding:36px 16px 28px}
+header.mast .in{max-width:1000px;margin:0 auto;display:grid;gap:14px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+.tag{font-size:17px;opacity:.92;max-width:64ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;border:1px solid currentColor;border-radius:999px;padding:3px 10px;opacity:.9}
+h2{font-size:21px;color:var(--navy);margin:40px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--navy);text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:76ch}
+.summary{background:var(--panel);border-left:4px solid var(--accent);padding:16px 18px;margin-top:24px}
+.summary p:last-child{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);padding:14px 16px}
+.kpi .v{font-size:23px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+.tbl{overflow-x:auto;margin:8px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{background:var(--navy);color:var(--head-ink);text-align:left;padding:9px 12px;font-weight:500}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--panel)}
+td.k{font-weight:500;color:var(--muted);width:30%}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;border-top:2px solid var(--navy);border-bottom:none}
+.note{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.box{background:var(--panel);padding:16px 18px}
+.box ul{margin:6px 0 0;padding-left:18px}
+.box li{margin-bottom:6px}
+.swot .box h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.swot .s h3{color:var(--good)} .swot .w h3{color:var(--bad)} .swot .o h3{color:var(--navy)} .swot .t h3{color:var(--warn)}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.hi{background:var(--bad-bg);color:var(--bad)} .md{background:var(--warn-bg);color:var(--warn)} .lo{background:var(--good-bg);color:var(--good)}
+ol.risks{padding-left:20px;margin:0} ol.risks li{margin-bottom:10px}
+.src{font-size:13px;columns:2 320px;column-gap:28px;padding-left:18px}
+.src li{margin-bottom:5px;break-inside:avoid}
+a{color:var(--navy-2)} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foot{margin-top:32px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media print{header.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}.box,.kpi,table{break-inside:avoid}}
+</style>
+
+<header class="mast"><div class="in">
+  <div class="eyebrow">Company Tearsheet · Public · As of October 6, 2026</div>
+  <h1>Grifols</h1>
+  <p class="tag">Barcelona-based plasma-derived medicines group, with a smaller transfusion-diagnostics franchise. BME: GRF / GRF.P · Nasdaq: GRFS</p>
+  <div class="chips"><span class="chip">Plasma biopharma ~88% of revenue</span><span class="chip">Diagnostic ~8%</span><span class="chip">~400 donor centers</span><span class="chip">~23,800 employees</span><span class="chip">Net leverage 4.2×</span></div>
+</div></header>
+
+<main class="wrap">
+
+<div class="summary">
+<p><strong>First, a framing correction.</strong> Grifols is not primarily a diagnostics company. About 88% of revenue comes from Biopharma (plasma-derived immunoglobulins, albumin, alpha-1 and specialty proteins). Diagnostic, roughly 8% of revenue, is a profitable transfusion-medicine business: blood typing, blood screening and serology. Peer sets and valuation differ sharply depending on which lens you use, so both are covered below.</p>
+<p><strong>Executive summary.</strong> FY2025 was the turnaround year: revenue of €7.5B (+7.0% constant currency), adjusted EBITDA margin of 24.3%, net profit up 156% to €402M, and leverage down to 4.2× from 4.6×. H1 2026 extended that, slowly: revenue +2.6% cc with immunoglobulins up 12.8%, offset by albumin pricing in China, a weaker dollar, and the unwinding of the QuidelOrtho joint business in Diagnostic. The balance sheet was the real 2026 win — all 2027 maturities refinanced, no significant maturity until Q4 2028, and ratings upgrades from all three agencies. The equity still does not believe it: the stock is down about 21% over the year on continuing governance discount, an unresolved Canadian regulatory episode, and management's refusal to give a revenue target for 2026.</p>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">€7,524M</div><div class="l">FY2025 revenue (+7.0% cc)</div></div>
+  <div class="kpi"><div class="v">24.3%</div><div class="l">FY2025 adj. EBITDA margin</div></div>
+  <div class="kpi"><div class="v">4.2×</div><div class="l">Net leverage, H1 2026</div></div>
+  <div class="kpi"><div class="v">~$16.8B</div><div class="l">Enterprise value (Oct 6, 2026)</div></div>
+</div>
+
+<h2>Company overview</h2>
+<div class="tbl"><table><tbody>
+<tr><td class="k">Founded / HQ</td><td>1909 (as Laboratorios Grifols); Sant Cugat del Vallès, Barcelona, Spain</td></tr>
+<tr><td class="k">Listings</td><td>BME: GRF (Class A, voting) and GRF.P (Class B, non-voting); Nasdaq ADR: GRFS. Dual-class structure, so quoted "market cap" varies by data provider and share class</td></tr>
+<tr><td class="k">Leadership</td><td>CEO Nacho Abia (since 2024); CFO Rahul Srinivasan; Roland Wandeler, President of Biopharma. Founding Grifols family remains the reference shareholder via Scranton Enterprises and related vehicles</td></tr>
+<tr><td class="k">Scale</td><td>~23,800 employees in 30+ countries; close to 400 plasma donation centers across North America, Europe, Africa / Middle East and China</td></tr>
+<tr><td class="k">Segments</td><td>Biopharma, Diagnostic, Bio Supplies, Others</td></tr>
+<tr><td class="k">Market data</td><td>GRFS ADR $7.90; market cap ~$6.4B; EV ~$16.8B (Oct 6, 2026). Class A on BME ~€9.59 late Sept; 52-week range €8.43–12.87; trailing P/E ~14; quarterly dividend €0.06 (~2.4% yield)</td></tr>
+<tr><td class="k">Credit</td><td>S&amp;P BB− (stable), Moody's B1 (stable), Fitch B+ (positive) — all upgraded during 2025–26</td></tr>
+</tbody></table></div>
+
+<h2>Business segments</h2>
+<div class="tbl"><table>
+<thead><tr><th>Segment</th><th class="n">H1 2026 revenue</th><th class="n">Growth (cc)</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><strong>Biopharma</strong></td><td class="n">€3,148M</td><td class="n" style="color:var(--good)">+5.4%</td><td>IVIG and subcutaneous IG (Xembify), albumin, alpha-1 antitrypsin, specialty proteins, fibrinogen; plasma collection and fractionation</td></tr>
+<tr><td><strong>Diagnostic</strong></td><td class="n">€284M</td><td class="n" style="color:var(--bad)">−9.7%</td><td>Transfusion medicine: blood typing (immunohematology), NAT blood screening, serology analyzers and reagents</td></tr>
+<tr><td><strong>Bio Supplies</strong></td><td class="n">€50M</td><td class="n" style="color:var(--bad)">−21.7%</td><td>Biological materials for research and non-therapeutic use</td></tr>
+<tr><td>Others</td><td class="n">€92M</td><td class="n" style="color:var(--bad)">−24.0%</td><td>Engineering, hospital logistics, other</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td class="n">€3,574M</td><td class="n">+2.6%</td><td></td></tr></tfoot>
+</table></div>
+<p class="note">Diagnostic's decline is mechanical, not demand: the QuidelOrtho joint business was dissolved early, removing distributed revenue, with $65M of compensation spread over 2026–2028. Excluding that, the remaining Diagnostic business grew in the low single digits and management describes it as "leading, profitable and cash-generative."</p>
+
+<h3 style="margin-top:20px">Diagnostic franchise, in detail</h3>
+<div class="grid2">
+  <div class="box"><h3>Evanzys IH</h3><p class="note" style="margin:0">Next-generation blood-typing platform, launched and rolling out in 2026. The near-term growth driver for the division.</p></div>
+  <div class="box"><h3>Immunoassay platform (ISAR)</h3><p class="note" style="margin:0">In development for availability around 2030–31, aimed at a ~€1B serology market. The QuidelOrtho exit clears the channel for Grifols' own system.</p></div>
+  <div class="box"><h3>Molecular platform (Mundaka)</h3><p class="note" style="margin:0">Next-gen NAT blood screening, successor to the Procleix franchise, defending a leadership position in donor screening.</p></div>
+  <div class="box"><h3>Strategic read</h3><p class="note" style="margin:0">Steady cash with a long reinvestment cycle. It has repeatedly been named as a divestiture candidate in deleveraging scenarios; management currently presents it as a keeper.</p></div>
+</div>
+
+<h2>Financial snapshot</h2>
+<div class="tbl"><table>
+<thead><tr><th>Metric</th><th class="n">FY2025</th><th class="n">H1 2026</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Revenue</td><td class="n">€7,524M</td><td class="n">€3,574M</td><td>+7.0% cc FY25 (+9.1% like-for-like); +2.6% cc H1</td></tr>
+<tr><td>Adjusted EBITDA</td><td class="n">€1,825M</td><td class="n">€854M</td><td>+5.6% cc FY25; +2.4% cc H1</td></tr>
+<tr><td>Adj. EBITDA margin</td><td class="n">24.3%</td><td class="n">23.9%</td><td>Guidance is ≥25% for FY2026</td></tr>
+<tr><td>Net profit (group)</td><td class="n">€402M</td><td class="n">€227M</td><td>+156% FY25; +28.7% H1</td></tr>
+<tr><td>FCF pre-M&amp;A</td><td class="n">€468M</td><td class="n">€91M</td><td>H1 improved by €103M year on year</td></tr>
+<tr><td>Net leverage</td><td class="n">4.2×</td><td class="n">4.2×</td><td>Net secured leverage 2.7×</td></tr>
+<tr><td>Liquidity</td><td class="n">€1.7B</td><td class="n">€2.03B</td><td>No significant maturities until Q4 2028</td></tr>
+</tbody></table></div>
+
+<div class="grid2" style="margin-top:14px">
+  <div class="box"><h3>FY2026 guidance</h3><ul class="note" style="margin-top:4px">
+    <li>Adjusted EBITDA growth of 5–9% at constant currency</li>
+    <li>Adjusted EBITDA margin ≥25%</li>
+    <li>FCF pre-M&amp;A, pre-dividends of €500–575M</li>
+    <li>Reiterated at Q1 and H1; notably, <strong>no revenue target</strong> was given, and the stock fell ~6% on that omission at the FY2025 print</li></ul></div>
+  <div class="box"><h3>2027 targets</h3><ul class="note" style="margin-top:4px">
+    <li>Net leverage ≤3.5×</li>
+    <li>Cumulative FCF of €1.75–2.0B across 2024–2027</li>
+    <li>2026 refinancing: ~€3B-equivalent Term Loan B plus a $2.1B revolver; all 2027 maturities cleared and €500M of 2030 notes redeemed</li></ul></div>
+</div>
+
+<h2>Pipeline &amp; strategic initiatives</h2>
+<div class="tbl"><table>
+<thead><tr><th>Program / initiative</th><th>Status</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Fibrinogen concentrate</td><td>EMA and FDA approved; US launch Q2 2026 (congenital deficiency); FDA talks on a Phase 3 for acquired deficiency</td><td>New revenue line and better yield per liter of plasma</td></tr>
+<tr><td>Alpha-1 (SPARTA)</td><td>Last patient visit Aug 2026; topline expected late Q4 2026</td><td>The year's biggest binary read-out; supports the alpha-1 franchise</td></tr>
+<tr><td>Alpha-1 subcutaneous 15%</td><td>Phase 3 started June 2026; targeted 2028–29</td><td>Convenience-led share defense</td></tr>
+<tr><td>IG label expansion</td><td>SIGMA / EXCELL (secondary immunodeficiency), XPERT (CIDP)</td><td>Protects the growth engine, where IG is +12.8% cc</td></tr>
+<tr><td>Egypt platform</td><td>€280M invested plus €180M more for 2026–29; first industrial phase inaugurating Oct 2026; target 3M liters/year by 2029</td><td>EMA-certified non-US plasma; aims to be ~50% of ex-US collections by 2029</td></tr>
+<tr><td>Canada</td><td>Long-term Canadian Blood Services partnership for 50%+ IgG self-sufficiency — now complicated (see risks)</td><td>Supply diversification away from US donors</td></tr>
+<tr><td>China / Shanghai RAAS</td><td>Partnership continuing; pushing into tier-two hospitals and retail pharmacies after the mid-2025 albumin price reset</td><td>Albumin volume outlet, but a current drag on pricing</td></tr>
+</tbody></table></div>
+
+<h2>SWOT</h2>
+<div class="grid2 swot">
+  <div class="box s"><h3>Strengths</h3><ul>
+    <li>One of three global plasma majors; vertically integrated from donor center to finished product</li>
+    <li>Immunoglobulin demand is structurally short of supply — IG grew ~13–15% cc</li>
+    <li>High barriers to entry: FDA/EMA-licensed fractionation and a donor-center network are hard to replicate</li>
+    <li>Diagnostic is a profitable, cash-generative installed base in transfusion medicine</li>
+    <li>Refinancing removed near-term liquidity risk; three ratings upgrades</li></ul></div>
+  <div class="box w"><h3>Weaknesses</h3><ul>
+    <li>Leverage of 4.2× remains the highest among plasma peers and caps strategic options</li>
+    <li>Persistent governance discount: Scranton-related-party history, the 2024 short-seller episode, dual-class structure</li>
+    <li>Guidance credibility — no revenue target for 2026</li>
+    <li>Albumin exposure to Chinese price administration</li>
+    <li>Diagnostic's own platforms are a 2030-horizon story, so the division shrinks before it grows</li></ul></div>
+  <div class="box o"><h3>Opportunities</h3><ul>
+    <li>Margin recovery toward the ≥25% target as Biotest and Egypt scale</li>
+    <li>A positive SPARTA read-out would re-rate the alpha-1 franchise</li>
+    <li>Fibrinogen and higher-value proteins improve economics per liter collected</li>
+    <li>Post-QuidelOrtho, Diagnostic can sell its own immunoassay system directly</li>
+    <li>Deleveraging below 3.5× would reopen a take-private or strategic-stake conversation</li></ul></div>
+  <div class="box t"><h3>Threats</h3><ul>
+    <li>Regulatory action on donor safety, as in Canada, and the reputational politics of paid plasma</li>
+    <li>Competition from CSL, Takeda and Octapharma for both donors and IG share</li>
+    <li>Plasma collection cost per liter and donor-compensation inflation</li>
+    <li>FX: a weaker dollar turns constant-currency growth into reported declines</li>
+    <li>Subcutaneous and recombinant alternatives over the long run; US policy risk on drug pricing and tariffs</li></ul></div>
+</div>
+
+<h2>Competitive positioning</h2>
+<p>Grifols sits in two different competitive sets, which is part of why it screens awkwardly.</p>
+<div class="tbl"><table>
+<thead><tr><th>Arena</th><th>Main competitors</th><th>Grifols' position</th><th>Pressure</th></tr></thead>
+<tbody>
+<tr><td><strong>Plasma-derived therapies</strong> (~88% of revenue)</td><td>CSL Behring, Takeda (BioLife), Octapharma; then Kedrion, Emergent, regional fractionators</td><td>Top three globally; #1 or #2 in US donor-center footprint; strongest in albumin, strong in IG and alpha-1</td><td><span class="pill hi">High</span></td></tr>
+<tr><td><strong>Transfusion diagnostics</strong> (~8%)</td><td>Werfen (Immucor), QuidelOrtho (Ortho Clinical), Roche, Abbott, Bio-Rad</td><td>Leader in NAT blood screening; a genuine #2-type player in blood typing</td><td><span class="pill md">Medium</span></td></tr>
+<tr><td><strong>Capital markets</strong></td><td>CSL, Takeda as the quality comps</td><td>Trades at a persistent discount on leverage and governance, roughly 14× trailing earnings</td><td><span class="pill hi">High</span></td></tr>
+</tbody></table></div>
+<p class="note">Note on the peer read: on H1 calls, analysts pressed management on US IG share after a competitor's guidance cut, which suggests the industry's growth is no longer evenly distributed. Grifols' IG growth is currently running ahead of the category.</p>
+
+<h2>Key risks &amp; concerns</h2>
+<ol class="risks">
+  <li><strong>Canadian donor-safety episode (live).</strong> Two donors at Grifols' Winnipeg clinics died, Health Canada issued a non-compliance rating and suspended a Winnipeg licence, and Grifols paused plasma collection across all its Canadian centers (reported Aug–Sept 2026). Financially small; reputationally and politically significant, and directly relevant to the Canadian Blood Services self-sufficiency plan. Management did not address it substantively on the H1 call.</li>
+  <li><strong>Leverage and the path to 3.5× by 2027.</strong> Achieving it depends on the ≥25% margin and €500–575M FCF both landing. Maturities are pushed to Q4 2028, so the risk is covenant and rating headroom, not refinancing.</li>
+  <li><strong>Governance discount.</strong> Family-controlled through Scranton, dual-class shares, a history of related-party transactions and the 2024 Gotham City allegations. Brookfield's take-private talks collapsed in late 2024, and the 2025 revival at about €7B never materialized, leaving a stock that trades on both fundamentals and deal speculation.</li>
+  <li><strong>China albumin pricing.</strong> The mid-2025 price reset is still flowing through comparisons; management sees stabilization in H2 2026, which is an expectation, not a result.</li>
+  <li><strong>Diagnostic transition gap.</strong> Reported revenue falls now on the QuidelOrtho unwind, while the replacement platforms are 2030-dated. Expect several quarters of optically poor numbers.</li>
+  <li><strong>Execution concentration.</strong> Egypt, Biotest and fibrinogen are each carrying a piece of the margin story at once; management has already had to swat down rumors about Egypt ramp-up.</li>
+  <li><strong>FX translation.</strong> With most collection and sales in dollars and reporting in euros, a soft dollar has turned positive constant-currency quarters into reported declines, as in Q1 2026 (−4.8% reported, +3.3% cc).</li>
+</ol>
+
+<h2>Sources</h2>
+<ol class="src">
+  <li><a href="https://www.grifols.com/documents/6155530/8323736/260226-PR-EN.pdf/ad719820-2b98-30a4-5f3b-9b361741e5d9?t=1772121466142">Grifols FY2025 results (Feb 26, 2026)</a></li>
+  <li><a href="https://www.grifols.com/documents/6155538/8482395/np-pr-20260507-en.pdf/fe2cacc1-3493-594d-8e06-f2b5b9202442?t=1778167102986">Grifols Q1 2026 results (May 7, 2026)</a></li>
+  <li><a href="https://www.grifols.com/documents/6155538/8719975/np-pr-20260728-en.pdf/2a8a031d-42bf-7bb1-4c3d-2a6fe003511a?t=1785251620623">Grifols H1 2026 results (Jul 28, 2026)</a></li>
+  <li><a href="https://www.grifols.com/en/h1-2026-financial-results">Grifols: H1 2026 financial results hub</a></li>
+  <li><a href="https://ca.investing.com/news/transcripts/earnings-call-transcript-grifols-holds-guidance-as-h1-2026-cash-flow-improves-93CH-4757790">H1 2026 earnings call transcript (Investing.com)</a></li>
+  <li><a href="https://www.investing.com/news/earnings/spanish-drugmaker-grifols-post-jump-in-2025-profit-4529036">Grifols falls 6% after skipping 2026 revenue target (Investing.com)</a></li>
+  <li><a href="https://www.tipranks.com/stocks/grfs/market-cap">TipRanks: GRFS market cap and EV (Oct 6, 2026)</a></li>
+  <li><a href="https://www.google.com/finance/quote/GRF:BME">Google Finance: BME:GRF quote</a></li>
+  <li><a href="https://www.ctvnews.ca/health/article/private-clinic-pauses-plasma-collection-months-after-two-donors-die/">CTV News: Grifols pauses Canadian plasma collection after two donor deaths</a></li>
+  <li><a href="https://www.theglobeandmail.com/canada/article-grifols-blood-plasma-collection-canada-donation-centres-paused/">Globe and Mail: collection paused across Canada</a></li>
+  <li><a href="https://refdesk.ca/blog/grifols-winnipeg-plasma-licence-suspended-september-2026-donors-guide">Health Canada suspends Winnipeg plasma licence (Sept 2026)</a></li>
+  <li><a href="https://www.grifols.com/en/view-news/-/news/grifols-board-of-directors-announces-termination-of-acquisition-discussions-with-brookfield">Grifols: termination of Brookfield acquisition discussions</a></li>
+  <li><a href="https://en.ara.cat/economy/grifols-shares-soar-14-ahead-of-possible-second-takeover-bid-from-brookfield_1_5335397.html">Ara: reported second Brookfield approach (~€7B, Apr 2025)</a></li>
+  <li><a href="https://www.cnmv.es/portal/otra-informacion-relevante/resultado-oir?nif=A58389123&amp;lang=en">CNMV: Grifols regulatory filings</a></li>
+</ol>
+
+<div class="foot">Prepared by Productivity Advisors · Public-source research as of October 6, 2026 · Market data intraday and subject to change; dual-class structure means market-cap figures differ by provider. Not investment advice.</div>
+</main>
+
+</body></html>

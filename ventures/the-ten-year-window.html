@@ -1,0 +1,643 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Ten-Year Window</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Roboto+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FCFBF8;
+  --surface:#FFFFFF;
+  --story:#EFF3F8;
+  --band:#132A48;
+  --band-ink:#E9EFF6;
+  --band-soft:#A2B8D2;
+  --ink:#1A2433;
+  --ink-soft:#566271;
+  --ink-faint:#8C96A3;
+  --heading:#14304F;
+  --accent:#A2762C;
+  --accent-soft:#F5EDDE;
+  --money:#1C5A45;
+  --money-soft:#E7F0EC;
+  --flag:#8C3826;
+  --flag-soft:#F8ECE9;
+  --rule:#DDE2E9;
+  --rule-strong:#B6C1D0;
+
+  --f-sans:'Google Sans','Google Sans Text',Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --f-serif:Newsreader,Georgia,'Times New Roman',serif;
+  --f-mono:'Roboto Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:clamp(20px,4vw,52px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D151F;--surface:#141F2D;--story:#1A2636;--band:#091422;
+    --band-ink:#DDE7F3;--band-soft:#8FA8C6;
+    --ink:#E0E7F0;--ink-soft:#A5B1C0;--ink-faint:#7A8694;--heading:#9DBDE6;
+    --accent:#D4A55A;--accent-soft:#2B2418;
+    --money:#6FC2A2;--money-soft:#13291F;
+    --flag:#DB8D74;--flag-soft:#2D1C17;
+    --rule:#27354B;--rule-strong:#3C4D69;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D151F;--surface:#141F2D;--story:#1A2636;--band:#091422;
+  --band-ink:#DDE7F3;--band-soft:#8FA8C6;
+  --ink:#E0E7F0;--ink-soft:#A5B1C0;--ink-faint:#7A8694;--heading:#9DBDE6;
+  --accent:#D4A55A;--accent-soft:#2B2418;
+  --money:#6FC2A2;--money-soft:#13291F;
+  --flag:#DB8D74;--flag-soft:#2D1C17;
+  --rule:#27354B;--rule-strong:#3C4D69;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);
+  font-size:17.5px;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad)}
+p{margin:0 0 1.05em;max-width:64ch}
+p:last-child{margin-bottom:0}
+strong{font-weight:650}
+em{font-style:italic}
+
+/* ---------- masthead ---------- */
+.masthead{background:var(--band);color:var(--band-ink);padding:clamp(40px,6vw,76px) 0 clamp(34px,5vw,58px)}
+.kicker{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--band-soft);margin:0 0 20px}
+h1{font-size:clamp(40px,6.6vw,74px);line-height:1.0;font-weight:800;letter-spacing:-.032em;
+  margin:0 0 22px;color:var(--band-ink);text-wrap:balance}
+.deck{font-family:var(--f-serif);font-size:clamp(18px,2.1vw,22px);line-height:1.52;
+  color:var(--band-soft);max-width:58ch;margin:0}
+.deck strong{color:var(--band-ink);font-weight:500}
+
+/* ---------- timeline band ---------- */
+.timeline{background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tl-inner{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--rule)}
+.tl-step{background:var(--surface);padding:18px 16px 20px;display:flex;flex-direction:column;gap:5px}
+.tl-age{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--accent)}
+.tl-no{font-size:26px;font-weight:750;color:var(--heading);letter-spacing:-.03em;line-height:1}
+.tl-t{font-size:13.5px;line-height:1.35;color:var(--ink-soft)}
+@media (max-width:780px){.tl-inner{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(40px,5.5vw,70px) 0}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.025em;line-height:1.12;
+  color:var(--heading);margin:0 0 16px;text-wrap:balance}
+h3{font-size:19px;font-weight:650;margin:0 0 10px;color:var(--ink)}
+.eyebrow{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.lede{font-size:19.5px;color:var(--ink-soft);max-width:60ch}
+
+/* cast table */
+.cast{overflow-x:auto;margin:30px 0 0;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+caption{text-align:left;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);padding:14px 18px 2px}
+th,td{padding:10px 18px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:var(--f-mono);font-size:10px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);background:var(--story);
+  border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- chapters ---------- */
+.chapter{border-top:2px solid var(--rule-strong);padding:clamp(34px,4.5vw,54px) 0}
+.ch-head{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.ch-no{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;
+  color:var(--band-ink);background:var(--band);padding:5px 10px;border-radius:3px;white-space:nowrap}
+.ch-age{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent)}
+.ch-title{font-size:clamp(25px,3.2vw,34px);font-weight:700;letter-spacing:-.025em;
+  color:var(--heading);margin:10px 0 0;line-height:1.14;text-wrap:balance;width:100%}
+
+.story{background:var(--story);border-left:3px solid var(--rule-strong);
+  padding:24px clamp(20px,3vw,32px);margin:26px 0}
+.story p{font-family:var(--f-serif);font-size:19px;line-height:1.62;max-width:62ch;color:var(--ink)}
+.story p:first-child::first-letter{font-size:1em}
+
+.part{margin-top:30px}
+.part-lab{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-faint);margin:0 0 10px}
+
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:14px}
+ol.steps li{counter-increment:s;padding-left:38px;position:relative;max-width:62ch}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;
+  width:25px;height:25px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);
+  font-family:var(--f-mono);font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center}
+
+ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
+ul.plain li{padding-left:19px;position:relative;max-width:62ch}
+ul.plain li::before{content:"";position:absolute;left:0;top:.66em;width:8px;height:1.5px;background:var(--rule-strong)}
+
+.worth{background:var(--money-soft);border-left:3px solid var(--money);
+  padding:20px clamp(18px,2.6vw,26px);margin-top:28px;
+  display:flex;gap:clamp(18px,3vw,34px);flex-wrap:wrap;align-items:flex-start}
+.worth .part-lab{color:var(--money)}
+.worth-fig{font-size:38px;font-weight:780;letter-spacing:-.035em;color:var(--money);
+  font-variant-numeric:tabular-nums;line-height:1;flex:none}
+.worth-txt{flex:1 1 320px;min-width:0}
+.worth-txt p{font-size:16px;max-width:52ch;color:var(--ink)}
+
+.watch{background:var(--flag-soft);border-left:3px solid var(--flag);
+  padding:17px clamp(18px,2.6vw,24px);margin-top:20px}
+.watch .part-lab{color:var(--flag)}
+.watch p,.watch li{font-size:16px}
+
+.youcheck{border:1px solid var(--rule);background:var(--surface);padding:20px clamp(18px,2.6vw,24px);margin-top:22px}
+.youcheck .part-lab{color:var(--heading)}
+.youcheck li{font-size:16px;color:var(--ink-soft)}
+
+/* ---------- closing ---------- */
+.closing{background:var(--band);color:var(--band-ink)}
+.closing h2{color:var(--band-ink)}
+.closing p{color:var(--band-soft)}
+.closing strong{color:var(--band-ink);font-weight:600}
+.closing .eyebrow{color:var(--accent)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);margin:30px 0 26px}
+.tally-i{background:var(--band);padding:20px 18px;display:flex;flex-direction:column;gap:5px}
+.tally-f{font-size:27px;font-weight:750;letter-spacing:-.03em;color:#E2B666;
+  font-variant-numeric:tabular-nums;line-height:1}
+.tally-l{font-size:13.5px;color:var(--band-soft);line-height:1.42}
+
+.footnote{font-size:14px;color:var(--ink-soft);max-width:76ch;line-height:1.6}
+.footnote a{color:var(--heading)}
+
+a{color:var(--heading);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--bg:#fff;--surface:#fff;--story:#F0F3F8;--rule:#C9D1DB;--rule-strong:#9AA7B6;
+        --ink:#111;--ink-soft:#3E4753;--heading:#123054;--band:#123054}
+  body{font-size:10.5pt;line-height:1.52}
+  .wrap{max-width:none;padding:0 13mm}
+  @page{margin:13mm 0}
+  .masthead{background:#fff;color:var(--ink);padding:0 0 16px;border-bottom:3px solid var(--band)}
+  .masthead h1{color:var(--band)!important}
+  .deck,.kicker{color:var(--ink-soft)!important}
+  .deck strong{color:var(--band)!important}
+  section{padding:16px 0}
+  .chapter{break-inside:avoid;page-break-inside:avoid;break-before:page;padding:0 0 16px}
+  .timeline,.cast,.worth,.watch,.story,.youcheck,.tally{break-inside:avoid}
+  .closing{background:#fff;color:var(--ink);break-before:page}
+  .closing h2,.closing strong{color:var(--band)!important}
+  .closing p{color:var(--ink-soft)}
+  .tally{background:var(--rule);border-color:var(--rule)}
+  .tally-i{background:#fff}
+  .tally-f{color:var(--band)}
+  .tally-l{color:var(--ink-soft)}
+  .story p{font-size:11pt}
+  .worth-fig{font-size:26pt}
+  table{min-width:0;font-size:9pt}
+  a{text-decoration:none;color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Productivity Advisors &nbsp;·&nbsp; A guide for people approaching retirement</p>
+    <h1>The Ten-Year Window</h1>
+    <p class="deck">Between the day you stop working and the day the government starts making you take money out of your retirement account, there is a gap of about ten years. <strong>It is the most valuable decade of your financial life, and almost nobody uses it.</strong> Here is what happened to one couple who did.</p>
+  </div>
+</header>
+
+<div class="timeline">
+  <div class="wrap">
+    <div class="tl-inner">
+      <div class="tl-step"><span class="tl-age">Age 63</span><span class="tl-no">1</span><span class="tl-t">The window opens</span></div>
+      <div class="tl-step"><span class="tl-age">Age 64</span><span class="tl-no">2</span><span class="tl-t">Give once, not every year</span></div>
+      <div class="tl-step"><span class="tl-age">63–73</span><span class="tl-no">3</span><span class="tl-t">Where the cliffs are</span></div>
+      <div class="tl-step"><span class="tl-age">Age 68</span><span class="tl-no">4</span><span class="tl-t">The conversation nobody has</span></div>
+      <div class="tl-step"><span class="tl-age">Age 73</span><span class="tl-no">5</span><span class="tl-t">The window closes</span></div>
+      <div class="tl-step"><span class="tl-age">Age 86</span><span class="tl-no">6</span><span class="tl-t">What the children get</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Meet the couple</p>
+    <h2>Paul and Janet are not rich. They are comfortable, and they are about to make an expensive mistake.</h2>
+    <p class="lede">Paul is 63 and just retired from a logistics company. Janet is 61 and retired two years ago. They have no debt, two grown children, and a plan that sounds responsible: live off savings, leave the retirement account alone, and let it grow.</p>
+    <p>That plan will cost them somewhere north of $400,000.</p>
+    <p>Not because they did anything reckless. Because leaving the retirement account alone is exactly the wrong thing to do in the one decade when touching it is cheap — and nobody told them, because nobody is paid to.</p>
+
+    <div class="cast">
+      <table>
+        <caption>What they have</caption>
+        <thead><tr><th>Where the money is</th><th class="num">Amount</th><th>What that means for tax</th></tr></thead>
+        <tbody>
+          <tr><td>Paul's 401(k), rolled to an IRA</td><td class="num">$1,800,000</td><td>Never been taxed. Every dollar out is ordinary income.</td></tr>
+          <tr><td>Joint brokerage account</td><td class="num">$500,000</td><td>Already taxed. Includes $130,000 of company stock bought for $28,000.</td></tr>
+          <tr><td>Roth IRA and cash</td><td class="num">$200,000</td><td>Already taxed. Comes out free, forever.</td></tr>
+          <tr><td>Home</td><td class="num">$900,000</td><td>Paid off.</td></tr>
+          <tr><td>Social Security, if they wait until 70</td><td class="num">$96,000/yr</td><td>Starts in 2033.</td></tr>
+          <tr><td>What they spend</td><td class="num">$110,000/yr</td><td>Coming out of the brokerage account for now.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:24px">Here is the thing to notice: from 2026 until Social Security starts, <strong>Paul and Janet have almost no taxable income.</strong> They are living on money that was already taxed. On paper, this comfortable couple looks poor.</p>
+    <p>That is the window. It is open right now, and it closes on Paul's 73rd birthday.</p>
+  </div>
+</section>
+
+<!-- ===== CH 1 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 1</span><span class="ch-age">Age 63 · The window opens</span>
+      <h2 class="ch-title">Pay the tax now, while it's on sale</h2>
+    </div>
+
+    <div class="story">
+      <p>Paul's accountant mentions, almost in passing, that at 73 he will have to start taking money out of the IRA whether he wants it or not. Paul does the arithmetic on a napkin. The account is $1.8 million now. Growing at a reasonable clip, it will be about <strong>$3.2 million</strong> in ten years. The government will then require him to withdraw roughly <strong>$122,000 in the first year alone</strong> — and more every year after.</p>
+      <p>Add Social Security, and Paul and Janet will have over $200,000 of income at age 73, in a higher tax bracket than they were ever in while working. They will be paying more tax in retirement than they did during their careers, on money they do not need and did not ask for.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>A traditional 401(k) or IRA is not really your money yet. It is your money <em>and the government's money</em>, mixed together, and the split has not been settled. Every year you delay, the pot grows — and so does the government's share.</p>
+      <p>You get to choose when to settle up. If you settle in a year when your income is high, you settle at a high rate. If you settle in a year when your income is near zero — like the year after you retire — you settle at a low one.</p>
+      <p>Moving money from a traditional IRA into a Roth IRA is how you settle. It's called a <strong>Roth conversion</strong>. You pay the tax this year, and from then on that money is yours alone: it grows tax-free, comes out tax-free, and the government never asks you to withdraw it.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What Paul and Janet did</p>
+      <ol class="steps">
+        <li>Worked out how much income they could take on this year before it got expensive. For them, the ceiling was <strong>$205,000</strong> — more on where that number comes from in Chapter 3.</li>
+        <li>Moved $205,000 from the traditional IRA into a Roth IRA. On paper it looks like they earned $205,000. In reality, nothing left the family.</li>
+        <li>Paid the tax — about <strong>$30,000</strong> — out of the brokerage account, not out of the converted money. This matters. Paying from the conversion shrinks the thing you are trying to grow.</li>
+        <li>Did it again the next year. And the next. Ten years running, recalculating the ceiling each January.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$232,000</span>
+      <div class="worth-txt">
+        <p class="part-lab">What it was worth</p>
+        <p>Over ten years they moved <strong>$2.05 million</strong> into the Roth and paid about <strong>$300,000</strong> in tax — an effective rate of <strong>14.7%</strong>. Those same dollars, left alone and withdrawn later, would have been taxed at roughly 26% — about <strong>$533,000</strong>. And their first required withdrawal at 73 drops from $122,000 to about $13,600.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>There is no undo.</strong> Until 2018 you could reverse a conversion you regretted. You can't anymore. Convert deliberately, not optimistically.</li>
+        <li><strong>Pay the tax from outside the account.</strong> If you're under 59½ and pay the tax out of the IRA, you also owe a penalty on that part.</li>
+        <li><strong>This is a ten-year job, not a one-time decision.</strong> The right number changes every year as the brackets move and the account grows.</li>
+      </ul>
+    </div>
+
+    <div class="youcheck">
+      <p class="part-lab">Is this you?</p>
+      <ul class="plain">
+        <li>You're between 58 and 72 and either retired or close to it.</li>
+        <li>More than half your savings sits in a traditional 401(k), 403(b), or IRA.</li>
+        <li>You haven't started Social Security yet, or you're about to delay it.</li>
+        <li>Your taxable income this year is a lot lower than it was three years ago.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CH 2 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 2</span><span class="ch-age">Age 64 · Give once, not every year</span>
+      <h2 class="ch-title">The $8,000 they gave away for free — and how it became $22,000</h2>
+    </div>
+
+    <div class="story">
+      <p>Paul and Janet give about $8,000 a year — their church, a food bank, the hospital where Janet volunteered. They have done it for thirty years and they have never once gotten a tax break for it.</p>
+      <p>They assume this is because charitable giving isn't deductible anymore. It is. The reason is subtler and more annoying: a couple only gets a tax benefit from giving if their deductions add up to more than the standard deduction, which in 2026 is <strong>$32,200</strong>. With no mortgage and capped state taxes, their $8,000 of giving never gets them close. It vanishes into the gap.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>The tax code doesn't care how generous you are. It cares how generous you are <em>in a single calendar year</em>. Giving $8,000 a year for ten years produces nothing. Giving $80,000 in one year produces a large deduction.</p>
+      <p>So you want to compress. But you don't want to hand a charity ten years of money at once and leave them to budget around it — and you probably don't want to decide today who gets it in 2034.</p>
+      <p>A <strong>donor-advised fund</strong> solves exactly this. It's a charitable account you open in about twenty minutes at Fidelity, Schwab, or a community foundation. You put money in and take the deduction immediately. The money is irrevocably committed to charity — but <em>which</em> charity, and <em>when</em>, you decide later, at your own pace. From the charity's side, nothing changes: the same checks arrive on the same schedule.</p>
+      <p>And there's a second move stacked on top. Instead of giving cash, you give <strong>appreciated stock</strong> — shares worth far more than you paid. You deduct the full market value, and the gain is never taxed by anyone. Not by you, not by the charity.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What Paul and Janet did</p>
+      <ol class="steps">
+        <li>Opened a donor-advised fund online. No lawyer, no fee to open.</li>
+        <li>Transferred <strong>$65,000</strong> of Paul's old company stock into it — shares they had paid $14,000 for. They never sold the stock, so they never triggered the gain.</li>
+        <li>Took the deduction in the same year as a Roth conversion, so it had a large pile of income to offset.</li>
+        <li>Kept granting their usual $8,000 a year out of the fund. Their church noticed nothing.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$21,700</span>
+      <div class="worth-txt">
+        <p class="part-lab">What it was worth</p>
+        <p>About <strong>$14,100</strong> of income tax saved, because the deduction offset conversion income they'd otherwise have paid 22% on. Plus roughly <strong>$7,650</strong> of capital gains tax that now will never be paid by anyone. And eight years of their giving is pre-funded and out of their estate.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>There's a ceiling on stock gifts.</strong> In any one year you can deduct appreciated stock only up to 30% of your income. That's why their gift was $65,000 and not $130,000. Anything above the cap carries forward five years — it isn't lost, just delayed.</li>
+        <li><strong>New in 2026:</strong> the first 0.5% of your income in charitable gifts isn't deductible at all. One more reason to give in large lumps rather than thin slices.</li>
+        <li><strong>It helps your tax bill, not your Medicare premium.</strong> Medicare looks at your income <em>before</em> deductions, so this won't keep you under the lines in Chapter 3.</li>
+        <li><strong>It's one-way.</strong> Money in a donor-advised fund is gone. You direct where it goes; you can't take it back.</li>
+      </ul>
+    </div>
+
+    <div class="youcheck">
+      <p class="part-lab">Is this you?</p>
+      <ul class="plain">
+        <li>You give to charity every year and have never seen it change your tax bill.</li>
+        <li>You hold stock or a fund worth much more than you paid for it.</li>
+        <li>You have one year coming up with unusually high income — a conversion, a sale, a bonus.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CH 3 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 3</span><span class="ch-age">Ages 63–73 · Where the cliffs are</span>
+      <h2 class="ch-title">One extra dollar of income can cost you $2,297</h2>
+    </div>
+
+    <div class="story">
+      <p>Paul wants to convert as much as possible, so his first instinct is to fill the 22% tax bracket right to the top — which for a couple means about <strong>$243,600</strong> of income.</p>
+      <p>That instinct is wrong, and the reason has nothing to do with income tax.</p>
+      <p>Medicare premiums are not the same for everyone. Above certain income lines, they go up — a surcharge called IRMAA. And it is not a gradual slope. It's a <strong>cliff</strong>. At $218,000 of income a couple pays the standard premium. At $218,001 — one dollar more — they pay an extra <strong>$2,297 that year</strong>. For one dollar.</p>
+      <p>The tax bracket said $243,600. Medicare said $218,000. <strong>Medicare was the real ceiling</strong>, and it was $25,600 lower.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>Most people picture the tax system as a ramp: earn a bit more, pay a bit more. For income tax that's true. But bolted onto the income tax are a series of thresholds that behave like trapdoors — cross by a dollar and a whole cost switches on.</p>
+      <ul class="plain">
+        <li><strong>The Medicare surcharge (IRMAA).</strong> Five cliffs. The first costs a couple $2,297 a year; the highest costs $13,872. And it's judged on your income from <em>two years ago</em> — so a conversion at 63 shows up as a higher premium at 65, long after you've forgotten about it.</li>
+        <li><strong>The 0% capital gains bracket.</strong> If a couple's taxable income stays under $98,900, long-term gains are taxed at <em>nothing</em>. You can sell an appreciated stock, pay zero, and buy it right back at the new higher cost. It's a fresh start on that position, for free.</li>
+        <li><strong>Social Security taxation.</strong> How much of your benefit is taxed depends on your other income. More income makes more of your Social Security taxable — a second tax hiding inside the first.</li>
+      </ul>
+      <p>And here is the trade nobody mentions: <strong>you cannot do a large conversion and harvest gains at 0% in the same year.</strong> The conversion fills exactly the space the 0% rate needs empty. Every year you have to pick one.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What Paul and Janet did</p>
+      <ol class="steps">
+        <li>Set their annual conversion to land just <em>under</em> the first Medicare cliff — $205,000, leaving a small buffer for year-end dividends they couldn't predict.</li>
+        <li>In two years when the market was down and conversions were less attractive, converted little, kept income under $98,900, and sold appreciated stock at <strong>zero</strong> capital gains tax instead.</li>
+        <li>Re-ran the numbers every November, before year-end, when there was still time to adjust.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$2,297</span>
+      <div class="worth-txt">
+        <p class="part-lab">What one line is worth</p>
+        <p>That's the cost of the first Medicare cliff, for a couple, for one year — triggered by a single dollar. The higher cliffs run to <strong>$13,872</strong>. Add the gain-harvesting years and the Social Security effect, and managing these lines across a 25-year retirement is commonly worth <strong>$75,000 to $200,000</strong>.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>The two-year delay is the trap.</strong> People convert aggressively at 63 and 64, then open a Medicare bill at 65 and 66 they can't connect to anything they did.</li>
+        <li><strong>Sometimes you should cross a line on purpose.</strong> Paying $2,297 to convert another $40,000 at a low rate is a good trade. The mistake isn't crossing — it's crossing by $800 for no reason.</li>
+        <li><strong>Dividends and capital gains distributions land in December</strong>, after most people have stopped paying attention. They're what pushes a carefully planned year over a line.</li>
+      </ul>
+    </div>
+
+    <div class="youcheck">
+      <p class="part-lab">Is this you?</p>
+      <ul class="plain">
+        <li>You're on Medicare, or will be within two years.</li>
+        <li>You have money in more than one kind of account and some choice about which to spend.</li>
+        <li>Your income varies year to year.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CH 4 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 4</span><span class="ch-age">Age 68 · The conversation nobody has</span>
+      <h2 class="ch-title">The tax bill that goes up when your spouse dies</h2>
+    </div>
+
+    <div class="story">
+      <p>Here is something no one tells couples, and it is worth saying plainly.</p>
+      <p>When one spouse dies, the household's income barely changes. The pensions continue. The required withdrawals continue. The portfolio keeps paying what it paid. The survivor loses one Social Security check and keeps the larger one.</p>
+      <p>But the following April, that person files a tax return as <strong>single</strong>. The standard deduction is cut in half. The brackets are roughly half as wide, so the same income reaches higher rates. The Medicare income lines are half what they were.</p>
+      <p>Janet, on $165,000 of income, would pay about <strong>$9,900</strong> more in federal income tax every year, plus roughly <strong>$2,900</strong> more for Medicare. Nearly <strong>$13,000 a year</strong> — beginning in the year she buries her husband, and continuing for as long as she lives.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>Married couples get wider brackets. That's a real and valuable thing, and most people treat it as permanent. It isn't. It's a status that one of two outcomes will end, and the only unknown is the date.</p>
+      <p>Which reframes the whole conversion question. In Chapter 1, Paul and Janet converted because today's rates were lower than tomorrow's <em>probably</em> would be. That's a forecast. This is not a forecast. The joint brackets <strong>will</strong> be lost — and the survivor will be paying single rates on nearly the same income for a decade or more.</p>
+      <p>So every dollar converted while both are alive is a dollar that never gets taxed at the widow's rate. That is the clearest argument for doing this work now rather than someday, and it doesn't depend on predicting anything about Congress.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What Paul and Janet did</p>
+      <ol class="steps">
+        <li>Had their advisor run Janet's tax return as a single filer on the same income — on paper, while both were well. It took one afternoon and it changed how they saw the next five years.</li>
+        <li>Treated the joint brackets as a resource with an expiry date, and kept converting rather than easing off in their late sixties as most people do.</li>
+        <li>Checked that beneficiary forms were current — the IRA, the Roth, the old life insurance policy from Paul's employer that still named his mother.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$154,000</span>
+      <div class="worth-txt">
+        <p class="part-lab">What it was worth</p>
+        <p>About <strong>$12,800 a year</strong> of extra tax and Medicare cost, over a twelve-year survivorship. Most of it avoidable — but only by acting a decade earlier, while both spouses are alive. There is no version of this fixed afterward.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>It's worse when the accounts are lopsided.</strong> If most of the retirement money is in one spouse's name, the survivor inherits the whole withdrawal requirement on top of single brackets.</li>
+        <li><strong>Old beneficiary forms override your will.</strong> A retirement account goes to whoever is named on the form, full stop — not to whoever your will says. Forms from a job you left in 1998 are still in force.</li>
+        <li><strong>An age gap or a health difference makes this more urgent</strong>, not less — it shortens the runway.</li>
+      </ul>
+    </div>
+
+    <div class="youcheck">
+      <p class="part-lab">Is this you?</p>
+      <ul class="plain">
+        <li>You're married, and most of the retirement money is in one person's accounts.</li>
+        <li>There's an age gap of several years, or one of you has a health concern.</li>
+        <li>You've never seen what your return would look like filed alone.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CH 5 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 5</span><span class="ch-age">Age 73 · The window closes</span>
+      <h2 class="ch-title">After 73, give straight from the IRA — never from your checkbook</h2>
+    </div>
+
+    <div class="story">
+      <p>Janet is 76. Paul has been gone two years. The conversion window closed at 73 and the required withdrawals have started — about $50,000 a year she doesn't need and can't refuse.</p>
+      <p>She still gives to the same church and the same food bank. She still gets no tax benefit for it: as a single filer her standard deduction swamps her deductions, same as always.</p>
+      <p>Her income this year will be about <strong>$140,000</strong>. The Medicare line sits at $137,000. She is going to cross it by $3,000 and pay a year of higher premiums for the privilege.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>There's a rule that almost nobody over 70 uses, and it is the best deal in the tax code for people in Janet's position.</p>
+      <p>From age 70½, you can instruct your IRA custodian to send money <strong>directly to a charity</strong> — up to $111,000 a year. It's called a qualified charitable distribution. It counts toward your required withdrawal. And here is the part that matters: <strong>it never appears in your income at all.</strong></p>
+      <p>That's different from a deduction, and the difference is everything. A deduction reduces your income <em>after</em> it's been counted — after Medicare has looked at it, after Social Security taxation has been figured. A qualified charitable distribution means the money was never counted in the first place. It steps around every threshold at once.</p>
+      <p>Which is why, in 2026, this quietly became the best way to give for anyone past 70½. Congress added new restrictions to charitable <em>deductions</em> this year. None of them apply here, because this isn't a deduction.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What Janet did</p>
+      <ol class="steps">
+        <li>Called her IRA custodian and asked for a qualified charitable distribution form. No lawyer, no cost, about fifteen minutes.</li>
+        <li>Sent <strong>$4,000</strong> directly to her church — money she was giving anyway, just routed differently.</li>
+        <li>Her income dropped from $140,000 to $136,000, landing under the Medicare line.</li>
+        <li>Set it up as a standing instruction so it happens every year without her thinking about it.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$2,696</span>
+      <div class="worth-txt">
+        <p class="part-lab">What it was worth</p>
+        <p>About <strong>$1,736</strong> of Medicare premiums avoided by staying under the line, plus <strong>$960</strong> of income tax on money that never counted as income. On a $4,000 gift she was making regardless — roughly <strong>two-thirds of the gift paid for itself.</strong> Every year, for the rest of her life.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>It cannot go to a donor-advised fund</strong> — the very thing from Chapter 2 — or to a private foundation. It must go to an operating charity. This is the single most common mistake, and it can't be fixed afterward.</li>
+        <li><strong>The money must go custodian-to-charity.</strong> If the check is made out to you and you write your own check, it doesn't count. It's now just income.</li>
+        <li><strong>Do it before taking your required withdrawal</strong>, not after. Once the withdrawal has landed in your account as income, it's income.</li>
+        <li><strong>70½ is a real date, not an age.</strong> Six months after your 70th birthday — not January of that year.</li>
+      </ul>
+    </div>
+
+    <div class="youcheck">
+      <p class="part-lab">Is this you?</p>
+      <ul class="plain">
+        <li>You're 70½ or older with money in a traditional IRA.</li>
+        <li>You give to charity and don't itemize — which is most people.</li>
+        <li>Your income is near one of the Medicare lines.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CH 6 ===== -->
+<article class="chapter">
+  <div class="wrap">
+    <div class="ch-head">
+      <span class="ch-no">Chapter 6</span><span class="ch-age">Age 86 · What the children get</span>
+      <h2 class="ch-title">The worst thing to inherit, and the best thing to leave</h2>
+    </div>
+
+    <div class="story">
+      <p>Janet dies at 86, twelve years after Paul. Megan is 54 and a nurse practitioner earning $160,000. Scott is 51, a software manager, earning $220,000. Both are at the peak of their careers and in the highest brackets they will ever occupy.</p>
+      <p>They inherit two things that look identical on a statement and behave nothing alike.</p>
+      <p>The <strong>$600,000 Roth</strong> — the one Paul and Janet built, conversion by conversion, across that ten-year window — arrives tax-free. The children must empty it within ten years, but they will not pay a cent on any of it.</p>
+      <p>The <strong>$900,000 traditional IRA</strong> is a different animal. They must empty that within ten years too — about $45,000 a year each, landing on top of salaries that are already high. Scott's share is taxed at 32%. Between them, roughly <strong>$261,000</strong> goes to the IRS.</p>
+      <p>Had Paul and Janet never converted, that $600,000 would have been traditional money too — and about <strong>$174,000</strong> more would have gone the same way.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What's actually going on</p>
+      <p>The rules changed in 2020 and most people's plans never caught up. A child who inherits a traditional IRA used to be able to stretch withdrawals across their whole life. Now they have ten years — and if the parent had already started required withdrawals, the child must take money out <em>every year</em> within those ten, not just by the end.</p>
+      <p>Which produces a strange result: a parent spends thirty years deferring tax to be helpful, and the deferral lands on a child in a higher bracket than the parent was ever in. The gift arrives pre-taxed at the worst possible rate.</p>
+      <p>There's also a simpler idea hiding here. Different assets are taxed differently in different hands. Match each one to whoever is taxed least on it:</p>
+      <ul class="plain">
+        <li><strong>A traditional IRA left to charity</strong> is received tax-free, because charities pay no income tax. The same account left to a high-earning child loses a third.</li>
+        <li><strong>A taxable brokerage account left to a child</strong> gets its cost basis reset to the value on the day you die. A lifetime of gains simply disappears. That account is the best thing to leave to a person.</li>
+      </ul>
+      <p>Leave the IRA to charity and the brokerage account to the kids, and you've created real money by doing nothing but changing which name is on which form.</p>
+    </div>
+
+    <div class="part">
+      <p class="part-lab">What Paul and Janet did</p>
+      <ol class="steps">
+        <li>Converted steadily for a decade, so that what passed to the children was mostly Roth rather than traditional.</li>
+        <li>Named the donor-advised fund as beneficiary of the remaining traditional IRA, and the children as beneficiaries of the brokerage account.</li>
+        <li>Talked to Megan and Scott about it — once, awkwardly, and then it was done. Both children knew what was coming and when.</li>
+      </ol>
+    </div>
+
+    <div class="worth">
+      <span class="worth-fig">$174,000</span>
+      <div class="worth-txt">
+        <p class="part-lab">What it was worth</p>
+        <p>The tax the children never paid on the $600,000 that had been converted to Roth. Matching the right assets to the right recipients added roughly as much again. The whole decade of work in Chapter 1 shows up here, in somebody else's tax return, years later.</p>
+      </div>
+    </div>
+
+    <div class="watch">
+      <p class="part-lab">Watch out for</p>
+      <ul class="plain">
+        <li><strong>The annual withdrawal requirement inside the ten years surprises people.</strong> Many beneficiaries assume they can wait until year ten. If the parent had started withdrawals, they can't, and the penalty is real.</li>
+        <li><strong>Splitting everything evenly is rarely optimal</strong> when children are in very different brackets.</li>
+        <li><strong>A spouse is different.</strong> A surviving husband or wife can roll an IRA into their own and is not subject to the ten-year rule. This chapter is about children.</li>
+      </ul>
+    </div>
+
+    <div class="youcheck">
+      <p class="part-lab">Is this you?</p>
+      <ul class="plain">
+        <li>You have more than $500,000 in traditional retirement accounts.</li>
+        <li>Your children earn good salaries.</li>
+        <li>You give to charity and plan to leave something behind.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="wrap">
+    <p class="eyebrow">Adding it up</p>
+    <h2>Six decisions, one decade, and nothing that required a lawyer</h2>
+    <p class="lede" style="color:var(--band-soft)">Not one of these six moves needed a trust, a lawyer, or a complicated structure. Every one of them was a form, a phone call, or a decision about a number — and together they were worth more than most people's retirement savings.</p>
+
+    <div class="tally">
+      <div class="tally-i"><span class="tally-f">$232,000</span><span class="tally-l">Tax saved by converting during the window</span></div>
+      <div class="tally-i"><span class="tally-f">$21,700</span><span class="tally-l">From one donor-advised fund gift</span></div>
+      <div class="tally-i"><span class="tally-f">$154,000</span><span class="tally-l">The widow's penalty, largely avoided</span></div>
+      <div class="tally-i"><span class="tally-f">$174,000</span><span class="tally-l">Tax the children never paid</span></div>
+    </div>
+
+    <p><strong>An honest note about that arithmetic:</strong> these figures overlap and should not simply be added together. The widow's penalty and the children's tax savings are both <em>consequences</em> of the conversions in Chapter 1 — they're the same decision showing up in three places over twenty years. The combined effect for Paul and Janet lands somewhere around <strong>$400,000</strong>, not $580,000. Anyone who adds those four numbers for you is selling something.</p>
+
+    <p>The other honest note: Chapters 1, 3 and 4 have nothing to <em>set up</em>. There's no account to open and no form that finishes the job. Their value is entirely in getting the number right, year after year, as the brackets move and the balances change and the rules get rewritten — as they were this January, and the January before that.</p>
+
+    <p>That is the part people can't easily do alone. Not because it's complicated to understand — you've just read all of it — but because it has to be redone every single year, and being off by $20,000 on one line costs real money.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="footnote">
+      Paul and Janet are composite, not real. Their figures are modelled using 2026 federal brackets, the 2026 standard deduction, published IRMAA thresholds, and IRS life expectancy tables, and are illustrative rather than predictive — results vary substantially with state of residence, cost basis, timing, and investment returns. Figures are current as of October 2026 and reflect the One Big Beautiful Bill Act and SECURE 2.0; several change every January. This guide is educational and is not tax, legal, or investment advice. Before acting on any of it, confirm the numbers for your own situation with a qualified tax professional — particularly Roth conversions, which cannot be reversed.
+    </p>
+  </div>
+</section>
+
+</body></html>

@@ -1,0 +1,518 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>Mixpanel Tearsheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --navy:      #1E2761;
+    --navy-deep: #141B47;
+    --ink:       #15182C;
+    --slate:     #5A6180;
+    --hairline:  #DCDFEC;
+    --paper:     #FFFFFF;
+    --mist:      #F5F6FB;
+    --band:      #1E2761;
+    --band-ink:  #EEF0FA;
+    --band-dim:  #A7AECF;
+    --pos:       #0E6F5C;
+    --pos-bg:    #E9F5F1;
+    --neg:       #A32F4B;
+    --neg-bg:    #FBECEF;
+    --opp:       #2B4FA8;
+    --opp-bg:    #ECF0FC;
+    --cau:       #8A5A00;
+    --cau-bg:    #FBF2E2;
+    --sans: "Google Sans", "Google Sans Text", "Product Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --navy:      #A9B6F0;
+      --navy-deep: #C3CCF7;
+      --ink:       #E7E9F5;
+      --slate:     #9AA2C0;
+      --hairline:  #2C3157;
+      --paper:     #101326;
+      --mist:      #171B33;
+      --band:      #1A2050;
+      --band-ink:  #E7EAF8;
+      --band-dim:  #97A0C8;
+      --pos:       #6FD4B8;
+      --pos-bg:    #13312B;
+      --neg:       #F093A9;
+      --neg-bg:    #381A23;
+      --opp:       #9DB6F5;
+      --opp-bg:    #17224A;
+      --cau:       #E8BE72;
+      --cau-bg:    #33280F;
+    }
+  }
+  :root[data-theme="dark"] {
+    --navy:      #A9B6F0;
+    --navy-deep: #C3CCF7;
+    --ink:       #E7E9F5;
+    --slate:     #9AA2C0;
+    --hairline:  #2C3157;
+    --paper:     #101326;
+    --mist:      #171B33;
+    --band:      #1A2050;
+    --band-ink:  #E7EAF8;
+    --band-dim:  #97A0C8;
+    --pos:       #6FD4B8;
+    --pos-bg:    #13312B;
+    --neg:       #F093A9;
+    --neg-bg:    #381A23;
+    --opp:       #9DB6F5;
+    --opp-bg:    #17224A;
+    --cau:       #E8BE72;
+    --cau-bg:    #33280F;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet { max-width: 940px; margin: 0 auto; padding: 0 24px 72px; }
+
+  /* ---- masthead ---- */
+  .masthead {
+    background: var(--band);
+    color: var(--band-ink);
+    margin: 0 -24px 40px;
+    padding: 36px 24px 28px;
+  }
+  .masthead-inner { max-width: 940px; margin: 0 auto; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--band-dim);
+    margin: 0 0 10px;
+  }
+  .masthead h1 {
+    font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    font-weight: 600;
+    margin: 0 0 6px;
+    text-wrap: balance;
+    color: #fff;
+  }
+  :root[data-theme="dark"] .masthead h1 { color: var(--band-ink); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .masthead h1 { color: var(--band-ink); }
+  }
+  .dek { font-size: 16px; color: var(--band-dim); margin: 0; max-width: 62ch; }
+
+  .keystats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.16);
+    margin-top: 26px;
+  }
+  .keystat { background: var(--band); padding: 14px 16px; }
+  .keystat .k {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--band-dim);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .keystat .v {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--band-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .keystat .sub { font-size: 12px; color: var(--band-dim); display: block; }
+
+  /* ---- sections ---- */
+  section { margin-top: 44px; }
+  h2 {
+    font-size: 13px;
+    font-family: var(--mono);
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--navy);
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    margin: 26px 0 8px;
+    color: var(--ink);
+  }
+  p { margin: 0 0 14px; max-width: 70ch; }
+  .lede { font-size: 17.5px; line-height: 1.62; }
+  ul { margin: 0 0 14px; padding-left: 20px; max-width: 70ch; }
+  li { margin-bottom: 8px; }
+  a { color: var(--navy); text-decoration-color: var(--hairline); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 2px; }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 480px; }
+  caption {
+    caption-side: bottom;
+    text-align: left;
+    font-size: 12.5px;
+    color: var(--slate);
+    padding-top: 8px;
+  }
+  th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    font-weight: 600;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--navy);
+    white-space: nowrap;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: var(--mist); }
+  td:first-child { font-weight: 500; white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---- SWOT ---- */
+  .swot { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .quad { border: 1px solid var(--hairline); border-top-width: 3px; padding: 16px 18px 6px; background: var(--paper); }
+  .quad h3 {
+    margin: 0 0 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .quad ul { padding-left: 18px; font-size: 14.5px; }
+  .quad--s { border-top-color: var(--pos); background: var(--pos-bg); }
+  .quad--s h3 { color: var(--pos); }
+  .quad--w { border-top-color: var(--neg); background: var(--neg-bg); }
+  .quad--w h3 { color: var(--neg); }
+  .quad--o { border-top-color: var(--opp); background: var(--opp-bg); }
+  .quad--o h3 { color: var(--opp); }
+  .quad--t { border-top-color: var(--cau); background: var(--cau-bg); }
+  .quad--t h3 { color: var(--cau); }
+
+  /* ---- risk rows ---- */
+  .risk { display: grid; grid-template-columns: 118px 1fr; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+  .risk:first-of-type { border-top: 1px solid var(--hairline); }
+  .risk .sev {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    align-self: start;
+    padding: 3px 8px;
+    justify-self: start;
+    border: 1px solid currentColor;
+  }
+  .sev--high { color: var(--neg); background: var(--neg-bg); }
+  .sev--med  { color: var(--cau); background: var(--cau-bg); }
+  .risk p { margin: 0; }
+  .risk strong { display: block; margin-bottom: 2px; }
+
+  .callout {
+    border-left: 3px solid var(--navy);
+    background: var(--mist);
+    padding: 14px 18px;
+    margin: 0 0 16px;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  ol.sources { font-size: 13.5px; color: var(--slate); padding-left: 22px; max-width: 78ch; }
+  ol.sources li { margin-bottom: 6px; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    font-size: 12.5px;
+    color: var(--slate);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    justify-content: space-between;
+  }
+
+  @media print {
+    .masthead { background: #1E2761 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 11.5pt; }
+    section { break-inside: avoid-page; }
+    .quad, .risk { break-inside: avoid; }
+  }
+</style>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="eyebrow">Company Tearsheet &middot; Private &middot; 26 August 2026</p>
+    <h1>Mixpanel</h1>
+    <p class="dek">Event-based product analytics, repositioned around AI agents. Seventeen years of infrastructure, a new CEO, a stale 2021 valuation, and a security incident that cost it its most visible logo.</p>
+
+    <div class="keystats">
+      <div class="keystat"><span class="k">Founded</span><span class="v num">2009</span><span class="sub">San Francisco, CA</span></div>
+      <div class="keystat"><span class="k">Est. ARR</span><span class="v num">~$210M</span><span class="sub">FY2025 estimate</span></div>
+      <div class="keystat"><span class="k">Total Raised</span><span class="v num">$277M</span><span class="sub">6 rounds</span></div>
+      <div class="keystat"><span class="k">Last Valuation</span><span class="v num">~$1.05B</span><span class="sub">Series C, Nov 2021</span></div>
+      <div class="keystat"><span class="k">Headcount</span><span class="v num">~536</span><span class="sub">Dec 2025 estimate</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="sheet">
+
+<section>
+  <h2>Executive Summary</h2>
+  <p class="lede">Mixpanel is a 17-year-old, venture-backed product analytics vendor that pioneered event-based tracking and now processes trillions of events annually for a customer base the company puts at 29,000+ companies. It is one of the rare late-stage private SaaS companies describing itself as consistently profitable, but it grows more slowly than its public comparable and has not raised or repriced since November 2021.</p>
+  <p>The story of the last twelve months is a deliberate reinvention: Jen Taylor (ex-Plaid President, ex-Cloudflare CPO) took over as CEO in September 2025, and the company shipped Mixpanel AI in May 2026 &mdash; an agent layer with a business-context engine &mdash; followed by Mixpanel Headless, an SDK that exposes the entire product surface to code and AI agents. Cutting against that is a November 2025 security incident in which an attacker exported customer analytics metadata; OpenAI terminated its use of Mixpanel and a class action followed.</p>
+</section>
+
+<section>
+  <h2>Company Overview</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td>Founded</td><td>2009 by Suhail Doshi and Tim Trefren, who dropped out of Arizona State after Y Combinator acceptance. Pioneered event-based tracking against the then-dominant page-view model.</td></tr>
+        <tr><td>Headquarters</td><td>San Francisco, California</td></tr>
+        <tr><td>Status</td><td>Private, venture-backed. No IPO filing or process publicly disclosed.</td></tr>
+        <tr><td>CEO</td><td>Jen Taylor, appointed 2 September 2025. Previously President at Plaid; Chief Product Officer at Cloudflare (scaled revenue from ~$100M to ~$1B); prior senior roles at Salesforce, Meta, and Adobe.</td></tr>
+        <tr><td>Prior CEO</td><td>Amir Movafaghi, nine years in the role, moved to an advisory capacity.</td></tr>
+        <tr><td>CTO</td><td>Anant Gupta</td></tr>
+        <tr><td>Board / investors</td><td>Peter Levine (Andreessen Horowitz), Dewey Awad (Bain Capital). Series C led by Bain Capital Tech Opportunities.</td></tr>
+        <tr><td>Headcount</td><td>~536 (third-party estimate, December 2025). Company does not disclose.</td></tr>
+        <tr><td>Named customers</td><td>Netflix, Uber, Yelp, Ticketmaster, LG, Rakuten Viber, Experian</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Products &amp; Services</h2>
+  <p>Mixpanel sells self-serve behavioral analytics to product, growth, marketing, and data teams &mdash; funnels, retention, cohorts, and segmentation over an event stream, priced on event volume rather than seats. The platform has broadened materially since 2024.</p>
+
+  <h3>Core platform</h3>
+  <ul>
+    <li><strong>Product analytics</strong> &mdash; funnels, retention, flows, cohorts, impact analysis over event data. The original franchise.</li>
+    <li><strong>Session Replay</strong> &mdash; qualitative playback tied to quantitative events; a direct answer to FullStory, Heap, and PostHog bundling.</li>
+    <li><strong>Experimentation</strong> &mdash; native A/B testing and analysis, competing with Statsig (acquired by Amplitude) and LaunchDarkly.</li>
+    <li><strong>Metric Trees</strong> &mdash; structured metric hierarchies linking product-level inputs to top-line outcomes.</li>
+    <li><strong>Warehouse Connectors and Mirror</strong> &mdash; ingestion from and synchronization with Snowflake, BigQuery, and Databricks. Defensive against the warehouse-native analytics wave.</li>
+  </ul>
+
+  <h3>The 2026 AI layer</h3>
+  <ul>
+    <li><strong>Mixpanel AI</strong> (GA 12 May 2026, rolled out through June) &mdash; five specialized agents: Onboarding (reads a codebase and proposes tracking events), Dashboard (multi-chart dashboards from natural language), Experiment, Root Cause Analysis, and KPI Monitoring. A <em>Context Engine</em> conditions answers on the customer's stated business goals, and <em>Verified Mode</em> governs what data the agents may touch. Integrates natively with Claude, ChatGPT, Cursor, and Slack.</li>
+    <li><strong>Mixpanel Headless</strong> (early access, announced 21 May 2026 at MXP London) &mdash; a Python SDK exposing every dashboard, report, cohort, funnel, experiment, and alert as typed objects, plus MCP integrations so agents can drive the product. Output is versionable, schedulable code rather than clicks.</li>
+  </ul>
+
+  <h3>Pricing</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tier</th><th>Terms</th><th>Ceiling</th></tr></thead>
+      <tbody>
+        <tr><td>Free</td><td>Up to 1M monthly events, core analytics, 10K session replays</td><td class="num">1M events/mo</td></tr>
+        <tr><td>Growth</td><td>$0.28 per 1K events above the free tier</td><td class="num">20M events/mo</td></tr>
+        <tr><td>Enterprise</td><td>Custom; adds warehouse ingestion, governance, premium support</td><td class="num">Up to 1T events/mo</td></tr>
+        <tr><td>Startup</td><td>One year free for companies &lt;5 years old with &lt;$8M raised</td><td>&mdash;</td></tr>
+      </tbody>
+      <caption>Volume-based pricing is the commercial thesis: land free, expand with event growth. It also means revenue is levered to customers' own usage growth.</caption>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Financial Snapshot</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th>Figure</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>Est. ARR (FY2025)</td><td class="num">~$210M</td><td>Third-party estimate; not company-confirmed</td></tr>
+        <tr><td>Est. ARR (FY2024)</td><td class="num">~$171M</td><td>Third-party estimate</td></tr>
+        <tr><td>Implied growth</td><td class="num">~23% YoY</td><td>Derived from the two estimates above</td></tr>
+        <tr><td>Company guidance</td><td>&ldquo;Double-digit annual growth,&rdquo; &ldquo;consistent profitability&rdquo;</td><td>Company statement, September 2025</td></tr>
+        <tr><td>Total funding</td><td class="num">$277M</td><td>6 rounds, 2010&ndash;2021</td></tr>
+        <tr><td>Series C</td><td class="num">$200M</td><td>November 2021, led by Bain Capital Tech Opportunities, ~$1.05B valuation</td></tr>
+        <tr><td>Series B</td><td class="num">$65M</td><td>December 2014</td></tr>
+        <tr><td>Customers (total)</td><td class="num">29,000+</td><td>Company figure, 2026</td></tr>
+        <tr><td>Customers (paying)</td><td class="num">~8,000</td><td>Third-party research, August 2025</td></tr>
+        <tr><td>Events processed</td><td class="num">11.7T</td><td>2024</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <span class="tag">Read the customer count carefully</span>
+    <p>The 29,000+ figure Mixpanel uses in press releases counts all accounts including the free tier; independent research put paying customers around 8,000 as of August 2025. At ~$210M estimated ARR, that implies roughly $26K average revenue per paying customer &mdash; a mid-market profile, not an enterprise one.</p>
+  </div>
+
+  <div class="callout">
+    <span class="tag">The valuation is five years stale</span>
+    <p>The ~$1.05B mark dates to November 2021, at the top of the software multiple cycle. On ~$210M ARR that is roughly 5x &mdash; but no repricing event has tested it since. For reference, Amplitude trades at roughly $1.74B on $410M ARR (~4.2x) as a public comparable with 22% growth. A 2026 private round or secondary would most plausibly clear near or below the 2021 mark.</p>
+  </div>
+</section>
+
+<section>
+  <h2>SWOT</h2>
+  <div class="swot">
+    <div class="quad quad--s">
+      <h3>Strengths</h3>
+      <ul>
+        <li>Profitable at scale &mdash; rare among late-stage private analytics vendors and a genuine strategic option (no forced raise).</li>
+        <li>Seventeen years of ingestion and query infrastructure; 11.7T events processed in 2024 is a real moat against AI-era entrants.</li>
+        <li>Fast, credible AI execution: Mixpanel AI to GA and Headless to early access inside eight months of the CEO transition.</li>
+        <li>Freemium plus event-based pricing creates a wide top of funnel and revenue that grows with customer usage, not seat count.</li>
+        <li>Strong brand recognition with product and growth teams; still the default reference point in the category.</li>
+      </ul>
+    </div>
+    <div class="quad quad--w">
+      <h3>Weaknesses</h3>
+      <ul>
+        <li>Growth (~23% est.) is roughly at parity with a public competitor that has 2x the ARR &mdash; no relative momentum advantage.</li>
+        <li>Mid-market ARPU (~$26K per paying account) limits enterprise land-and-expand economics.</li>
+        <li>Security incident damaged the trust position that enterprise analytics sales depend on, and cost a marquee AI logo.</li>
+        <li>Opacity: no disclosed revenue, headcount, retention, or NRR. All financial figures here are estimates.</li>
+        <li>New CEO and a founder-era CEO departure mean the go-to-market leadership bench is unproven at this stage.</li>
+      </ul>
+    </div>
+    <div class="quad quad--o">
+      <h3>Opportunities</h3>
+      <ul>
+        <li>Product analytics TAM of roughly $9B (2023) heading to ~$30B by 2032 at ~15% CAGR.</li>
+        <li>Agent-native analytics: Headless plus MCP positions Mixpanel as the analytics substrate other agents call, not just a UI humans open.</li>
+        <li>AI-built products need instrumentation from day one; the onboarding agent reduces the single largest adoption barrier (event taxonomy design).</li>
+        <li>Warehouse-native posture (Connectors, Mirror) lets it participate in, rather than lose to, the composable data stack.</li>
+        <li>Profitability plus a five-year-old cap table makes an IPO, a large secondary, or a strategic acquisition all live paths.</li>
+      </ul>
+    </div>
+    <div class="quad quad--t">
+      <h3>Threats</h3>
+      <ul>
+        <li>Amplitude is public, better capitalized, growing 22%, and has bought experimentation (Statsig) outright.</li>
+        <li>PostHog's open-source, developer-led bundle is winning the startup segment that has historically fed Mixpanel's funnel.</li>
+        <li>GA4 is free and sits on ~55% of websites, capping willingness to pay at the low end.</li>
+        <li>Warehouse-native tools (Snowflake/Databricks plus a thin semantic layer) attack the storage-and-query economics directly.</li>
+        <li>Privacy regime &mdash; GDPR, CCPA, App Tracking Transparency &mdash; structurally erodes the event volume the pricing model depends on.</li>
+        <li>Post-incident vendor security reviews across the AI sector raise the bar for third-party analytics generally.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Competitive Positioning</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Competitor</th><th>Status</th><th>Scale</th><th>Where it presses</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Amplitude</td><td>Public (AMPL)</td><td class="num">$410M ARR, +22%</td>
+          <td>The direct comparable. Q2 FY2026 revenue $100.9M (+21%), 5,200+ paying customers, 824 accounts above $100K ARR (+30% YoY), 105% net retention. Acquired Statsig for experimentation.</td>
+        </tr>
+        <tr>
+          <td>PostHog</td><td>Private</td><td>Developer-led</td>
+          <td>Open-source, self-hostable, bundles analytics, replay, flags, and experiments. Owns startup mindshare and undercuts on price.</td>
+        </tr>
+        <tr>
+          <td>Google Analytics 4</td><td>Free</td><td class="num">~55% of sites</td>
+          <td>Marketing attribution rather than behavioral depth, but its price sets the floor for the low end of the market.</td>
+        </tr>
+        <tr>
+          <td>Pendo</td><td>Private</td><td class="num">$200M+ ARR</td>
+          <td>Analytics plus in-app guidance. Wins where product teams want to act on the insight inside the same tool.</td>
+        </tr>
+        <tr>
+          <td>Heap</td><td>Acquired</td><td>Part of Contentsquare</td>
+          <td>Auto-capture pioneer, now bundled into a broader experience-analytics suite.</td>
+        </tr>
+        <tr>
+          <td>Warehouse-native</td><td>Emerging</td><td>&mdash;</td>
+          <td>Mitzu, Kubit and similar tools query the customer's own Snowflake or Databricks, removing duplicate storage and the event-volume bill with it.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Mixpanel sits in the middle: more behaviorally sophisticated than GA4, less enterprise-entrenched than Amplitude, less developer-native than PostHog. Its 2026 bet is that being the analytics layer agents call &mdash; via Headless and MCP &mdash; is a more defensible position than being the dashboard humans open. That bet is well-timed but not yet proven in revenue.</p>
+</section>
+
+<section>
+  <h2>Key Risks</h2>
+
+  <div class="risk">
+    <span class="sev sev--high">High</span>
+    <p><strong>Security and trust overhang</strong>On 9 November 2025 Mixpanel discovered unauthorized access and an exported dataset of customer analytics metadata &mdash; names, emails, coarse location, OS and browser, referrer, and org IDs. No chat content, credentials, API keys, or payment data were exposed. OpenAI was notified on 25 November, removed Mixpanel from production, and terminated the relationship outright. A class action (Woodard v. OpenAI and Mixpanel) followed on 1 December 2025. The direct revenue loss is likely immaterial; the reference-account and enterprise-procurement damage is not.</p>
+  </div>
+
+  <div class="risk">
+    <span class="sev sev--high">High</span>
+    <p><strong>Competitive squeeze from both ends</strong>PostHog compresses from below on price and developer preference; Amplitude compresses from above with public-market capital and acquisitions. Mixpanel must defend a middle position without the balance sheet of one or the community distribution of the other.</p>
+  </div>
+
+  <div class="risk">
+    <span class="sev sev--med">Medium</span>
+    <p><strong>Pricing model exposure</strong>Event-volume pricing is a tailwind when customers grow and a liability when privacy regimes, consent rates, and client-side tracking restrictions cut measurable events. It also invites the warehouse-native pitch: stop paying twice to store the same data.</p>
+  </div>
+
+  <div class="risk">
+    <span class="sev sev--med">Medium</span>
+    <p><strong>AI positioning is undifferentiated until proven</strong>Every analytics vendor shipped agents in 2026. Mixpanel's Context Engine and Verified Mode are a credible answer to &ldquo;an LLM on top of a database,&rdquo; but no adoption, attach-rate, or pricing data has been disclosed for either Mixpanel AI or Headless.</p>
+  </div>
+
+  <div class="risk">
+    <span class="sev sev--med">Medium</span>
+    <p><strong>Leadership transition risk</strong>A nine-year CEO departed in September 2025. Taylor's Cloudflare and Plaid record is strong, but the first full fiscal year under new leadership &mdash; and any accompanying executive turnover &mdash; is still in progress.</p>
+  </div>
+
+  <div class="risk">
+    <span class="sev sev--med">Medium</span>
+    <p><strong>Disclosure gaps</strong>No audited or company-confirmed revenue, retention, gross margin, or headcount. Every financial figure in this sheet is a third-party estimate or a qualitative company statement. Treat the ARR and valuation lines as directional only.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li><a href="https://www.businesswire.com/news/home/20250902201572/en/Leading-Data-Analytics-Platform-Mixpanel-Appoints-Jen-Taylor-as-CEO-to-Lead-the-Next-Chapter-of-the-Companys-Growth">Mixpanel Appoints Jen Taylor as CEO</a> &mdash; Business Wire, 2 September 2025</li>
+    <li><a href="https://mixpanel.com/blog/jen-taylor-ceo/">Why I joined Mixpanel as CEO</a> &mdash; Mixpanel blog, September 2025</li>
+    <li><a href="https://www.businesswire.com/news/home/20260512168124/en/Mixpanel-Introduces-Mixpanel-AI-Delivering-Always-On-Product-Intelligence">Mixpanel Introduces Mixpanel AI</a> &mdash; Business Wire, 12 May 2026</li>
+    <li><a href="https://natlawreview.com/press-releases/mixpanel-announces-mixpanel-headless-extending-ai-first-product-intelligence">Mixpanel Announces Mixpanel Headless</a> &mdash; press release, 21 May 2026</li>
+    <li><a href="https://research.contrary.com/company/mixpanel">Mixpanel Business Breakdown &amp; Founding Story</a> &mdash; Contrary Research</li>
+    <li><a href="https://getlatka.com/companies/mixpanel">Mixpanel revenue, headcount and valuation estimates</a> &mdash; GetLatka</li>
+    <li><a href="https://openai.com/index/mixpanel-incident/">What to know about a recent Mixpanel security incident</a> &mdash; OpenAI, November 2025</li>
+    <li><a href="https://www.pymnts.com/cybersecurity/2025/openai-and-vendor-mixpanel-face-lawsuit-after-data-breach/">OpenAI and Vendor Mixpanel Face Lawsuit After Data Breach</a> &mdash; PYMNTS, 1 December 2025</li>
+    <li><a href="https://www.stocktitan.net/news/AMPL/amplitude-announces-second-quarter-2026-financial-j4ykrz6k3c40.html">Amplitude Q2 2026 results &mdash; ARR $410M</a> &mdash; StockTitan</li>
+    <li><a href="https://www.baincapital.com/news/product-analytics-leader-mixpanel-secures-200-million-growth-investment-help-more-teams-build">Mixpanel Secures $200 Million Growth Investment</a> &mdash; Bain Capital, November 2021</li>
+  </ol>
+</section>
+
+<footer>
+  <span>Prepared by Productivity Advisors &middot; Greg Robin</span>
+  <span>Data current as of 26 August 2026. Estimates are third-party and unaudited.</span>
+</footer>
+
+</div>
+
+</body></html>

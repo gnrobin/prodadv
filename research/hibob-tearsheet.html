@@ -1,0 +1,531 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>HiBob Tearsheet</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --ink:#10151c;
+    --ink-soft:#48525f;
+    --ink-faint:#7a838d;
+    --paper:#eef0ec;
+    --surface:#ffffff;
+    --surface-2:#e5e8e2;
+    --line:#d7dbd3;
+    --accent:#d9481c;
+    --accent-ink:#b23c17;
+    --accent-tint:#fbe7dd;
+    --good:#2f6b4f;
+    --good-tint:#e3ede7;
+    --warn:#96401d;
+    --warn-tint:#f5e6dd;
+    --shadow: 0 1px 2px rgba(16,21,28,0.04), 0 8px 24px -12px rgba(16,21,28,0.10);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#eef0ec;
+      --ink-soft:#b7bdb4;
+      --ink-faint:#868f86;
+      --paper:#14171a;
+      --surface:#1b1f22;
+      --surface-2:#22262a;
+      --line:#2d3236;
+      --accent:#ff7a45;
+      --accent-ink:#ffb08a;
+      --accent-tint:#3a2418;
+      --good:#5da987;
+      --good-tint:#1c2b23;
+      --warn:#c97a4f;
+      --warn-tint:#2e2119;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#eef0ec;
+    --ink-soft:#b7bdb4;
+    --ink-faint:#868f86;
+    --paper:#14171a;
+    --surface:#1b1f22;
+    --surface-2:#22262a;
+    --line:#2d3236;
+    --accent:#ff7a45;
+    --accent-ink:#ffb08a;
+    --accent-tint:#3a2418;
+    --good:#5da987;
+    --good-tint:#1c2b23;
+    --warn:#c97a4f;
+    --warn-tint:#2e2119;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:880px;
+    margin:0 auto;
+    padding:56px 28px 80px;
+  }
+
+  /* ---- Masthead ---- */
+  .masthead{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;
+    margin-bottom:6px;
+    flex-wrap:wrap;
+  }
+  .masthead-title{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(2.4rem, 5vw, 3.4rem);
+    line-height:1;
+    letter-spacing:-0.01em;
+    text-wrap:balance;
+    margin:0;
+  }
+  .masthead-title em{
+    font-style:italic;
+    color:var(--accent);
+    font-weight:500;
+  }
+  .masthead-meta{
+    text-align:right;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    line-height:1.6;
+  }
+  .tagline{
+    font-size:1.02rem;
+    color:var(--ink-soft);
+    max-width:60ch;
+    margin:14px 0 0;
+  }
+  .badge-row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:16px;
+  }
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    padding:5px 10px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    color:var(--ink-soft);
+    background:var(--surface);
+  }
+
+  /* ---- Stat strip ---- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin:32px 0 8px;
+  }
+  .stat{
+    background:var(--surface);
+    padding:16px 14px;
+  }
+  .stat-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.62rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-faint);
+    margin:0 0 6px;
+  }
+  .stat-value{
+    font-family:'IBM Plex Mono', monospace;
+    font-variant-numeric:tabular-nums;
+    font-size:1.32rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.15;
+  }
+  .stat-value.accent{ color:var(--accent-ink); }
+  .stat-sub{
+    font-size:0.7rem;
+    color:var(--ink-faint);
+    margin-top:3px;
+  }
+
+  .note{
+    font-size:0.78rem;
+    color:var(--ink-faint);
+    margin:10px 0 0;
+    font-style:italic;
+  }
+
+  /* ---- Sections ---- */
+  section{ margin-top:52px; }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:10px;
+    margin-bottom:20px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--accent-ink);
+    font-weight:600;
+  }
+  .section-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.5rem;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  p{ line-height:1.65; color:var(--ink-soft); max-width:72ch; }
+  .exec p{ font-size:1.05rem; color:var(--ink); }
+  a{ color:var(--accent-ink); }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.92rem;
+  }
+  th{
+    text-align:left;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--ink-faint);
+    font-weight:600;
+    padding:8px 14px;
+    border-bottom:1px solid var(--ink);
+  }
+  td{
+    padding:11px 14px;
+    border-bottom:1px solid var(--line);
+    color:var(--ink-soft);
+    vertical-align:top;
+  }
+  td:first-child, th:first-child{ padding-left:0; }
+  td:last-child, th:last-child{ padding-right:0; }
+  tr:last-child td{ border-bottom:1px solid var(--ink); }
+  .tnum{ font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
+  .table-wrap{ overflow-x:auto; }
+
+  /* ---- SWOT ---- */
+  .swot{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .swot-box{
+    padding:20px 22px;
+    background:var(--surface);
+  }
+  .swot-box.pos{ background:var(--good-tint); }
+  .swot-box.neg{ background:var(--warn-tint); }
+  .swot-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    font-weight:600;
+    margin:0 0 12px;
+  }
+  .swot-box.pos .swot-title{ color:var(--good); }
+  .swot-box.neg .swot-title{ color:var(--warn); }
+  .swot-box ul{ margin:0; padding-left:18px; }
+  .swot-box li{ margin-bottom:9px; font-size:0.9rem; line-height:1.5; color:var(--ink-soft); }
+  .swot-box li::marker{ color:var(--ink-faint); }
+
+  /* ---- Competitive table row highlight ---- */
+  .hib-row td{ background:var(--accent-tint); font-weight:600; color:var(--ink); }
+
+  /* ---- Risks ---- */
+  .risks{ display:flex; flex-direction:column; gap:14px; }
+  .risk{
+    display:grid;
+    grid-template-columns:28px 1fr;
+    gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .risk:last-child{ border-bottom:none; }
+  .risk-num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--accent-ink);
+    font-weight:600;
+    font-size:0.85rem;
+  }
+  .risk h3{
+    font-family:'Public Sans', sans-serif;
+    font-size:0.98rem;
+    font-weight:700;
+    margin:0 0 4px;
+    color:var(--ink);
+  }
+  .risk p{ margin:0; font-size:0.9rem; }
+
+  /* ---- Sources ---- */
+  .sources{ columns:2; column-gap:32px; font-size:0.82rem; }
+  .sources li{ break-inside:avoid; margin-bottom:9px; line-height:1.4; }
+  .sources a{ text-decoration:none; border-bottom:1px solid var(--line); }
+  .sources a:hover{ border-bottom-color:var(--accent); }
+
+  footer{
+    margin-top:56px;
+    padding-top:18px;
+    border-top:2px solid var(--ink);
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--ink-faint);
+  }
+
+  @media (max-width:720px){
+    .stats{ grid-template-columns:repeat(2,1fr); }
+    .swot{ grid-template-columns:1fr; }
+    .sources{ columns:1; }
+    .masthead{ align-items:flex-start; }
+    .masthead-meta{ text-align:left; }
+  }
+</style>
+
+<div class="sheet">
+
+  <div class="masthead">
+    <div>
+      <h1 class="masthead-title">Hi<em>Bob</em></h1>
+      <p class="tagline">Cloud HCM platform ("Bob") for scaling, distributed mid-market companies — HR, payroll, and now finance, wrapped in a consumer-grade interface.</p>
+      <div class="badge-row">
+        <span class="badge">Private · Late-stage</span>
+        <span class="badge">HCM / HR Tech</span>
+        <span class="badge">Tel Aviv · New York · London</span>
+      </div>
+    </div>
+    <div class="masthead-meta">
+      Tearsheet<br>
+      Prepared 02 Sep 2026<br>
+      Sources: 15
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <p class="stat-label">Valuation</p>
+      <p class="stat-value accent">$3.2B</p>
+      <p class="stat-sub">up from $2.7B, 2023</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Latest round</p>
+      <p class="stat-value">$166M</p>
+      <p class="stat-sub">led by Salesforce, Sep 2026</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">ARR</p>
+      <p class="stat-value">$400M+</p>
+      <p class="stat-sub">as disclosed Sep 2026</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">Customers</p>
+      <p class="stat-value">5,500+</p>
+      <p class="stat-sub">across 170+ countries</p>
+    </div>
+    <div class="stat">
+      <p class="stat-label">G2 rating</p>
+      <p class="stat-value">4.5 / 5</p>
+      <p class="stat-sub">2,600+ reviews</p>
+    </div>
+  </div>
+  <p class="note">Employee count and precise revenue growth rate were not disclosed in the September 2026 announcement; figures elsewhere in this sheet are the most recent publicly reported estimates and are marked where third-party.</p>
+
+  <section class="exec">
+    <div class="section-head"><span class="section-num">00</span><h2>Executive Summary</h2></div>
+    <p>HiBob builds Bob, a cloud HR and people-management platform aimed at mid-market, globally distributed companies roughly 50 to 2,000+ employees. Founded in Tel Aviv in 2015, the company has raised over a dozen rounds and was most recently valued at <strong>$3.2 billion</strong> after a <strong>$166 million</strong> investment led by Salesforce in September 2026, alongside existing backer Farallon Capital. HiBob says annualized revenue has surpassed <strong>$400 million</strong> across more than <strong>5,500 customers</strong>. The company is using the new capital, and the Salesforce relationship, to push a strategic pivot from "HR software" toward an <strong>"organizational intelligence" layer</strong> — structured workforce data (roles, skills, teams, permissions) that AI agents inside Salesforce, Slack, and other tools can draw on. In parallel, it has been broadening the platform outward from HR into payroll (via the 2024 Pento acquisition) and financial planning (Bob Finance, launched November 2025, via the Mosaic acquisition), positioning Bob as a single system spanning people, pay, and planning. The CEO has stated there are no current plans for an IPO.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">01</span><h2>Company Overview</h2></div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Founded</th><td>2015, Tel Aviv, Israel</td></tr>
+      <tr><th>Founders</th><td>Ronni Zehavi, Israel David, Amit Knaani, Andy Bellass</td></tr>
+      <tr><th>Headquarters</th><td>New York, NY (dual HQ with London); additional offices in Tel Aviv, Sydney, Amsterdam, Berlin, Lisbon, and Zagreb</td></tr>
+      <tr><th>Employees</th><td class="tnum">~1,500 (last disclosed, 2024)</td></tr>
+      <tr><th>Leadership</th><td>Ronni Zehavi (CEO &amp; Co-founder), Israel David (CTO &amp; Co-founder), Nirit Peled-Muntz (Chief People Officer), David Sussely (CFO), Paul Zeiter (CRO), Sophie Chesters (CMO), Michal Lewy Harush (CIO), Nadav Goshen (CBO), Adi Janowitz (CCO)</td></tr>
+      <tr><th>Funding stage</th><td>Late-stage private — approximately $720M+ raised across 6 disclosed rounds (2017–2026)</td></tr>
+      <tr><th>Key investors</th><td>Salesforce, Farallon Capital, Alpha Wave Global, General Atlantic, Bessemer Venture Partners, Battery Ventures, Eight Roads Ventures, Arbor Ventures</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">02</span><h2>Products &amp; Services</h2></div>
+    <p><strong>Bob (core HRIS)</strong> — employee database, document management, time off and leave management, lifecycle workflows (onboarding, offboarding, promotions), org charts, integrations marketplace, analytics and reporting, mobile app, and an AI assistant ("Bob AI Companion") for natural-language reporting and admin tasks.</p>
+    <p><strong>Payroll Hub</strong> — native payroll, built out through the 2024 acquisition of UK payroll provider Pento; native coverage remains concentrated in the US and UK relative to the platform's 170+-country HR footprint.</p>
+    <p><strong>Bob Finance</strong> (launched November 2025, via the Mosaic acquisition) — financial planning and analysis layered on workforce data: 150+ real-time metrics, 35 dashboards, scenario/"what-if" forecasting, and AI-generated variance explanations, aimed at extending HiBob's buyer beyond HR into finance and the CFO's office. Rolled out first in the US, UK, Canada, and Ireland, with global expansion planned through 2026.</p>
+    <p><strong>Your Voice</strong> — anonymous employee feedback and reporting, from the 2021 Cassiopeia acquisition. <strong>AI Skills Framework</strong> (2026) — a workforce skills-assessment tool for planning AI-era reskilling.</p>
+    <p>Target customer: growing, often globally distributed companies from roughly 50 employees up through the low thousands — positioned below Workday-scale enterprise HCM and above single-country SMB tools like Gusto.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">03</span><h2>Financial Snapshot</h2></div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Metric</th><th>Value</th><th>As of</th></tr>
+      <tr><td>Annualized revenue (ARR)</td><td class="tnum">$400M+</td><td>Sep 2026 (company-disclosed)</td></tr>
+      <tr><td>Prior ARR estimate</td><td class="tnum">~$121.7M</td><td>2024 (third-party estimate, Latka)</td></tr>
+      <tr><td>Reported YoY growth</td><td class="tnum">51%</td><td>Trailing year, per Josh Bersin (analyst commentary)</td></tr>
+      <tr><td>Valuation</td><td class="tnum">$3.2B</td><td>Sep 2026</td></tr>
+      <tr><td>Prior valuation</td><td class="tnum">$2.7B</td><td>2023</td></tr>
+      <tr><td>Prior valuation</td><td class="tnum">$2.45B</td><td>2022</td></tr>
+      <tr><td>Prior valuation</td><td class="tnum">$1.65B</td><td>2021</td></tr>
+      <tr><td>Latest round size</td><td class="tnum">$166M</td><td>Sep 2026, led by Salesforce</td></tr>
+      <tr><td>Profitability</td><td>Not disclosed</td><td>—</td></tr>
+      <tr><td>IPO plans</td><td>None stated</td><td>CEO comment, Sep 2026</td></tr>
+    </table>
+    </div>
+    <p class="note">Revenue and growth figures for private companies are frequently estimated by third parties; treat pre-2026 revenue figures as directional rather than audited.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">04</span><h2>SWOT Analysis</h2></div>
+    <div class="swot">
+      <div class="swot-box pos">
+        <p class="swot-title">Strengths</p>
+        <ul>
+          <li>High user satisfaction — 4.5/5 across 2,600+ G2 reviews, with UX and ease of adoption the most-cited strength.</li>
+          <li>Fast time-to-value: 6–8 week implementations versus multi-month enterprise rollouts.</li>
+          <li>Fresh, well-capitalized balance sheet and a strategic distribution relationship with Salesforce/Slack.</li>
+          <li>Broad geographic HR coverage (170+ countries) and strong industry recognition (Forbes Cloud 100, #1 vendor satisfaction 2025).</li>
+        </ul>
+      </div>
+      <div class="swot-box neg">
+        <p class="swot-title">Weaknesses</p>
+        <ul>
+          <li>No public pricing — quote-only model makes cost comparison difficult for buyers.</li>
+          <li>Native payroll concentrated in the US and UK despite a global HR footprint.</li>
+          <li>Users report gaps in advanced customization, custom dashboards, and complex org-structure support.</li>
+          <li>Recruiting/ATS functionality is comparatively shallow next to dedicated tools.</li>
+        </ul>
+      </div>
+      <div class="swot-box pos">
+        <p class="swot-title">Opportunities</p>
+        <ul>
+          <li>Bob Finance opens a new buyer (CFO/finance) and cross-sell motion beyond HR.</li>
+          <li>"Organizational intelligence" positioning could make workforce data a durable input to enterprise AI agents.</li>
+          <li>Further bolt-on M&amp;A (payroll, FP&amp;A, skills) following the Pento/Mosaic/Cassiopeia playbook.</li>
+          <li>Deeper international payroll build-out to close the gap with global-payroll specialists.</li>
+        </ul>
+      </div>
+      <div class="swot-box neg">
+        <p class="swot-title">Threats</p>
+        <ul>
+          <li>Crowded, well-funded field — Rippling, Deel, and Workday are converging on the same "people + finance + AI" pitch.</li>
+          <li>Platform incumbents (Salesforce, Workday, SAP) could commoditize the workforce-data layer HiBob is betting on.</li>
+          <li>Execution risk in stitching four acquisitions (HR, payroll, FP&amp;A, feedback) into one coherent product.</li>
+          <li>$3.2B valuation with no stated IPO timeline raises the bar for an eventual liquidity event.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">05</span><h2>Competitive Positioning</h2></div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Company</th><th>Segment focus</th><th>Differentiation vs. HiBob</th></tr>
+      <tr class="hib-row"><td>HiBob (Bob)</td><td>Mid-market, 50–2,000+ employees</td><td>Consumer-grade UX, fast deployment, expanding into payroll + FP&amp;A + AI org-intelligence</td></tr>
+      <tr><td>BambooHR</td><td>Small business, &lt;500 employees</td><td>Simpler, lower-cost HRIS; strong SMB brand; less depth for global/complex orgs</td></tr>
+      <tr><td>Personio</td><td>European SME, 10–2,000 employees</td><td>Deep EU compliance and payroll (UK, Ireland, Germany); narrower geographic reach than Bob</td></tr>
+      <tr><td>Rippling</td><td>SMB to mid-market</td><td>Closest strategic overlap — unified HR + IT + finance "system of record," aggressive product expansion and funding</td></tr>
+      <tr><td>Deel</td><td>Global, remote-first hiring</td><td>Global payroll/EOR-led; expanding into HRIS from the payroll side rather than HR side</td></tr>
+      <tr><td>Workday</td><td>Enterprise, 500+ to Fortune 500</td><td>Far deeper feature set but higher cost (~$34–42/employee/mo plus 150–200% setup) and multi-month implementations</td></tr>
+    </table>
+    </div>
+    <p>HiBob's own positioning leans on speed and usability against Workday, and on breadth (payroll + finance + AI) against smaller mid-market peers like Personio and BambooHR. Its most direct strategic rival is arguably Rippling, which is pursuing the same "one platform for people, IT, and money" thesis from the opposite end (HR-first vs. IT/payroll-first) with comparable capital backing.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">06</span><h2>Key Risks &amp; Concerns</h2></div>
+    <div class="risks">
+      <div class="risk">
+        <span class="risk-num">01</span>
+        <div><h3>Pricing opacity</h3><p>Quote-only pricing (no public rate card, estimated $8–25/employee/month depending on source and modules) makes total cost of ownership hard to benchmark and may mask higher effective pricing at scale.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">02</span>
+        <div><h3>Payroll coverage gap</h3><p>Native payroll remains limited mainly to the US and UK; global customers may still need supplementary local payroll tools, partially undercutting the "one platform" pitch.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">03</span>
+        <div><h3>Strategic reliance on Salesforce</h3><p>The lead role Salesforce played in the September 2026 round, paired with planned Slack integration, ties a meaningful part of HiBob's AI/data strategy to one large platform partner's roadmap and priorities.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">04</span>
+        <div><h3>Integration execution risk</h3><p>Four acquisitions in five years (Cassiopeia, Bugle, Pento, Mosaic) must be knit into one coherent HR + payroll + finance experience — a nontrivial product and engineering lift.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">05</span>
+        <div><h3>Competitive convergence</h3><p>Rippling, Deel, and Workday are all moving toward the same combined people/finance/AI positioning, each with substantial capital of their own, compressing HiBob's differentiation window.</p></div>
+      </div>
+      <div class="risk">
+        <span class="risk-num">06</span>
+        <div><h3>No stated liquidity path</h3><p>A $3.2B valuation with the CEO explicitly ruling out near-term IPO plans leaves investors underwriting the mark without a clear exit timeline.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="section-num">07</span><h2>Sources</h2></div>
+    <ul class="sources">
+      <li><a href="https://www.hibob.com/news/salesforce-hibob-166m-investment/">HiBob — Salesforce $166M investment announcement (Sep 2026)</a></li>
+      <li><a href="https://siliconangle.com/2026/09/01/hr-software-startup-hibob-raises-166m-after-annualized-revenue-tops-400m/">SiliconANGLE — HiBob raises $166M after ARR tops $400M</a></li>
+      <li><a href="https://www.globenewswire.com/news-release/2026/09/01/3354350/0/en/hibob-secures-investment-to-fuel-ai-powered-enterprise-built-on-trusted-workforce-context.html">GlobeNewswire — HiBob secures investment for AI-powered enterprise</a></li>
+      <li><a href="https://www.israelhayom.com/2026/09/01/hibob-secures-166-million-investment-to-fuel-ai-powered-enterprise">Israel Hayom — HiBob secures $166M investment</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/HiBob">Wikipedia — HiBob</a></li>
+      <li><a href="https://www.hibob.com/about/">HiBob — About / leadership</a></li>
+      <li><a href="https://www.hibob.com/pricing-plans/">HiBob — Pricing plans page</a></li>
+      <li><a href="https://www.hibob.com/news/hibob-launches-bob-finance-uniting-hr-payroll-and-finance-in-one-platform/">HiBob — Bob Finance launch announcement</a></li>
+      <li><a href="https://www.prnewswire.com/news-releases/hibob-launches-bob-finance-uniting-hr-payroll-and-finance-in-one-platform-302602786.html">PR Newswire — Bob Finance launch</a></li>
+      <li><a href="https://www.hibob.com/blog/hibob-vs-personio-vs-workday/">HiBob — HiBob vs. Personio vs. Workday</a></li>
+      <li><a href="https://www.hibob.com/news/hibob-launches-ai-skills-framework-and-a-new-ai-skills-assessment-guide/">HiBob — AI Skills Framework launch</a></li>
+      <li><a href="https://techcrunch.com/2022/08/17/hr-startup-hibobs-valuation-surges-50-to-2-45b-on-a-150m-raise">TechCrunch — HiBob valuation surges to $2.45B (2022)</a></li>
+      <li><a href="https://www.calcalistech.com/ctechnews/article/hjlobxdjp">CTech (Calcalist) — HiBob raises $150M at $2.7B valuation (2023)</a></li>
+      <li><a href="https://www.g2.com/products/hibob-hris/reviews?qs=pros-and-cons">G2 — HiBob HRIS reviews, pros &amp; cons</a></li>
+      <li><a href="https://www.tinyteam.io/blog/hibob-review">Tinyteam — Independent HiBob review (2026)</a></li>
+      <li><a href="https://getlatka.com/companies/hibob.com">Latka — HiBob revenue estimate</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>HiBob Tearsheet — for research &amp; screening purposes only</span>
+    <span>Not investment advice</span>
+  </footer>
+
+</div>
+
+</body></html>

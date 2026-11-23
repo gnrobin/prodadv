@@ -1,0 +1,576 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Salesforce Blueprint Showcase</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@400;500&display=swap">
+<style>
+/* Layout: letter-size print sheets stacked on screen; each object opens a new sheet with a spec strip, core table, record-type blocks, reporting grid */
+:root{
+  --navy:#1E3A5F; --navy-ink:#14273F; --bg:#FFFFFF; --paper:#FFFFFF; --fg:#1C2430; --muted:#5B6878;
+  --rule:#D5DDE8; --tint:#EEF3F9; --tint2:#F6F8FB; --head-fg:#FFFFFF;
+  --built:#1F6B4A; --built-bg:#E3F2EA; --used:#7A5A12; --used-bg:#F7EED8; --new:#3B4FA0; --new-bg:#E6EAF8;
+  --sans:"Google Sans","Product Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"Google Sans Code","SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --navy:#8FB0DA; --navy-ink:#C9DAF0; --bg:#0D1218; --paper:#121922; --fg:#E3E8EF; --muted:#9AA7B8; --rule:#2B3542;
+  --tint:#18222E; --tint2:#151D27; --head-fg:#0E1520;
+  --built:#7FD1A8; --built-bg:#173326; --used:#E3C27A; --used-bg:#33290F; --new:#AAB8F0; --new-bg:#1E2545; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --navy:#8FB0DA; --navy-ink:#C9DAF0; --bg:#0D1218; --paper:#121922; --fg:#E3E8EF; --muted:#9AA7B8; --rule:#2B3542;
+  --tint:#18222E; --tint2:#151D27; --head-fg:#0E1520;
+  --built:#7FD1A8; --built-bg:#173326; --used:#E3C27A; --used-bg:#33290F; --new:#AAB8F0; --new-bg:#1E2545; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:13.5px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{background:var(--paper);border:1px solid var(--rule);padding:36px 44px 28px;margin-bottom:24px}
+.runhead{display:flex;justify-content:space-between;gap:12px;font-size:10.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:5px;letter-spacing:.02em;margin-bottom:22px}
+.sfoot{margin-top:22px;border-top:1px solid var(--rule);padding-top:5px;font-size:10.5px;color:var(--muted);text-align:center}
+.kicker{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:0 0 4px}
+h1{font-size:38px;line-height:1.1;font-weight:700;margin:0 0 6px;color:var(--navy-ink);letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:30px;line-height:1.15;font-weight:700;margin:0 0 4px;color:var(--navy-ink);letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:15.5px;font-weight:700;color:var(--navy-ink);margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.lede{font-size:16px;color:var(--navy);margin:0 0 14px;font-weight:500;max-width:62ch}
+.api{font-family:var(--mono);font-size:12px;color:var(--muted)}
+p{margin:0 0 10px;max-width:76ch}
+b,strong{color:var(--navy-ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>*{min-width:0}
+.callout{background:var(--tint);border-left:3px solid var(--navy);padding:10px 14px;font-size:13px}
+.callout p:last-child{margin:0}
+/* spec strip */
+.spec{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--rule);margin:14px 0 4px}
+.spec div{padding:8px 10px;border-right:1px solid var(--rule);min-width:0}
+.spec div:last-child{border-right:0}
+.spec span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.spec b{font-size:12.5px;font-weight:500;overflow-wrap:anywhere}
+/* tables */
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{background:var(--navy);color:var(--head-fg);text-align:left;font-weight:500;padding:6px 9px;font-size:11.5px;letter-spacing:.02em}
+td{border-bottom:1px solid var(--rule);padding:6px 9px;vertical-align:top}
+td.f{font-weight:500;color:var(--navy-ink);white-space:nowrap}
+td.t{color:var(--muted);font-size:11.5px;white-space:nowrap}
+/* record type blocks */
+.rt{border:1px solid var(--rule);margin:12px 0;break-inside:avoid}
+.rt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--tint);padding:8px 12px;border-bottom:1px solid var(--rule)}
+.rt-h h4{margin:0;font-size:15px;color:var(--navy-ink)}
+.rt-h .who{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.rt-b{display:grid;grid-template-columns:1.1fr 1fr;gap:6px 18px;padding:10px 12px 12px}
+.rt-b>*{min-width:0}
+.rt-b .full{grid-column:1/-1}
+.lbl{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px;font-weight:500}
+.rt-b p{font-size:13px;margin:0 0 4px}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:12px}
+.flow li{display:flex;align-items:center}
+.flow li span{background:var(--tint2);border:1px solid var(--rule);padding:2px 8px;border-radius:3px;white-space:nowrap}
+.flow li:not(:last-child)::after{content:"→";color:var(--navy);margin:0 5px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{font-size:11.5px;border:1px solid var(--rule);padding:1px 7px;border-radius:10px;color:var(--fg)}
+ul.g{margin:0;padding-left:16px;font-size:12.5px}
+ul.g li{margin-bottom:2px}
+.pill{display:inline-block;font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.built{color:var(--built);background:var(--built-bg)} .used{color:var(--used);background:var(--used-bg)} .new{color:var(--new);background:var(--new-bg)}
+/* report cards */
+.reps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rep{border:1px solid var(--rule);padding:8px 10px;font-size:12.5px;min-width:0}
+.rep b{display:block;font-size:13px;margin-bottom:2px}
+.defer{font-size:12.5px;color:var(--muted);margin-top:10px}
+.defer b{color:var(--fg)}
+/* overview specifics */
+.stack{display:grid;gap:6px;margin:8px 0 4px}
+.layer{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--rule)}
+.layer>div{padding:8px 12px;min-width:0}
+.layer>div:first-child{background:var(--navy);color:var(--head-fg);font-weight:500;font-size:13px}
+.layer>div:first-child small{display:block;font-weight:400;opacity:.85;font-size:11px}
+.layer.mid>div:first-child{background:var(--tint);color:var(--navy-ink);border-right:1px solid var(--rule)}
+.layer.low>div:first-child{background:var(--tint2);color:var(--navy-ink);border-right:1px solid var(--rule)}
+.objgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.oc{border:1px solid var(--rule);border-top:3px solid var(--navy);padding:10px 12px;min-width:0}
+.oc b{font-size:14.5px;display:block}
+.oc .api{display:block;font-size:11px;margin-bottom:4px}
+.oc p{font-size:12.5px;margin:0 0 6px;color:var(--muted)}
+.oc .chips span{background:var(--tint2)}
+.tierrow td:first-child{font-weight:500;color:var(--navy-ink);white-space:nowrap}
+.stages td:first-child{font-family:var(--mono);color:var(--muted);width:26px}
+.stages td:nth-child(2){font-weight:500;color:var(--navy-ink);white-space:nowrap;width:90px}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.toc a{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule);padding:8px 10px;font-size:12px}
+.toc a:hover,.toc a:focus-visible{border-color:var(--navy);outline:none}
+.toc a b{display:block;font-size:13px}
+@media screen and (max-width:760px){
+  .sheet{padding:22px 16px 18px}
+  .spec{grid-template-columns:repeat(2,1fr)} .spec div{border-bottom:1px solid var(--rule)}
+  .two,.rt-b,.objgrid{grid-template-columns:1fr}
+  .reps,.toc{grid-template-columns:1fr 1fr}
+  .layer{grid-template-columns:1fr}
+  h1{font-size:30px} h2{font-size:25px}
+  table{min-width:560px}
+}
+@media screen and (max-width:440px){.reps,.toc{grid-template-columns:1fr}}
+@media print{
+  @page{size:letter;margin:.5in}
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .sheet{border:0;padding:0;margin:0;break-after:page}
+  .sheet:last-child{break-after:auto}
+  .rt,.rep,tr,.layer{break-inside:avoid}
+  h3{break-after:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<!-- ============ OVERVIEW PAGE 1 ============ -->
+<section class="sheet" id="overview">
+  <div class="runhead"><span>Salesforce Blueprints | Overview</span><span>Productivity Advisors | October 2026</span></div>
+  <p class="kicker">Salesforce Blueprints</p>
+  <h1>One object, a handful of record types, one recurring motion</h1>
+  <p class="lede">How Productivity Advisors turns a RevOps problem into a build-ready Salesforce specification.</p>
+
+  <p>Most RevOps pain lives in the gaps between standard objects. Meeting notes pile up in Activities, deal help is requested over Slack, ownership changes happen without an audit trail, and go-lives slip in a spreadsheet. A <b>blueprint</b> closes one of those gaps with a single custom object that carries a shared core of fields and two to five record types, one for each variation of the motion.</p>
+  <p>The blueprint document names the object, its record types and every field, writes each validation rule and formula in full, lays out each page, list view and report, and sequences the build into phases. It is written for two readers: a VP can read the scope and tell us what to cut, and an admin can build from it without asking a question.</p>
+
+  <h3>Anatomy of a blueprint object</h3>
+  <div class="stack">
+    <div class="layer"><div>Shared core<small>every record type</small></div><div>Parent Account (master-detail), optional Opportunity, owner, status, priority or health, key dates and a resolution. These fields live once and report once, so "everything happening on Acme this quarter" is a single related list.</div></div>
+    <div class="layer mid"><div>Record types<small>2 to 5 per object</small></div><div>Each record type adds its own fields, page layout, picklist values and validation profile. A QBR asks for MEDDICC gaps; a Key Interaction never sees them. Users get a short, specific form while the org keeps one tab and one sharing model.</div></div>
+    <div class="layer low"><div>Calculated layer<small>built last</small></div><div>Formula fields, roll-ups, list views, reports and a dashboard. They go in after the hand-entered flow is proven, because if the manual data flow doesn't work, calculated fields only hide it.</div></div>
+  </div>
+
+  <h3>Why record types instead of more objects</h3>
+  <div class="two">
+    <div>
+      <p><b>Unified reporting.</b> One report type covers every variation of the motion, and managers compare record types side by side.</p>
+      <p><b>Lower maintenance.</b> One sharing model, one permission set and one tab, however many variations the business adds.</p>
+    </div>
+    <div>
+      <p><b>A place for the next idea.</b> A new need becomes a new record type on an existing object, which keeps the org from sprouting one-off objects.</p>
+      <p><b>Adoption-friendly guardrails.</b> Most rules fire only when a record is marked done, so users can save a draft mid-meeting.</p>
+    </div>
+  </div>
+  <div class="callout"><p><b>Trade-off we write down:</b> record types share a sharing model. When one variation holds sensitive data, such as commission amounts, the blueprint handles it with criteria-based sharing on that record type rather than a separate object.</p></div>
+
+  <div class="sfoot">Salesforce Blueprints | Productivity Advisors | October 2026 | Overview 1 of 2</div>
+</section>
+
+<!-- ============ OVERVIEW PAGE 2 ============ -->
+<section class="sheet">
+  <div class="runhead"><span>Salesforce Blueprints | Overview</span><span>Productivity Advisors | October 2026</span></div>
+
+  <h3 style="margin-top:0">The four blueprints in this catalog</h3>
+  <div class="objgrid">
+    <div class="oc"><b>Customer Interaction</b><span class="api">Customer_Interaction__c</span><p>The customer moments leadership needs to see, from weekly highlights to coaching and account plans.</p><div class="chips"><span>Key Interaction</span><span>QBR</span><span>Account Plan</span><span>Escalation</span><span>Win/Loss Review</span></div></div>
+    <div class="oc"><b>Deal Support</b><span class="api">Deal_Support_Ticket__c</span><p>Help a live deal needs from Deal Desk, Sales Engineering, Legal and proposal teams.</p><div class="chips"><span>Deal Desk Request</span><span>Sales Engineering Request</span><span>Legal Request</span><span>RFP</span></div></div>
+    <div class="oc"><b>Rev Ops Request</b><span class="api">RevOps_Request__c</span><p>Internal requests to Revenue Operations, each with an approver, an output and a turnaround.</p><div class="chips"><span>System Change Request</span><span>Territory &amp; Account Change</span><span>Comp &amp; Crediting Request</span></div></div>
+    <div class="oc"><b>Implementation Project</b><span class="api">Implementation_Project__c</span><p>Customer and partner rollouts with a target date, a health status and measured slippage.</p><div class="chips"><span>Customer Onboarding</span><span>Partner Onboarding</span><span>Pilot / POC</span><span>Migration</span></div></div>
+  </div>
+
+  <h3>How a blueprint is made</h3>
+  <div class="tw"><table class="stages">
+    <thead><tr><th>#</th><th>Stage</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Frame</td><td>Start from what exists: a requirements doc, an overgrown spreadsheet, or the report a leader can never get. We work backward from that report.</td></tr>
+      <tr><td>2</td><td>Place</td><td>Decide where the idea lives before deciding how to build it (see the test below). Usually that is a record type on one of the four objects.</td></tr>
+      <tr><td>3</td><td>Scope</td><td>Write down what is in, deferred and dropped, by name and with the reason. Open questions are flagged in the document, not resolved quietly.</td></tr>
+      <tr><td>4</td><td>Specify</td><td>Field by field: API name, type, picklist values and help text. Validation rules with their conditions and exact error messages. Formulas written out. A layout per record type, plus related lists and reports.</td></tr>
+      <tr><td>5</td><td>Sequence</td><td>Data model, then layouts, then validation rules, then formulas and reports, with sandbox UAT between each phase. Automation follows once the manual flow works.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The placement test</h3>
+  <div class="tw"><table>
+    <thead><tr><th>If the idea is…</th><th>It becomes</th><th>Example</th></tr></thead>
+    <tbody class="tierrow">
+      <tr><td>One-to-one with an existing record</td><td>Fields on that object</td><td>A close plan or competitor captured on the Opportunity</td></tr>
+      <tr><td>A variation of a motion we already model</td><td>A record type on an existing blueprint object</td><td>Win/Loss Review on Customer Interaction</td></tr>
+      <tr><td>A new recurring motion with its own lifecycle</td><td>A new blueprint object with its first record types</td><td>Rev Ops Request, launched with three record types</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>How we work together</h3>
+  <div class="two">
+    <div>
+      <p><b>You react to something concrete.</b> The first thing you see is a full draft with real field names, validation logic and layouts. Comments on a draft get further in one pass than three discovery calls.</p>
+      <p><b>Trade-offs are written down.</b> Where three ideas became one object, the document says why and what we gave up.</p>
+    </div>
+    <div>
+      <p><b>"Not building this" is a deliverable.</b> The deferred list keeps v1 small enough to ship and becomes the backlog for the next round.</p>
+      <p><b>What you receive.</b> A two-page executive summary for leadership, and a 15 to 25 page build plan ending in a punchlist in build order.</p>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Blueprints">
+    <a href="#ci"><b>Customer Interaction</b>5 record types</a>
+    <a href="#ds"><b>Deal Support</b>4 record types</a>
+    <a href="#rr"><b>Rev Ops Request</b>3 record types</a>
+    <a href="#ip"><b>Implementation Project</b>4 record types</a>
+  </nav>
+  <div class="sfoot">Salesforce Blueprints | Productivity Advisors | October 2026 | Overview 2 of 2</div>
+</section>
+
+<!-- ============ CUSTOMER INTERACTION ============ -->
+<section class="sheet" id="ci">
+  <div class="runhead"><span>Blueprint 1 | Customer Interaction</span><span>Productivity Advisors | October 2026</span></div>
+  <p class="kicker">Blueprint 1</p>
+  <h2>Customer Interaction</h2>
+  <p class="lede">The customer moments that matter, captured as data leadership can report on.</p>
+
+  <div class="spec">
+    <div><span>Object</span><b class="api">Customer_Interaction__c</b></div>
+    <div><span>Parent</span><b>Account (master-detail)</b></div>
+    <div><span>Also links to</span><b>Opportunity, Contact</b></div>
+    <div><span>Sharing</span><b>Controlled by parent</b></div>
+    <div><span>Record types</span><b>5</b></div>
+  </div>
+
+  <div class="two" style="margin-top:12px">
+    <div><p class="lbl">The problem</p><p>Tasks, Events and emails pile up on the best Accounts until the strategic meeting, the coaching session and the account plan are buried. Managers can't get a clean weekly view, QBRs turn into slide reading, and account plans written in Q1 are forgotten by Q2. When an account gets into trouble, the save effort happens in Slack and nobody can say later what worked.</p></div>
+    <div><p class="lbl">The blueprint</p><p>One object for every high-signal customer touchpoint, a child of the Account so its full history stays visible as owners change. Five record types share a common core, and three filtered related lists on the Account keep a few quarterly plans from being buried under hundreds of meeting notes.</p></div>
+  </div>
+
+  <h3>Shared core fields</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td class="f">Subject · Interaction Date</td><td class="t">Text · Date</td><td>What happened and when. Date defaults to today.</td></tr>
+      <tr><td class="f">Related Account · Opportunity · Point of Contact</td><td class="t">M-D · Lookups</td><td>Ties the record to the customer, the deal and the person in the room.</td></tr>
+      <tr><td class="f">Status</td><td class="t">Picklist</td><td>Planned, Completed, Cancelled (Escalation adds In Progress). Most rules fire only on Completed.</td></tr>
+      <tr><td class="f">Account Health + Description</td><td class="t">Picklist · Text</td><td>Green, Yellow or Red at the time of the interaction. Yellow or Red requires an explanation.</td></tr>
+      <tr><td class="f">Main Topics · Highlights</td><td class="t">Multi-select · Long text</td><td>Themes covered and the summary leadership reads.</td></tr>
+      <tr><td class="f">Highlight This Interaction</td><td class="t">Checkbox</td><td>On by default; reps switch it off for low-signal entries so the weekly report stays clean.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Record types and the motions they support</h3>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Key Interaction</h4><span class="api">Key_Interaction</span><span class="pill built">Built</span><span class="who">AEs, CSMs, Sales Managers</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Meeting held</span></li><li><span>Logged with highlights</span></li><li><span>Flagged for leadership</span></li><li><span>Monday report</span></li></ol>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Highlights required when marked Completed</li><li>Point of Contact required on completion</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Type of Activity</span><span>Main Topics</span><span>Highlights</span><span>Meeting Note link</span></div>
+        <p class="lbl">Leadership gets</p><p>A weekly emailed report of high-signal touchpoints by owner and account, with a link straight to each record.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>QBR</h4><span class="api">QBR</span><span class="pill built">Built</span><span class="who">Sales Managers, AEs</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Rep brings top 3 deals</span></li><li><span>MEDDICC gap review</span></li><li><span>Coaching and role-play</span></li><li><span>Manager sets forecast</span></li></ol>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Quarter and fiscal year always required</li><li>Coaching Notes, Economic Buyer Status and Forecast Confidence required on completion</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Top Deals Reviewed</span><span>Economic Buyer + Status</span><span>Champion Tested</span><span>MEDDICC Gaps</span><span>Red Flags</span><span>Forecast Confidence</span></div>
+        <p class="lbl">Leadership gets</p><p>The manager's forecast call beside the rep's, and late-stage deals where the Economic Buyer hasn't been met.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Account Plan</h4><span class="api">Account_Plan</span><span class="pill built">Built</span><span class="who">Account Owners, VP Sales</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Plan written per quarter</span></li><li><span>Targets set</span></li><li><span>Actuals updated</span></li><li><span>Next quarter's plan</span></li></ol>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Quarter End Date required; Goals required on completion</li><li>Target revenue must be above zero</li><li>One plan per account per quarter (duplicate rule)</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Goals</span><span>SWOT</span><span>Short / Long Term Plan</span><span>Target Revenue</span><span>Actual Revenue</span><span>Customer ROI</span><span>Objective Status</span></div>
+        <p class="lbl">Leadership gets</p><p>KPI Attainment % (actual ÷ target) for every strategic account on one quarterly dashboard.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Escalation</h4><span class="api">Escalation</span><span class="pill new">New</span><span class="who">CSMs, CS leadership, Executive sponsors</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Trigger identified</span></li><li><span>Severity and owner set</span></li><li><span>Action plan</span></li><li><span>Outcome recorded</span></li></ol>
+        <p>Covers both formal customer escalations and proactive save plays on at-risk accounts, set by Escalation Type.</p>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Severity 1 requires an internal Executive Sponsor</li><li>Save Plays require ARR at Risk</li><li>Outcome and Resolution Date required on completion</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Escalation Type</span><span>Severity</span><span>Trigger</span><span>Executive Sponsor</span><span>Action Plan</span><span>ARR at Risk</span><span>Target Resolution</span><span>Outcome</span></div>
+        <p class="lbl">Leadership gets</p><p>Open escalations by severity and age, plus save rate and ARR saved by trigger, so the team learns which plays work.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Win/Loss Review</h4><span class="api">Win_Loss_Review</span><span class="pill new">New</span><span class="who">RevOps, Product Marketing, Sales leadership</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Deal closes</span></li><li><span>Review within 30 days</span></li><li><span>Buyer interview</span></li><li><span>Quarterly themes</span></li></ol>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Related Opportunity required, and it must be closed</li><li>Deciding Factor and Interview Source required on completion</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Result</span><span>Primary Competitor</span><span>Decision Criteria</span><span>Deciding Factor</span><span>Interview Source</span><span>Buyer Verbatims</span></div>
+        <p class="lbl">Leadership gets</p><p>Loss reasons in the buyer's words, by competitor and segment, next to the closed-lost reason the rep picked at close.</p></div>
+    </div>
+  </div>
+
+  <h3>Reporting</h3>
+  <div class="reps">
+    <div class="rep"><b>Weekly Key Interactions</b>Emailed every Monday, grouped by owner and account.</div>
+    <div class="rep"><b>Strategic Account Attainment</b>KPI Attainment % by account and quarter.</div>
+    <div class="rep"><b>Forecast Calibration</b>Manager Forecast Confidence vs. rep forecast category.</div>
+    <div class="rep"><b>Escalation Board</b>Open escalations by severity, age and owner.</div>
+    <div class="rep"><b>Save Play Results</b>Save rate and ARR saved by trigger.</div>
+    <div class="rep"><b>Win/Loss Themes</b>Deciding factors by competitor and segment.</div>
+  </div>
+  <p class="defer"><b>Deferred to v2:</b> task creation from an interaction, QBR deal-review junction to specific Opportunities, Account Plan objectives as a child object, escalation alerts to Slack.</p>
+  <div class="sfoot">Salesforce Blueprints | Customer Interaction | Productivity Advisors | October 2026</div>
+</section>
+
+<!-- ============ DEAL SUPPORT ============ -->
+<section class="sheet" id="ds">
+  <div class="runhead"><span>Blueprint 2 | Deal Support</span><span>Productivity Advisors | October 2026</span></div>
+  <p class="kicker">Blueprint 2</p>
+  <h2>Deal Support</h2>
+  <p class="lede">One intake for everything a live deal needs from the teams behind the rep.</p>
+
+  <div class="spec">
+    <div><span>Object</span><b class="api">Deal_Support_Ticket__c</b></div>
+    <div><span>Parent</span><b>Account (master-detail)</b></div>
+    <div><span>Also links to</span><b>Opportunity (required on submit)</b></div>
+    <div><span>Sharing</span><b>Controlled by parent</b></div>
+    <div><span>Record types</span><b>4</b></div>
+  </div>
+
+  <div class="two" style="margin-top:12px">
+    <div><p class="lbl">The problem</p><p>Discount approvals, demo requests, contract redlines and RFPs are requested by email and Slack. None of it is visible from the Opportunity, so the forecast doesn't know a deal is stuck in Legal, SE time goes to whoever asks loudest, and nobody can say how long the desk takes.</p></div>
+    <div><p class="lbl">The blueprint</p><p>A ticket raised from the Opportunity with a quick action, worked by the supporting team and closed with a recorded output: a Sales Order number, a delivered demo, an executed contract or a submitted RFP. Draft tickets save freely; intake rules fire only when the rep submits.</p></div>
+  </div>
+
+  <h3>Shared core fields</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td class="f">Ticket Number · Subject</td><td class="t">Auto number · Text</td><td>DST-0042-2026 style name and a one-line summary.</td></tr>
+      <tr><td class="f">Related Account · Related Opportunity</td><td class="t">M-D · Lookup</td><td>Every ticket rolls up to the account and appears on the deal it supports.</td></tr>
+      <tr><td class="f">Requested By · Assigned To</td><td class="t">User lookups</td><td>Submitter, and the Deal Desk analyst, SE, counsel or proposal lead working it.</td></tr>
+      <tr><td class="f">Status</td><td class="t">Picklist</td><td>New, In Review, Needs Info, then Completed, Approved, Rejected or Cancelled by record type.</td></tr>
+      <tr><td class="f">Priority · Needed By</td><td class="t">Picklist · Date</td><td>Urgency and requested turnaround. Needed By can't be in the past on create.</td></tr>
+      <tr><td class="f">Description · Resolution Notes · Resolution Date</td><td class="t">Long text · Date</td><td>The ask, the decision and when it was made. Resolution is required to close.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Record types and the motions they support</h3>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Deal Desk Request</h4><span class="api">Deal_Desk_Request</span><span class="pill built">Built</span><span class="who">AEs, Deal Desk, Finance</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Rep requests exception</span></li><li><span>Desk evaluates</span></li><li><span>Approve or reject</span></li><li><span>Sales Order issued</span></li></ol>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Request Reason required on submit</li><li>Discount % required when reason is Non-Standard Discount</li><li>Resolution notes and date required to close</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Request Reason</span><span>Deal ACV</span><span>Standard Price</span><span>Requested Price</span><span>Discount %</span><span>Competitor</span><span>Approval Level</span><span>Sales Order #</span></div>
+        <p class="lbl">Leadership gets</p><p>Discount depth by rep, segment and competitor, and desk turnaround from request to Sales Order.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Sales Engineering Request</h4><span class="api">SE_Request</span><span class="pill used">Used</span><span class="who">AEs, CSMs, SEs, SE Manager</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Request from deal</span></li><li><span>SE assigned</span></li><li><span>Demo, POC scope or validation</span></li><li><span>Technical win recorded</span></li></ol>
+        <p>Pre-sales and post-sales in one queue. A scoped POC hands off to a Pilot on Implementation Project.</p>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Pre-sales requests require an open Opportunity</li><li>Effort Hours required on completion</li><li>Technical Win required on completed demos and POCs</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Request Type</span><span>Pre / Post-Sales</span><span>Assigned SE</span><span>Requested Date</span><span>Effort Hours</span><span>Technical Win</span></div>
+        <p class="lbl">Leadership gets</p><p>SE hours by stage, rep and segment, and win rate on deals with and without SE involvement.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Legal Request</h4><span class="api">Legal_Request</span><span class="pill used">Used</span><span class="who">AEs, Legal</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Document submitted</span></li><li><span>Counsel reviews</span></li><li><span>Redline rounds</span></li><li><span>Executed</span></li></ol>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Customer paper requires a document link</li><li>Non-standard terms must be flagged before Approved</li><li>Executed Date and executed document link required to close</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Document Type</span><span>Our / Customer Paper</span><span>Redline Round</span><span>Non-Standard Terms</span><span>Assigned Counsel</span><span>Executed Date</span></div>
+        <p class="lbl">Leadership gets</p><p>Legal cycle time by document type and paper, and which terms get negotiated most often.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>RFP</h4><span class="api">RFP</span><span class="pill used">Used</span><span class="who">AEs, SEs, Proposal team</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>RFP received</span></li><li><span>Go / no-go</span></li><li><span>SMEs assigned</span></li><li><span>Submitted</span></li><li><span>Outcome</span></li></ol>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Go / No-Go decision required before work starts</li><li>Rationale required on a No-Go</li><li>Submission Date and Outcome required on completion</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>RFP Due Date</span><span>Go / No-Go</span><span>Decision Rationale</span><span>Est. Contract Value</span><span>SME Contributors</span><span>Submission Date</span><span>Outcome</span></div>
+        <p class="lbl">Leadership gets</p><p>Bid rate, RFP win rate and effort spent per RFP, so go/no-go calls improve over time.</p></div>
+    </div>
+  </div>
+
+  <h3>Reporting</h3>
+  <div class="reps">
+    <div class="rep"><b>Open Deal Support by Team</b>Open tickets by record type, assignee and age.</div>
+    <div class="rep"><b>Stuck Deals</b>Open Opportunities in late stages with an open Legal or Deal Desk ticket.</div>
+    <div class="rep"><b>Turnaround</b>Days from submit to resolution, by record type.</div>
+    <div class="rep"><b>Discount Depth</b>Requested vs. approved discount by rep and segment.</div>
+    <div class="rep"><b>SE Impact</b>Win rate and cycle time with and without SE involvement.</div>
+    <div class="rep"><b>RFP Scorecard</b>Bid rate, win rate and value by quarter.</div>
+  </div>
+  <p class="defer"><b>Deferred to v2:</b> queue-based assignment routing, SLA aging and breach flags, approval processes off Approval Level, Slack notifications on submit and resolution.</p>
+  <div class="sfoot">Salesforce Blueprints | Deal Support | Productivity Advisors | October 2026</div>
+</section>
+
+<!-- ============ REV OPS REQUEST ============ -->
+<section class="sheet" id="rr">
+  <div class="runhead"><span>Blueprint 3 | Rev Ops Request</span><span>Productivity Advisors | October 2026</span></div>
+  <p class="kicker">Blueprint 3</p>
+  <h2>Rev Ops Request</h2>
+  <p class="lede">A governed front door for the changes RevOps makes to the system, the territory and the comp plan.</p>
+
+  <div class="spec">
+    <div><span>Object</span><b class="api">RevOps_Request__c</b></div>
+    <div><span>Parent</span><b>None (owner = requester)</b></div>
+    <div><span>Also links to</span><b>Account, Opportunity, User</b></div>
+    <div><span>Sharing</span><b>Private + rules by record type</b></div>
+    <div><span>Record types</span><b>3</b></div>
+  </div>
+
+  <div class="two" style="margin-top:12px">
+    <div><p class="lbl">The problem</p><p>Field requests, report asks, account transfers and commission disputes reach RevOps by DM. Owner fields change without a reason or an approver, which breaks comp crediting months later. Disputes are settled in a spreadsheet the week of payroll. Nobody can show the team's load or what it delivered.</p></div>
+    <div><p class="lbl">The blueprint</p><p>Every change RevOps makes starts as a request with a type, an approver, a defined output and a measured turnaround. The result is an audit trail for the system, the territory map and the comp plan, plus data to staff the team.</p></div>
+  </div>
+
+  <div class="callout" style="margin-top:6px"><p><b>Design choice:</b> unlike the other three objects, requests aren't always about a customer, so this object has no master-detail parent. The requester stays the record owner and an Assigned To lookup carries the analyst. Sharing is Private by default: System Change and Territory requests are shared read-only with all internal users for transparency, while Comp &amp; Crediting requests are visible only to the requester and the comp team.</p></div>
+
+  <h3>Shared core fields</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td class="f">Request Number · Subject</td><td class="t">Auto number · Text</td><td>RR-00042 style name and a one-line summary.</td></tr>
+      <tr><td class="f">Owner (Requester) · Assigned To</td><td class="t">User lookups</td><td>Who asked and who in RevOps is doing the work.</td></tr>
+      <tr><td class="f">Status</td><td class="t">Picklist</td><td>Submitted, Triage, Pending Approval, In Progress, Waiting on Requester, Completed, Declined, Cancelled.</td></tr>
+      <tr><td class="f">Priority · Needed By · Business Justification</td><td class="t">Picklist · Date · Long text</td><td>Urgency, due date and the reason the business needs it.</td></tr>
+      <tr><td class="f">Approver · Approval Date</td><td class="t">User · Date</td><td>Named sign-off, required by record type before work completes.</td></tr>
+      <tr><td class="f">Related Account · Related Opportunity</td><td class="t">Lookups</td><td>Optional context when the request touches a customer or deal.</td></tr>
+      <tr><td class="f">Resolution Notes · Completed Date</td><td class="t">Long text · Date</td><td>What was done. Drives the Turnaround Days formula.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Record types and the motions they support</h3>
+
+  <div class="rt">
+    <div class="rt-h"><h4>System Change Request</h4><span class="api">System_Change</span><span class="pill used">Used</span><span class="who">All GTM teams, RevOps, Salesforce admins</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Request submitted</span></li><li><span>Triage and sizing</span></li><li><span>Approval if high impact</span></li><li><span>Built and released</span></li><li><span>Delivered</span></li></ol>
+        <p>Covers configuration changes and reporting work: new fields and picklist values, layouts, automation, integrations, and report, dashboard and data-pull requests.</p>
+        <p class="lbl">Guardrails</p><ul class="g"><li>High-impact changes need an Approver before In Progress</li><li>Report and data requests need the business question they answer</li><li>Completion needs a Deployed Date (config) or a Delivered Link (reporting)</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Request Category</span><span>Affected Objects</span><span>Business Question</span><span>Impact Level</span><span>Effort Estimate</span><span>Release</span><span>Deployed Date</span><span>Delivered Link</span></div>
+        <p class="lbl">Leadership gets</p><p>A change log for the org, demand by team and category, backlog age, and throughput per release.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Territory &amp; Account Change</h4><span class="api">Territory_Account_Change</span><span class="pill used">Used</span><span class="who">AEs, Sales Managers, RevOps</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Change requested</span></li><li><span>Pipeline and comp impact</span></li><li><span>Manager approves</span></li><li><span>RevOps updates owner</span></li><li><span>Effective date</span></li></ol>
+        <p>Account transfers, territory realignments, named-account adds and removals, and CSM coverage changes. Only RevOps edits the Account Owner field, and only from an approved request.</p>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Proposed Owner must differ from Current Owner</li><li>Reason and Effective Date always required</li><li>Approver required before Completed; a comp impact needs a note</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Change Type</span><span>Current Owner</span><span>Proposed Owner</span><span>Accounts in Scope</span><span>Reason</span><span>Effective Date</span><span>Open Pipeline Moving</span><span>Comp Impact</span></div>
+        <p class="lbl">Leadership gets</p><p>A dated history of every ownership change and why, and the pipeline that moved with it.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Comp &amp; Crediting Request</h4><span class="api">Comp_Crediting</span><span class="pill new">New</span><span class="who">Reps, Partner managers, Comp / RevOps, Finance</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Inquiry raised</span></li><li><span>Analyst investigates</span></li><li><span>Root cause found</span></li><li><span>Decision</span></li><li><span>Paid in period</span></li></ol>
+        <p>Commission disputes, opportunity splits, quota relief and partner payout questions. Payee Type distinguishes reps from partners.</p>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Disputes and splits require the Related Opportunity</li><li>Partner payouts require the Partner Account</li><li>Root Cause on completion; Adjustment Amount when approved</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Request Type</span><span>Payee Type</span><span>Payee</span><span>Pay Period</span><span>Amount in Question</span><span>Root Cause</span><span>Decision</span><span>Adjustment Amount</span></div>
+        <p class="lbl">Leadership gets</p><p>Disputes and dollars adjusted per period, and a root-cause breakdown that shows which upstream data to fix.</p></div>
+    </div>
+  </div>
+
+  <h3>Reporting</h3>
+  <div class="reps">
+    <div class="rep"><b>RevOps Workload</b>Open requests by record type, assignee and age.</div>
+    <div class="rep"><b>Turnaround</b>Days from submit to completion, by type and priority.</div>
+    <div class="rep"><b>Org Change Log</b>Deployed system changes by release and object.</div>
+    <div class="rep"><b>Ownership Changes</b>Transfers by reason, with pipeline moved.</div>
+    <div class="rep"><b>Comp Root Causes</b>Disputes by root cause and pay period.</div>
+    <div class="rep"><b>Demand by Team</b>Requests submitted by department each quarter.</div>
+  </div>
+  <p class="defer"><b>Deferred to v2:</b> queue routing by record type, approval processes, automated owner updates from an approved territory request, payroll-close reminders, a requester-facing intake form in Experience Cloud or Slack.</p>
+  <div class="sfoot">Salesforce Blueprints | Rev Ops Request | Productivity Advisors | October 2026</div>
+</section>
+
+<!-- ============ IMPLEMENTATION PROJECT ============ -->
+<section class="sheet" id="ip">
+  <div class="runhead"><span>Blueprint 4 | Implementation Project</span><span>Productivity Advisors | October 2026</span></div>
+  <p class="kicker">Blueprint 4</p>
+  <h2>Implementation Project</h2>
+  <p class="lede">Every rollout tied to its account and deal, with a go-live date that is accountable.</p>
+
+  <div class="spec">
+    <div><span>Object</span><b class="api">Implementation_Project__c</b></div>
+    <div><span>Parent</span><b>Account (master-detail)</b></div>
+    <div><span>Also links to</span><b>Opportunity, Contact</b></div>
+    <div><span>Sharing</span><b>Controlled by parent</b></div>
+    <div><span>Record types</span><b>4</b></div>
+  </div>
+
+  <div class="two" style="margin-top:12px">
+    <div><p class="lbl">The problem</p><p>After a deal closes, the work of standing up a customer or partner happens in spreadsheets and email. Leadership can't answer "what's onboarding this quarter, and is any of it slipping?" without chasing people. Go-live dates move quietly, pilots run past their end date, and migrations off a legacy product stall without anyone counting.</p></div>
+    <div><p class="lbl">The blueprint</p><p>One project per rollout with a phase, a health color, a target date and an actual date. Formulas count down to go-live, flag overdue projects and measure slippage. Hard requirements fire only at the go-live gate, so teams update projects mid-flight without being blocked.</p></div>
+  </div>
+
+  <h3>Shared core fields</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td class="f">Related Account · Related Opportunity</td><td class="t">M-D · Lookup</td><td>The customer or partner, and the deal that started the project (optional).</td></tr>
+      <tr><td class="f">Implementation Lead · Project Sponsor</td><td class="t">User · Contact</td><td>Internal owner and the customer-side sponsor.</td></tr>
+      <tr><td class="f">Status · Current Phase · % Complete</td><td class="t">Picklists</td><td>Kickoff, Discovery, Configuration, Data / Integration, Testing, Training, Go-Live, Hypercare, Closed.</td></tr>
+      <tr><td class="f">Health + Description</td><td class="t">Picklist · Text</td><td>Green, Yellow or Red. Non-green needs a reason; Red needs risks and blockers.</td></tr>
+      <tr><td class="f">Kickoff · Target Go-Live · Actual Go-Live</td><td class="t">Dates</td><td>Drive Days to Go-Live, the Overdue flag and Go-Live Slippage.</td></tr>
+      <tr><td class="f">Risks / Blockers · Next Steps</td><td class="t">Long text</td><td>What's in the way and who acts next.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Record types and the motions they support</h3>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Customer Onboarding</h4><span class="api">Customer_Onboarding</span><span class="pill built">Built</span><span class="who">Implementation, Customer Success</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Kickoff</span></li><li><span>Configuration</span></li><li><span>Data and integration</span></li><li><span>Training</span></li><li><span>Go-live</span></li><li><span>Hypercare</span></li></ol>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Initial data load received before Live</li><li>Actual Go-Live Date required when Live</li><li>Target Go-Live required once started</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Technical Contact</span><span>Integration Type</span><span>Seats</span><span>Data Load Received</span><span>Training Dates</span><span>Launch Comms Sent</span></div>
+        <p class="lbl">Leadership gets</p><p>Every in-flight customer by health and phase, and the go-live pipeline for the next 60 days.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Partner Onboarding</h4><span class="api">Partner_Onboarding</span><span class="pill built">Built</span><span class="who">Channel / Alliances, Implementation</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Agreement</span></li><li><span>Integration</span></li><li><span>Portal access</span></li><li><span>Enablement</span></li><li><span>Partner live</span></li></ol>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Partner agreement must be Signed before Live</li><li>Enablement complete before Live</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Partner Type</span><span>Agreement Status</span><span>Portal Access</span><span>Enablement Complete</span><span>Co-Marketing</span><span>Expected Launch Volume</span></div>
+        <p class="lbl">Leadership gets</p><p>Partners in flight, time from signature to first sourced deal, and launch volume expected vs. delivered.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Pilot / POC</h4><span class="api">Pilot_POC</span><span class="pill new">New</span><span class="who">AEs, SEs, Customer Success</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Success criteria agreed</span></li><li><span>Setup</span></li><li><span>Pilot running</span></li><li><span>Readout</span></li><li><span>Convert decision</span></li></ol>
+        <p>Scoped through an SE Request on Deal Support, then run here as a time-boxed project. "Pilot Running" replaces Live in this record type's status values.</p>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Success Criteria required before setup starts</li><li>End Date required, no more than 90 days after start</li><li>Conversion Decision at close; Converted needs the new Opportunity</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Pilot Start / End</span><span>Success Criteria</span><span>Criteria Met</span><span>Pilot Users</span><span>Paid / Free</span><span>Conversion Decision</span><span>Conversion Opportunity</span></div>
+        <p class="lbl">Leadership gets</p><p>Pilot-to-paid conversion rate, average pilot length, and pilots running past their end date.</p></div>
+    </div>
+  </div>
+
+  <div class="rt">
+    <div class="rt-h"><h4>Migration</h4><span class="api">Migration</span><span class="pill new">New</span><span class="who">Customer Success, Implementation, Product</span></div>
+    <div class="rt-b">
+      <div><p class="lbl">Motion</p><ol class="flow"><li><span>Customer notified</span></li><li><span>Plan and data mapping</span></li><li><span>Cutover</span></li><li><span>Validation</span></li><li><span>Legacy decommissioned</span></li></ol>
+        <p>Moves a customer off a legacy product, version, pricing plan or third-party vendor. "Cut Over" replaces Live in this record type's status values.</p>
+        <p class="lbl">Guardrails</p><ul class="g"><li>Actual Cutover Date required at Cut Over</li><li>Decommission date can't precede cutover</li><li>Blocker Category required when On Hold</li></ul></div>
+      <div><p class="lbl">Key fields</p><div class="chips"><span>Migration Type</span><span>From / To</span><span>Target Cutover</span><span>Actual Cutover</span><span>Data Migrated</span><span>Customer Comms Sent</span><span>Blocker Category</span><span>Decommission Date</span></div>
+        <p class="lbl">Leadership gets</p><p>A migration burndown: how many customers remain, which are stuck, and why.</p></div>
+    </div>
+  </div>
+
+  <h3>Reporting</h3>
+  <div class="reps">
+    <div class="rep"><b>Active by Health</b>Every in-flight project as Green, Yellow or Red.</div>
+    <div class="rep"><b>Go-Live Pipeline</b>Target go-lives in the next 60 days.</div>
+    <div class="rep"><b>Overdue Projects</b>Past target date and not yet live.</div>
+    <div class="rep"><b>Slippage Trend</b>Average days of slippage by record type and quarter.</div>
+    <div class="rep"><b>Pilot Conversion</b>Converted, extended and lost pilots by quarter.</div>
+    <div class="rep"><b>Migration Burndown</b>Remaining migrations by status and blocker.</div>
+  </div>
+  <p class="defer"><b>Deferred to v2:</b> auto-creating a project when an Opportunity closes won, child milestone and task tracking, a risk and issue log, customer-facing status updates.</p>
+  <div class="sfoot">Salesforce Blueprints | Implementation Project | Productivity Advisors | October 2026</div>
+</section>
+
+</div>
+
+</body></html>

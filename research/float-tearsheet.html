@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Float.com Tearsheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: single 960px report column; navy header band; KPI tiles and SWOT on CSS grid, one column under 760px.
+   Deliberately single-theme (white print report), so every color is set explicitly. */
+:root{
+  --navy:#0B2545; --navy-2:#13315C; --ink:#1B2431; --muted:#5A6577;
+  --rule:#D9DEE7; --zebra:#F4F6FA; --paper:#FFFFFF;
+  --accent:#B5832A; --accent-soft:#FBF4E6;
+  --font:"Google Sans", Arial, Helvetica, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15.5px;line-height:1.55;margin:0}
+.band{background:var(--navy);color:#fff}
+.band-inner,.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band-inner{padding-block:28px 24px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#C9D3E3;margin:0 0 6px}
+.band h1{font-size:32px;line-height:1.15;margin:0 0 4px;font-weight:700;text-wrap:balance}
+.band .sub{font-size:17px;color:#E3E9F2;margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#C9D3E3}
+.meta b{color:#fff;font-weight:500}
+.wrap{padding-block:20px 48px}
+h2{color:var(--navy);font-size:21px;margin:34px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--navy);text-wrap:balance}
+h3{color:var(--navy-2);font-size:16px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+sup{font-size:.68em;line-height:0}
+sup a{color:var(--navy-2);text-decoration:none;font-weight:500}
+a{color:var(--navy-2)}
+.notice{border:1px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:14px;margin:4px 0 6px}
+.notice strong{color:var(--navy)}
+.disclaim{font-size:13px;color:var(--muted);margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 4px}
+.kpi{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;min-width:0}
+.kpi .l{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font-size:24px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;margin:2px 0}
+.kpi .n{font-size:12.5px;color:var(--muted)}
+.tbl{overflow-x:auto;margin:8px 0 6px;border:1px solid var(--rule);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:500;padding:9px 12px;font-size:13.5px}
+td{padding:9px 12px;border-top:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.k{color:var(--navy);font-weight:500;width:30%}
+.est{color:var(--accent);font-weight:500}
+.hl td{background:var(--accent-soft)!important}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 6px}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q{border:1px solid var(--rule);border-radius:6px;padding:12px 16px;min-width:0}
+.q h3{margin:0 0 8px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.q.s h3,.q.o h3{color:var(--navy)}
+.q.w h3,.q.t h3{color:var(--accent)}
+.q ul{font-size:14.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>div{min-width:0}
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+.tl li{position:relative;padding:0 0 12px 18px}
+.tl li::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--navy)}
+.tl .d{display:inline-block;min-width:96px;font-weight:500;color:var(--navy);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-right:6px;color:var(--muted)}
+.risk{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;border-top:1px solid var(--rule);padding:10px 0}
+.risk b{color:var(--navy)}
+.src{font-size:13.5px;padding-left:22px}
+.src li{margin-bottom:5px}
+.src .dt{color:var(--muted)}
+.foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--rule);margin-top:28px;padding-top:10px}
+@media (max-width:760px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .swot,.two{grid-template-columns:1fr}
+  .risk{grid-template-columns:1fr}
+  .band h1{font-size:26px}
+}
+@page{size:letter portrait;margin:.5in}
+@media print{
+  body{font-size:11pt}
+  .band,th,.notice,.hl td,tbody tr:nth-child(even) td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tbl{overflow:visible;border:0}
+  table{min-width:0}
+  .tbl,.kpi,.q,.notice,.risk,tr,.tl li{break-inside:avoid}
+  h2{break-after:avoid}
+  a{text-decoration:none}
+}
+</style>
+
+<header class="band">
+  <div class="band-inner">
+    <p class="eyebrow">Equity Research · Software Tearsheet</p>
+    <h1>Float.com Tearsheet</h1>
+    <p class="sub">Float (Pixel Paddock LLC) · Resource management software for professional services</p>
+    <div class="meta">
+      <span>As of <b>October 27, 2026</b></span>
+      <span>Prepared with AI-assisted research</span>
+      <span>Coverage: SaaS / Work management</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="notice">
+  <strong>Assumption stated up front.</strong> The request listed Float as public. Float.com is privately held and says it has never taken outside capital<sup><a href="#s1">1</a></sup><sup><a href="#s6">6</a></sup>, so there is no 10-K, 10-Q, earnings release or guidance to pull. This report treats it as a private company and relies on company disclosures, product changelogs and third-party estimates. It also excludes Float Financial (floatfinancial.com), an unrelated Canadian fintech that shares the name<sup><a href="#s15">15</a></sup>.
+</div>
+<p class="disclaim">For research purposes only. This is not investment advice.</p>
+
+<h2>1. Executive summary</h2>
+<p>Float is a 15-year-old, bootstrapped, fully remote vendor of resource scheduling and capacity planning software, sold per scheduled person to agencies, consultancies and in-house creative teams<sup><a href="#s1">1</a></sup><sup><a href="#s6">6</a></sup>. It says it is profitable and has ranked #1 in G2's resource management category for eight straight seasons, with third-party estimates putting revenue near $15M (2024, est.)<sup><a href="#s3">3</a></sup><sup><a href="#s7">7</a></sup>. The main question is whether a focused, seat-priced point tool can keep growing as PSA suites bundle resource management and AI pressures the billable-hour headcount its pricing depends on.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="l">Revenue (2024)</div><div class="v">~$15M</div><div class="n">est., third-party<sup><a href="#s7">7</a></sup></div></div>
+  <div class="kpi"><div class="l">Outside capital</div><div class="v">$0</div><div class="n">per company<sup><a href="#s1">1</a></sup></div></div>
+  <div class="kpi"><div class="l">Customers</div><div class="v">3.5K–4.5K+</div><div class="n">sources differ<sup><a href="#s6">6</a></sup><sup><a href="#s7">7</a></sup></div></div>
+  <div class="kpi"><div class="l">Employees</div><div class="v">~45–60</div><div class="n">sources differ<sup><a href="#s6">6</a></sup><sup><a href="#s10">10</a></sup></div></div>
+</div>
+
+<h2>2. Company overview</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Legal entity</td><td>Pixel Paddock LLC (New York)<sup><a href="#s1">1</a></sup></td></tr>
+    <tr><td class="k">Founded</td><td>February 2011; product launched February 28, 2012<sup><a href="#s1">1</a></sup>. Tracxn lists 2012<sup><a href="#s9">9</a></sup>.</td></tr>
+    <tr><td class="k">HQ</td><td>Fully remote; legal base New York, NY. Team spread across 20+ countries<sup><a href="#s6">6</a></sup><sup><a href="#s10">10</a></sup>. CEO is Melbourne-based<sup><a href="#s2">2</a></sup>.</td></tr>
+    <tr><td class="k">Employees</td><td>LinkedIn: 51–200 band<sup><a href="#s6">6</a></sup>; GetLatka: 57<sup><a href="#s7">7</a></sup>; podcast (2025): about 50<sup><a href="#s10">10</a></sup></td></tr>
+    <tr><td class="k">Stage</td><td>Private, bootstrapped, profitable (per company)<sup><a href="#s1">1</a></sup>; certified B Corp<sup><a href="#s6">6</a></sup></td></tr>
+    <tr><td class="k">Total raised</td><td>$0 per company and Tracxn<sup><a href="#s1">1</a></sup><sup><a href="#s9">9</a></sup>. Craft.co shows $4.1M<sup><a href="#s14">14</a></sup>. Both shown; the company statement is first-party.</td></tr>
+    <tr><td class="k">Market cap / valuation</td><td>n/a (no priced round). Third-party estimates $45M–$49M <span class="est">(est.)</span><sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup></td></tr>
+    <tr><td class="k">CEO</td><td>Glenn Rogers, Co-Founder &amp; CEO (ex-Razorfish producer)<sup><a href="#s2">2</a></sup><sup><a href="#s11">11</a></sup></td></tr>
+    <tr><td class="k">Key executives</td><td>Lars Gelfan, Co-Founder &amp; CTO<sup><a href="#s14">14</a></sup>. Other executives: Not disclosed.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. Products and services</h2>
+<div class="two">
+  <div>
+    <h3>Core offerings</h3>
+    <ul>
+      <li><b>Resource scheduling</b> on a live, drag-and-drop schedule showing assignments, availability and time off<sup><a href="#s12">12</a></sup>.</li>
+      <li><b>Capacity planning</b> and utilization reporting.</li>
+      <li><b>Project estimates and planning</b>: baselines for price, budget, roles and timeline, with scope-vs-baseline comparison<sup><a href="#s13">13</a></sup>.</li>
+      <li><b>Time tracking</b> and actuals; margin and budget-burn reporting.</li>
+      <li><b>Dashboards</b>: Project finance and People operations (April 2026)<sup><a href="#s3">3</a></sup>.</li>
+      <li><b>Rate cards and multi-currency</b> billing (July 2026)<sup><a href="#s3">3</a></sup>.</li>
+      <li>Public API, Zapier, Jira and Asana integrations<sup><a href="#s12">12</a></sup>.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Target customers</h3>
+    <p>Creative and digital agencies, consultancies and in-house studios. Named customers include Ogilvy, M&amp;C Saatchi, Metalab, IDEO, Google and Canva<sup><a href="#s2">2</a></sup><sup><a href="#s6">6</a></sup>. Buyers are resource managers, directors of operations and, increasingly, finance leaders.</p>
+    <h3>Differentiators</h3>
+    <ul>
+      <li>Speed and ease of use; G2 reviewers cite the intuitive scheduler<sup><a href="#s13">13</a></sup>.</li>
+      <li>Positioned as a layer beside CRM, HRIS, PM and finance tools rather than a PSA replacement<sup><a href="#s13">13</a></sup>.</li>
+      <li>Low, transparent per-seat pricing.</li>
+    </ul>
+  </div>
+</div>
+<h3>AI capabilities</h3>
+<ul>
+  <li><b>Smart Assign</b>: machine-learning staffing suggestions by role, skills, seniority and availability<sup><a href="#s12">12</a></sup>.</li>
+  <li><b>Float MCP</b> (beta, Nov 2025): read-only access to Float data from Claude, ChatGPT and other MCP clients; admins and owners only<sup><a href="#s4">4</a></sup>.</li>
+  <li><b>Smart insights</b> (Aug 2026): AI experience and industry-exposure profiles showing who has done similar work before<sup><a href="#s3">3</a></sup>.</li>
+  <li><b>Talent Graph</b>: stated strategy to map people, skills, delivered work and outcomes into a learning network<sup><a href="#s2">2</a></sup>.</li>
+</ul>
+
+<h3>Pricing (per scheduled person / month, USD)</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Plan</th><th class="num">Float.com page (cached)</th><th class="num">Third-party trackers, 2026</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Starter</td><td class="num">n/a</td><td class="num">$7.00</td><td>14- to 30-day trial<sup><a href="#s5">5</a></sup></td></tr>
+    <tr><td>Pro</td><td class="num">$10.50</td><td class="num">$12.00</td><td>Adds time tracking, estimates<sup><a href="#s5">5</a></sup><sup><a href="#s16">16</a></sup></td></tr>
+    <tr><td>Enterprise</td><td class="num">Custom</td><td class="num">Custom</td><td>SLAs, custom contracts, SSO</td></tr>
+  </tbody>
+</table></div>
+<p class="disclaim">Sources disagree on Pro list price; both are shown. Trackers dated Feb–Oct 2026 report $7 / $12<sup><a href="#s16">16</a></sup>.</p>
+
+<h2>4. Financial snapshot</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Metric</th><th>Period</th><th class="num">Value</th><th>Basis</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td class="k">Revenue</td><td>FY2024</td><td class="num">~$15.0M <span class="est">(est.)</span></td><td>GetLatka profile<sup><a href="#s7">7</a></sup>; Prospeo shows $15.3M<sup><a href="#s8">8</a></sup>. Neither is audited.<sup><a href="#n1">a</a></sup></td></tr>
+    <tr><td class="k">YoY growth</td><td>FY2024 / FY2025</td><td class="num">Not disclosed</td><td>No credible public figure found</td></tr>
+    <tr><td class="k">Gross margin</td><td>n/a</td><td class="num">Not disclosed</td><td>&nbsp;</td></tr>
+    <tr><td class="k">Profitability</td><td>Current (Feb 2026)</td><td class="num">Profitable</td><td>Company statement, no figures<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></td></tr>
+    <tr><td class="k">Net revenue retention</td><td>n/a</td><td class="num">Not disclosed</td><td>&nbsp;</td></tr>
+    <tr><td class="k">Customers</td><td>2024 / 2026</td><td class="num">3.5K / 4.5K+</td><td>GetLatka (2024)<sup><a href="#s7">7</a></sup>; LinkedIn (current)<sup><a href="#s6">6</a></sup></td></tr>
+    <tr><td class="k">Average ACV</td><td>FY2024</td><td class="num">~$4.3K <span class="est">(est.)</span></td><td>GetLatka<sup><a href="#s7">7</a></sup>; implies roughly 30–50 seats per account at $7–$12<sup><a href="#n2">b</a></sup></td></tr>
+    <tr><td class="k">Revenue / employee</td><td>FY2024</td><td class="num">~$260K <span class="est">(est.)</span></td><td>$15M ÷ 57 employees<sup><a href="#n3">c</a></sup></td></tr>
+    <tr><td class="k">Valuation</td><td>2024–2026</td><td class="num">$45M–$49M <span class="est">(est.)</span></td><td>Revenue-multiple estimates, ~3x<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup>; no priced round</td></tr>
+    <tr><td class="k">Enterprise value</td><td>n/a</td><td class="num">n/a</td><td>Private; debt and cash not disclosed</td></tr>
+  </tbody>
+</table></div>
+
+<h2>5. SWOT</h2>
+<div class="swot">
+  <div class="q s"><h3>Strengths</h3><ul>
+    <li>Category leadership on G2 for eight straight seasons; 2,100+ reviews<sup><a href="#s3">3</a></sup><sup><a href="#s13">13</a></sup>.</li>
+    <li>Profitable and self-funded, so no investor-driven pressure to raise prices or sell<sup><a href="#s1">1</a></sup>.</li>
+    <li>Blue-chip agency logos and a 15-year installed base<sup><a href="#s2">2</a></sup>.</li>
+    <li>Fast shipping cadence in 2026: dashboards, rate cards, AI profiles<sup><a href="#s3">3</a></sup>.</li>
+  </ul></div>
+  <div class="q w"><h3>Weaknesses</h3><ul>
+    <li>Not a full PM tool; reviewers note reliance on other software<sup><a href="#s17">17</a></sup>.</li>
+    <li>Small team limits enterprise sales, services and partner reach.</li>
+    <li>Low ACV (~$4.3K est.) and SMB-heavy mix<sup><a href="#s7">7</a></sup>.</li>
+    <li>Concentrated in agencies, a cyclical vertical.</li>
+  </ul></div>
+  <div class="q o"><h3>Opportunities</h3><ul>
+    <li>Move upmarket to finance buyers with margin and revenue reporting<sup><a href="#s3">3</a></sup>.</li>
+    <li>Talent intelligence (skills and experience graph) as a premium tier<sup><a href="#s2">2</a></sup>.</li>
+    <li>MCP and AI-agent access could make Float the system of record agents query<sup><a href="#s4">4</a></sup>.</li>
+    <li>Adjacent verticals: consultancies, engineering and architecture firms.</li>
+  </ul></div>
+  <div class="q t"><h3>Threats</h3><ul>
+    <li>PSA and PM suites (Kantata, Asana, Monday) bundling resource management.</li>
+    <li>AI reduces agency headcount, shrinking seat counts.</li>
+    <li>Cheaper rivals such as Resource Guru undercut on price<sup><a href="#s18">18</a></sup>.</li>
+    <li>Agency spend cycles and client budget cuts.</li>
+  </ul></div>
+</div>
+
+<h2>6. Competitive positioning</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Company</th><th>Positioning</th><th>Target segment</th><th class="num">Funding</th><th>Scale</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td><b>Float</b></td><td>Focused resource scheduling plus delivery finance</td><td>Agencies, consultancies, in-house studios</td><td class="num">$0</td><td>~$15M rev. <span class="est">(est.)</span>; 3.5K–4.5K customers</td></tr>
+    <tr><td>Kantata</td><td>Full PSA: projects, resources, financials, BI</td><td>Mid-market and enterprise services firms</td><td class="num">$51.6M</td><td>PE-backed (Accel-KKR)<sup><a href="#s19">19</a></sup></td></tr>
+    <tr><td>Runn</td><td>Resource forecasting and long-range capacity modeling</td><td>Consultancies, agencies</td><td class="num">$1.4M</td><td>Seed-stage, Wellington NZ<sup><a href="#s20">20</a></sup></td></tr>
+    <tr><td>Resource Guru</td><td>Lightweight scheduling for people and equipment</td><td>SMB teams, price-sensitive buyers</td><td class="num">$0.87M</td><td>Owler est. $0.1M–$5M revenue<sup><a href="#s18">18</a></sup></td></tr>
+    <tr><td>Mosaic</td><td>AI-driven staffing and capacity planning</td><td>AEC and professional services</td><td class="num">Not disclosed</td><td>Not disclosed<sup><a href="#s21">21</a></sup></td></tr>
+  </tbody>
+</table></div>
+<p><b>Where Float wins.</b> Teams that have outgrown spreadsheets but do not want a heavy PSA. Float's speed, low per-seat price and integrations let it sit beside existing PM and finance tools. Its review volume and G2 ranking give it an edge in self-serve evaluation.</p>
+<p><b>Where Float loses.</b> Larger firms that want one system for projects, billing and revenue recognition pick a PSA like Kantata. At the low end, Resource Guru competes on price, and Runn competes on forecasting depth. Float's 2026 finance dashboards and rate cards are an attempt to close the gap with PSAs without becoming one.</p>
+
+<h2>7. Recent developments</h2>
+<ul class="tl">
+  <li><span class="d">Oct 16, 2026</span><span class="tag">Product</span>Calendar event statuses, allocation and project update improvements<sup><a href="#s3">3</a></sup></li>
+  <li><span class="d">Oct 1, 2026</span><span class="tag">Product</span>Project and phase role display enhancements<sup><a href="#s3">3</a></sup></li>
+  <li><span class="d">Aug 27, 2026</span><span class="tag">Recognition</span>#1 in G2 resource management for an eighth season<sup><a href="#s3">3</a></sup></li>
+  <li><span class="d">Aug 21, 2026</span><span class="tag">AI</span>Smart insights: AI experience and industry-exposure profiles<sup><a href="#s3">3</a></sup></li>
+  <li><span class="d">Aug 7, 2026</span><span class="tag">Platform</span>API endpoints for project templates and rate cards; Zapier updates<sup><a href="#s3">3</a></sup></li>
+  <li><span class="d">Jul 15, 2026</span><span class="tag">Product</span>Rate cards and multi-currency billing; redesigned sidebar navigation<sup><a href="#s3">3</a></sup></li>
+  <li><span class="d">Apr 28, 2026</span><span class="tag">Product</span>Project finance and People operations dashboards<sup><a href="#s3">3</a></sup></li>
+  <li><span class="d">Feb 19, 2026</span><span class="tag">Strategy</span>CEO's 15-year letter outlines the Talent Graph and real-time financial insight strategy<sup><a href="#s2">2</a></sup></li>
+  <li><span class="d">Nov 18, 2025</span><span class="tag">AI</span>Float MCP beta for Claude, ChatGPT and other MCP clients<sup><a href="#s4">4</a></sup></li>
+  <li><span class="d">Last 12 mo.</span><span class="tag">Corporate</span>No funding, M&amp;A or leadership changes found in public sources</li>
+</ul>
+
+<h2>8. Key risks</h2>
+<div class="risk"><b>Business model</b><div>Pricing is per scheduled person. If AI lets agencies deliver the same work with fewer people, Float's seat base shrinks even when customers stay. Moving pricing toward value (projects, revenue managed) is not yet visible.</div></div>
+<div class="risk"><b>Competition</b><div>PSAs and work-management suites keep adding resource modules, so Float must prove a standalone tool is worth another contract. Low-cost rivals limit pricing power at the bottom of the market.</div></div>
+<div class="risk"><b>Execution</b><div>A team of roughly 50–60 is building finance dashboards, AI features and an enterprise motion at once. The finance-buyer push requires accurate, auditable data, a higher bar than scheduling.</div></div>
+<div class="risk"><b>Macro</b><div>Agency and marketing services budgets track ad spend and client confidence. A downturn hits seat counts and new-logo growth together.</div></div>
+<div class="risk"><b>Data quality</b><div>All financial figures are third-party estimates. Without audited numbers, growth, margins and retention cannot be verified, which limits any valuation view.</div></div>
+
+<h2>Notes</h2>
+<ol class="src" type="a">
+  <li id="n1">Revenue estimates come from aggregator profiles (GetLatka, Prospeo). GetLatka figures are typically based on founder interviews; Prospeo describes its figure as an estimate. Neither is audited.</li>
+  <li id="n2">Derived: $4,300 ÷ 12 months ≈ $358/month; ÷ $7 ≈ 51 seats; ÷ $12 ≈ 30 seats. Assumes list prices with no discounts.</li>
+  <li id="n3">Derived: $15M estimated FY2024 revenue ÷ 57 employees (GetLatka). Indicative only.</li>
+</ol>
+
+<h2>Sources</h2>
+<ol class="src">
+  <li id="s1">Float, "Our Story" (company Notion page). <a href="https://floatteam.notion.site/Our-Story-3690cd4782754a788efc58fae5bdcc97">floatteam.notion.site</a> <span class="dt">· n.d., accessed Oct 27, 2026</span></li>
+  <li id="s2">Glenn Rogers, "15 years of Float," Float blog. <a href="https://www.float.com/blog/celebrating-15-years">float.com</a> <span class="dt">· Feb 19, 2026</span></li>
+  <li id="s3">Float, "What's new" product changelog. <a href="https://www.float.com/whats-new">float.com/whats-new</a> <span class="dt">· entries Mar–Oct 2026, accessed Oct 27, 2026</span></li>
+  <li id="s4">Float, "(Beta) Float MCP: ask Float in ChatGPT or Claude." <a href="https://float.com/whats-new/float-mcp-ask-float-in-chatgpt-or-claude">float.com</a> <span class="dt">· Nov 18, 2025</span></li>
+  <li id="s5">Float, Pricing page. <a href="https://float.com/pricing">float.com/pricing</a> <span class="dt">· accessed Oct 2026 (search cache)</span></li>
+  <li id="s6">Float.com company page, LinkedIn. <a href="https://linkedin.com/company/float-schedule">linkedin.com</a> <span class="dt">· accessed Oct 27, 2026</span></li>
+  <li id="s7">GetLatka, Float company profile. <a href="https://getlatka.com/companies/float">getlatka.com</a> <span class="dt">· 2024 data, accessed Oct 27, 2026</span></li>
+  <li id="s8">Prospeo, "Float.com Revenue." <a href="https://prospeo.io/c/float-com-revenue">prospeo.io</a> <span class="dt">· 2026, accessed Oct 27, 2026</span></li>
+  <li id="s9">Tracxn, "Float – 2026 Company Profile." <a href="https://tracxn.com/d/companies/float/__RNGzs5kwBYZUDJBllucouf3-V1e__s8tWFrvSrunV7A">tracxn.com</a> <span class="dt">· ~May 2026</span></li>
+  <li id="s10">Remote Work Life Podcast, "Remote for 13 yrs and bootstrapped!" <a href="https://remoteworklife.buzzsprout.com/2210372/episodes/18669696-remote-for-13-yrs-and-bootstrapped">buzzsprout.com</a> <span class="dt">· 2025</span></li>
+  <li id="s11">Float, Glenn Rogers author page. <a href="https://www.float.com/author/glenn">float.com</a> <span class="dt">· accessed Oct 27, 2026</span></li>
+  <li id="s12">SelectHub, "Float.com Reviews &amp; Pricing." <a href="https://www.selecthub.com/p/resource-management-software/float-com/">selecthub.com</a> <span class="dt">· ~Mar 2026</span></li>
+  <li id="s13">G2, Float.com Reviews. <a href="https://www.g2.com/products/float-com/reviews">g2.com</a> <span class="dt">· ~Jul 2026</span></li>
+  <li id="s14">Craft.co, Float company profile. <a href="https://craft.co/float">craft.co</a> <span class="dt">· accessed Oct 27, 2026</span></li>
+  <li id="s15">Business Wire, "Float Launches Float Intelligence" (Float Financial, Canada; unrelated company). <a href="https://www.businesswire.com/news/home/20260421860681/en/Float-Launches-Float-Intelligence-Finance-AI-Purpose-Built-for-the-Canadian-Business-Efficiency-Squeeze">businesswire.com</a> <span class="dt">· Apr 21, 2026</span></li>
+  <li id="s16">Toolradar, "Float Pricing"; Costbench, "Float pricing 2026." <a href="https://toolradar.com/tools/float/pricing">toolradar.com</a>, <a href="https://costbench.com/software/time-tracking/float-scheduling/">costbench.com</a> <span class="dt">· Feb 4, 2026; Jun 2026</span></li>
+  <li id="s17">G2, Float.com review summary. <a href="https://www.g2.com/survey_responses/float-com-review-2897832">g2.com</a> <span class="dt">· accessed Oct 27, 2026</span></li>
+  <li id="s18">Owler, Resource Guru profile. <a href="https://www.owler.com/company/resourceguruapp">owler.com</a> <span class="dt">· Apr 2026</span></li>
+  <li id="s19">CB Insights, Kantata profile. <a href="https://www.cbinsights.com/company/kimble-applications">cbinsights.com</a> <span class="dt">· Feb 2026</span></li>
+  <li id="s20">CB Insights, Runn profile. <a href="https://www.cbinsights.com/company/runn-1">cbinsights.com</a> <span class="dt">· accessed Oct 27, 2026</span></li>
+  <li id="s21">ONES.com, "The 10 Best Resource Planning Tools for 2026." <a href="https://ones.com/blog/?p=1079406">ones.com</a> <span class="dt">· 2026</span></li>
+</ol>
+
+<p class="foot">Prepared with AI-assisted research for Productivity Advisors. For research purposes only; not investment advice. Figures marked (est.) are third-party estimates, not company-reported. Data as of October 27, 2026.</p>
+</main>
+
+</body></html>

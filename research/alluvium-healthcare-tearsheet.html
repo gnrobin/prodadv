@@ -1,0 +1,338 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Alluvium Healthcare Tearsheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&display=swap">
+<style>
+:root{
+  --navy:#1E2761;
+  --navy-deep:#141a45;
+  --ink:#141726;
+  --muted:#5C6480;
+  --paper:#ffffff;
+  --wash:#F5F6FA;
+  --wash-2:#EDEFF7;
+  --rule:#DCE0EE;
+  --teal:#0F6E7B;
+  --amber:#9A6712;
+  --crimson:#973041;
+  --sans:'Google Sans','Google Sans Text','Product Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Google Sans Code',ui-monospace,'SF Mono',Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --navy:#9FB0F0; --navy-deep:#C3CDF7; --ink:#E6E8F2; --muted:#9BA3BF;
+    --paper:#12141F; --wash:#191C2A; --wash-2:#1F2333; --rule:#2C3145;
+    --teal:#5FC7D2; --amber:#E0B152; --crimson:#E2899A;
+  }
+}
+:root[data-theme="dark"]{
+  --navy:#9FB0F0; --navy-deep:#C3CDF7; --ink:#E6E8F2; --muted:#9BA3BF;
+  --paper:#12141F; --wash:#191C2A; --wash-2:#1F2333; --rule:#2C3145;
+  --teal:#5FC7D2; --amber:#E0B152; --crimson:#E2899A;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.sheet{max-width:900px;margin:0 auto;padding:44px 28px 72px}
+
+/* ---------- masthead ---------- */
+.masthead{border-top:5px solid var(--navy);padding-top:20px}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px
+}
+h1{
+  font-size:40px;line-height:1.1;margin:0 0 6px;color:var(--navy);
+  font-weight:600;letter-spacing:-.02em;text-wrap:balance
+}
+.formerly{font-size:17px;color:var(--muted);margin:0 0 18px}
+.formerly strong{color:var(--ink);font-weight:500}
+.stamp{
+  display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:11px 0;margin-bottom:30px
+}
+.stamp b{color:var(--ink);font-weight:500}
+
+/* ---------- sections ---------- */
+section{margin:0 0 34px}
+h2{
+  font-size:13px;font-family:var(--mono);font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--navy);margin:0 0 14px;
+  padding-bottom:7px;border-bottom:2px solid var(--navy)
+}
+h3{font-size:16px;margin:0 0 6px;color:var(--ink);font-weight:600}
+p{margin:0 0 12px}
+.lede{font-size:18px;line-height:1.6}
+.lede strong{color:var(--navy);font-weight:600}
+
+/* ---------- facts grid ---------- */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.fact{background:var(--wash);padding:13px 14px}
+.fact dt{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 4px
+}
+.fact dd{margin:0;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.fact dd small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{
+  text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;
+  padding:8px 12px 8px 0;border-bottom:1.5px solid var(--rule);white-space:nowrap
+}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:500;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- product blocks ---------- */
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.mod{border-left:3px solid var(--navy);padding:2px 0 2px 13px}
+.mod p{font-size:14.5px;color:var(--muted);margin:0}
+.mod .tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--teal);display:block;margin-top:5px
+}
+
+/* ---------- swot ---------- */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.q{background:var(--paper);padding:15px 16px}
+.q:nth-child(2),.q:nth-child(3){background:var(--wash)}
+.q h4{
+  margin:0 0 9px;font-family:var(--mono);font-size:11px;letter-spacing:.11em;
+  text-transform:uppercase;font-weight:600
+}
+.q.s h4{color:var(--teal)} .q.w h4{color:var(--amber)}
+.q.o h4{color:var(--navy)} .q.t h4{color:var(--crimson)}
+.q ul{margin:0;padding-left:17px;font-size:14px;line-height:1.5}
+.q li{margin-bottom:7px}
+.q li:last-child{margin-bottom:0}
+
+/* ---------- risks ---------- */
+.risks{list-style:none;margin:0;padding:0}
+.risks li{padding:0 0 13px 0;margin-bottom:13px;border-bottom:1px solid var(--rule)}
+.risks li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.risks b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.risks span{color:var(--muted);font-size:14.5px}
+
+.note{
+  background:var(--wash-2);border-left:3px solid var(--amber);
+  padding:12px 15px;font-size:14px;color:var(--muted);margin:0 0 20px
+}
+.note b{color:var(--ink)}
+
+/* ---------- sources ---------- */
+.src{font-size:13px;color:var(--muted);line-height:1.75}
+.src a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--rule)}
+.src a:hover{border-bottom-color:var(--navy)}
+.src a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.foot{
+  margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px
+}
+
+@media (max-width:720px){
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .mods,.swot{grid-template-columns:1fr}
+  h1{font-size:31px}
+  .sheet{padding:30px 18px 50px}
+}
+@media print{
+  body{font-size:11pt}
+  .sheet{max-width:none;padding:0}
+  section{break-inside:avoid}
+  .swot,.facts{break-inside:avoid}
+  a{color:#1E2761}
+}
+</style>
+
+<div class="sheet">
+
+<header class="masthead">
+  <p class="eyebrow">Company Tearsheet &nbsp;·&nbsp; Private &nbsp;·&nbsp; Health IT</p>
+  <h1>Alluvium Healthcare</h1>
+  <p class="formerly">Formerly <strong>BlockIt</strong> — rebranded February 2026. Legal entity: Blockit Now, Inc.</p>
+  <div class="stamp">
+    <span>Prepared <b>Sep 9, 2026</b></span>
+    <span>Sector <b>Patient access &amp; capacity</b></span>
+    <span>Stage <b>Series A</b></span>
+    <span>HQ <b>McKinney, TX</b></span>
+  </div>
+</header>
+
+<section>
+  <h2>Executive Summary</h2>
+  <p class="lede">Alluvium Healthcare is a <strong>10-year-old, venture-backed health IT company</strong> that sells enterprise access and capacity software to large hospital systems. It began in 2016 as BlockIt, an EMR-integrated scheduling and referral point solution, and in February 2026 rebranded and repositioned around <strong>Orchestrate</strong> — an AI-powered operational data layer that unifies provider supply and patient demand across a network.</p>
+  <p>Its customer list punches well above its size: HCA Healthcare, CommonSpirit Health, Memorial Hermann and Community Health Systems are all named publicly. The trade-off is a small company (~50–100 people, ~$11M raised) carrying enterprise-scale delivery obligations, in a category where Epic and Oracle Health ship native functionality and better-capitalized specialists (Kyruus Health, Phreesia, Notable) are competing for the same buyer.</p>
+</section>
+
+<section>
+  <h2>Company Overview</h2>
+  <dl class="facts">
+    <div class="fact"><dt>Founded</dt><dd>2016<small>as BlockIt, Dallas</small></dd></div>
+    <div class="fact"><dt>Headquarters</dt><dd>McKinney, TX<small>550 N. Central Expy</small></dd></div>
+    <div class="fact"><dt>Headcount</dt><dd>51–100<small>Crunchbase estimate</small></dd></div>
+    <div class="fact"><dt>Total raised</dt><dd class="num">~$10.9M<small>across 5 rounds</small></dd></div>
+  </dl>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><td>CEO &amp; co-founder</td><td>Jake McCarley — previously a consultant at Dell; also listed as an investor in the company.</td></tr>
+        <tr><td>CTO</td><td>Steve Corona — previously an architect at BigCommerce.</td></tr>
+        <tr><td>Named customers</td><td>HCA Healthcare, CommonSpirit Health, Memorial Hermann, Community Health Systems (CHS).</td></tr>
+        <tr><td>Buyer profile</td><td>Health system access, network integrity, and ambulatory operations leaders — not the clinical IT buyer that owns the EMR.</td></tr>
+        <tr><td>Notable history</td><td>Made its scheduling software free to providers during the COVID-19 response in April 2020.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Products &amp; Platform</h2>
+  <p>The company frames its wedge as a gap between two incumbents: <em>“EMRs were built for clinical workflows, BI tools were built for data teams”</em> — and neither gives operators enterprise-wide visibility into access performance. Four modules, with Orchestrate as the new center of gravity:</p>
+  <div class="mods">
+    <div class="mod">
+      <h3>Orchestrate</h3>
+      <p>Unifies access and capacity data across the network; forecasts bottlenecks and demand gaps and issues recommendations. Includes an LLM assistant for plain-language queries — pitched explicitly as a private environment where data is never exposed to public models.</p>
+      <span class="tag">Launched Feb 2026 · flagship</span>
+    </div>
+    <div class="mod">
+      <h3>Directory</h3>
+      <p>Provider data management — profiles, locations, schedules and access rules consolidated into a single source of truth across channels.</p>
+      <span class="tag">Provider data foundation</span>
+    </div>
+    <div class="mod">
+      <h3>Search &amp; Schedule</h3>
+      <p>Patient-facing search and self-scheduling across the network, with automated backfill of slots when appointments cancel.</p>
+      <span class="tag">Original product line</span>
+    </div>
+    <div class="mod">
+      <h3>Referral</h3>
+      <p>Referral orchestration — point-of-care booking, navigator workflows and patient self-scheduling to move referrals from creation to completion.</p>
+      <span class="tag">Network leakage</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Financial Snapshot</h2>
+  <div class="note"><b>Data quality caveat:</b> Alluvium is private and discloses no revenue, ARR or valuation. Everything below is from third-party aggregators (CB Insights, Crunchbase) and may lag reality — treat funding figures as directional, and confirm the current round, runway and headcount directly.</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Metric</th><th>Figure</th><th>Source / note</th></tr></thead>
+      <tbody>
+        <tr><td>Total funding</td><td class="num">~$10.89M</td><td>CB Insights; Crunchbase shows 5 rounds</td></tr>
+        <tr><td>Latest round</td><td class="num">Series A, ~$10.65M</td><td>CB Insights dates it roughly 2024</td></tr>
+        <tr><td>First seed</td><td class="num">$152K (Mar 2017)</td><td>Pre-launch seed, Dallas</td></tr>
+        <tr><td>Named investors</td><td>Praxis Business Accelerator</td><td>Plus McKinney Economic Development, angels incl. Jake McCarley and Mark Carver</td></tr>
+        <tr><td>Revenue / ARR</td><td>Not disclosed</td><td>No public estimate found</td></tr>
+        <tr><td>Valuation</td><td>Not disclosed</td><td>—</td></tr>
+        <tr><td>Profitability</td><td>Not disclosed</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:14px;color:var(--muted)">Read-through: ~$11M raised over ten years is unusually capital-light for a company selling to HCA-scale systems. That implies either strong revenue efficiency and low burn, or a long, slow enterprise grind — worth separating.</p>
+</section>
+
+<section>
+  <h2>SWOT</h2>
+  <div class="swot">
+    <div class="q s">
+      <h4>Strengths</h4>
+      <ul>
+        <li>Marquee logos — HCA, CommonSpirit, Memorial Hermann, CHS — that most companies this size cannot win.</li>
+        <li>Ten years of provider-directory and scheduling integration work; that data plumbing is genuinely hard to replicate.</li>
+        <li>Sells to the operations buyer, sidestepping a head-on fight with the EMR vendor.</li>
+        <li>Private-LLM stance answers the first objection health system compliance teams raise about AI.</li>
+      </ul>
+    </div>
+    <div class="q w">
+      <h4>Weaknesses</h4>
+      <ul>
+        <li>Thin capitalization relative to enterprise obligations; limited cushion for a long sales cycle.</li>
+        <li>Low brand equity — and the rebrand resets whatever BlockIt recognition existed.</li>
+        <li>Small team supporting very large, highly customized deployments.</li>
+        <li>No public proof points: no disclosed ROI metrics, KLAS ranking or customer outcome data found.</li>
+      </ul>
+    </div>
+    <div class="q o">
+      <h4>Opportunities</h4>
+      <ul>
+        <li>Health system M&amp;A keeps producing fragmented networks with incompatible scheduling data — the exact problem it sells into.</li>
+        <li>Capacity and access performance is a board-level topic as systems chase margin without adding beds.</li>
+        <li>Moving from a point tool to a data platform raises ACV and stickiness within existing accounts.</li>
+        <li>Adjacent expansion into payer network and provider-directory accuracy.</li>
+      </ul>
+    </div>
+    <div class="q t">
+      <h4>Threats</h4>
+      <ul>
+        <li>Epic and Oracle Health shipping native scheduling, referral and analytics functionality that is “good enough” and already paid for.</li>
+        <li>Better-funded specialists — Kyruus Health, Phreesia, Notable, Luma Health — competing for the same budget.</li>
+        <li>AI-native entrants attacking access workflows from the automation side.</li>
+        <li>Customer concentration: losing one system of HCA's size would be material.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Competitive Positioning</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Competitor</th><th>Overlap</th><th>Relative position</th></tr></thead>
+      <tbody>
+        <tr><td>Kyruus Health</td><td>Provider directory, search, scheduling</td><td>Closest direct analog; far better capitalized and better known in the category.</td></tr>
+        <tr><td>Epic / Oracle Health</td><td>Native scheduling, referrals, reporting</td><td>The real competitor in most deals — incumbent, bundled, and the default answer to “can't we already do this?”</td></tr>
+        <tr><td>Phreesia</td><td>Patient access and intake</td><td>Public company, adjacent rather than identical; strong access-side presence.</td></tr>
+        <tr><td>Notable / Luma Health</td><td>Access automation, self-scheduling</td><td>AI-forward workflow automation; overlapping buyer, different entry point.</td></tr>
+        <tr><td>ReferralMD / CarePort</td><td>Referral management, care coordination</td><td>Referral-specific; narrower than the platform Alluvium now pitches.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Positioning is deliberately enterprise and horizontal-within-vertical: one operational data layer across access, capacity, directory and referral, sold to the operator rather than to IT. That is a differentiated story — the risk is that it is also a harder one to tell, because it requires the buyer to accept that no existing system already owns the problem.</p>
+</section>
+
+<section>
+  <h2>Key Risks &amp; Watch Items</h2>
+  <ul class="risks">
+    <li><b>Funding runway</b><span>~$10.9M raised total and a Series A that looks roughly two years old. Whether there is a raise in progress, or the company is running near break-even, changes the risk profile substantially.</span></li>
+    <li><b>Customer concentration</b><span>Four named systems carry the reference story. Actual revenue mix is unknown; a single non-renewal at HCA or CommonSpirit scale would be felt across the business.</span></li>
+    <li><b>Platform repositioning execution</b><span>Moving from point solutions to a unified data platform is a real re-architecture and a re-sell into the installed base — the most common place mid-stage health IT companies stall.</span></li>
+    <li><b>EMR encroachment</b><span>The durable question in this category. Every capability Epic ships natively compresses the standalone budget.</span></li>
+    <li><b>AI claims vs. proof</b><span>Orchestrate's differentiation rests on an LLM assistant and predictive recommendations. No published accuracy, adoption or outcome data was found.</span></li>
+    <li><b>Public information is thin</b><span>Little independent coverage beyond the rebrand announcement cycle; no KLAS ranking, analyst coverage or verified customer outcomes surfaced.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <p class="src">
+    <a href="https://www.alluviumhealth.com/">Alluvium Healthcare — company website &amp; product pages</a><br>
+    <a href="https://www.businesswire.com/news/home/20260224340607/en/Healthcare-Access-Performance-Leader-BlockIt-Rebrands-as-Alluvium-Healthcare">Business Wire — “Healthcare Access Performance Leader BlockIt Rebrands as Alluvium Healthcare” (Feb 24, 2026)</a><br>
+    <a href="https://hitconsultant.net/2026/02/25/blockit-rebrands-alluvium-launches-orchestrate-ai-hospital-capacity/">HIT Consultant — “BlockIt Rebrands to Alluvium, Launches Orchestrate AI Platform” (Feb 25, 2026)</a><br>
+    <a href="https://www.alluviumhealth.com/press-news/blockit-rebrands-as-alluvium-healthcare">Alluvium Healthcare — rebrand press release</a><br>
+    <a href="https://www.cbinsights.com/company/blockit">CB Insights — Blockit company profile (funding, founding, HQ)</a><br>
+    <a href="https://www.crunchbase.com/organization/blockit">Crunchbase — Alluvium Healthcare / blockit profile (headcount, rounds, leadership)</a><br>
+    <a href="https://www.finsmes.com/2017/03/blockit-raises-152k-in-seed-funding.html">FinSMEs — “Blockit Raises $152k in Seed Funding” (Mar 2017)</a><br>
+    <a href="https://www.dmagazine.com/healthcare-business/2020/04/blockit-makes-scheduling-software-free-for-covid-19/">D Magazine — “Blockit Makes Scheduling Software Free for COVID-19” (Apr 2020)</a>
+  </p>
+</section>
+
+<div class="foot">
+  <span>Productivity Advisors</span>
+  <span>Compiled from public sources · September 9, 2026</span>
+</div>
+
+</div>
+
+</body></html>

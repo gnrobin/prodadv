@@ -1,0 +1,569 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Galactic Trader</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: full-bleed 3D star map with a docked console (right on desktop, bottom sheet on phones) and a status strip on top */
+:root{
+  --void:#070B18; --hull:#0F1630; --panel:#141D3D; --line:#26325E; --raise:#1B2650;
+  --ink:#E7EBF7; --dim:#8F9BC4; --amber:#FFB547; --amber-ink:#1A1206;
+  --warn:#FF6B5E; --ok:#5EE3A1;
+  --t-agr:#7CD67A; --t-ind:#F08A4B; --t-min:#C9A27A; --t-hit:#6FB7FF; --t-fro:#C58CFF; --t-cap:#FFB547;
+  --display:"Oxanium","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--void);color:var(--ink);font-family:var(--body);overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hull)}
+.app{height:100%;display:grid;grid-template-rows:auto 1fr;}
+.top{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;background:var(--hull);border-bottom:1px solid var(--line);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;margin-right:auto}
+.brand span{color:var(--amber)}
+.stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.stat b{font-family:var(--mono);font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}
+.gauge{width:110px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:3px}
+.gauge i{display:block;height:100%;background:var(--amber);transition:width .4s}
+.gauge.low i{background:var(--warn)}
+.top{gap:10px 0}
+.grp{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-start;padding:0 20px;border-left:1px solid var(--line)}
+.grp:last-child{padding-right:0}
+.stat .sub{font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:3px}
+.stat.worth b{color:var(--amber)}
+.gauge.wide{width:150px}
+.gauge.cap i{background:var(--ok)}
+#tcstat.dead{opacity:.4}
+#tcstat.live b{color:var(--ok)}
+.guide h3{font-family:var(--display);font-size:16px;letter-spacing:.04em;margin:6px 0 0}
+.guide p,.guide li{font-size:13.5px;line-height:1.55;color:var(--ink);margin:0}
+.guide ol,.guide ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+.guide .dim{color:var(--dim)}
+.guide b{color:var(--amber);font-weight:600}
+@media (max-width:1100px){.brand{flex-basis:100%}.grp-money{flex-basis:100%;padding-left:0;border-left:0}.grp-money+.grp{padding-left:0;border-left:0}}
+@media (max-width:820px){.grp{padding:0 12px}.grp-money{flex-basis:100%;padding-left:0;border-left:0}.grp-money+.grp{padding-left:0;border-left:0}.gauge.wide{width:110px}}
+.main{position:relative;display:grid;grid-template-columns:1fr 380px;min-height:0}
+.mapwrap{position:relative;min-width:0;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+canvas:active{cursor:grabbing}
+.hint{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:14px;font-size:12px;color:var(--dim);pointer-events:none}
+.legend{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;max-width:calc(100% - 32px)}
+.lg{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--body);color:var(--dim);background:rgba(15,22,48,.78);border:1px solid var(--line);border-radius:99px;padding:5px 11px;cursor:pointer;min-height:30px}
+.lg i{width:8px;height:8px;border-radius:50%}
+.lg:hover{color:var(--ink)}
+.lg[aria-pressed="true"]{color:var(--ink);border-color:var(--ink);background:var(--raise)}
+.lgcap{flex-basis:100%;font-size:12px;color:var(--ink);background:rgba(15,22,48,.85);border:1px solid var(--line);border-radius:10px;padding:7px 11px;width:max-content;max-width:100%}
+.lgcap span{color:var(--dim)}
+.console{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:auto;
+  padding-right:env(safe-area-inset-right,0px)}
+.sec{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+h2{font-family:var(--display);font-weight:700;font-size:24px;margin:0;letter-spacing:.03em;text-wrap:balance}
+.coords{font-family:var(--mono);font-size:13px;color:var(--dim)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--line);width:max-content}
+.chip i{width:7px;height:7px;border-radius:50%}
+.rows{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px;margin:0}
+.rows dt{color:var(--dim)} .rows dd{margin:0;font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.bad{color:var(--warn)} .good{color:var(--ok)}
+.btn{font:600 15px var(--body);border:0;border-radius:10px;min-height:46px;padding:0 16px;cursor:pointer;background:var(--amber);color:var(--amber-ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:36px;font-size:13px;padding:0 10px;border-radius:8px}
+.btn:focus-visible,.tab:focus-visible,.lg:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap} .btnrow .btn{flex:1 1 auto}
+.tabs{display:flex;gap:2px;padding:10px 14px 0}
+.tab{flex:1;font:500 13px var(--body);color:var(--dim);background:transparent;border:0;border-bottom:2px solid transparent;padding:10px 2px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--amber)}
+.note{font-size:13px;color:var(--dim);line-height:1.5;margin:0}
+.log{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--dim);display:flex;flex-direction:column;gap:2px;max-height:180px;overflow:auto}
+.log b{color:var(--ink);font-weight:500}
+.scroll{overflow-x:auto;margin:0 -4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:500;color:var(--dim);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+th.n{text-align:right}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--dim);font-size:11px}
+tr.held td:first-child{color:var(--amber)}
+.mkt td.act{white-space:nowrap;text-align:right}
+.mkt .btn.sm{min-height:34px;min-width:44px;padding:0 8px}
+.age1{opacity:.7} .age2{opacity:.45;font-style:italic}
+.qty{display:flex;gap:6px;align-items:center}
+.qty span{font-size:12px;color:var(--dim);margin-right:4px}
+.qty .btn{flex:1}
+.qty .btn[aria-pressed="false"]{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.purse{display:flex;justify-content:space-between;align-items:baseline;background:var(--raise);border-radius:10px;padding:10px 12px}
+.purse b{font-family:var(--mono);font-size:18px;font-weight:500}
+.prompt{background:var(--raise);border:1px solid var(--amber);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.prompt p{margin:0;font-family:var(--display);font-size:17px;letter-spacing:.03em}
+.holdlist{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.holdlist div{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.holdlist .n{font-family:var(--mono);color:var(--dim)}
+.linkbtn{font:500 12px var(--body);background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;padding:4px}
+.overlay{position:fixed;inset:0;background:rgba(5,8,18,.82);display:grid;place-items:center;z-index:20;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;max-width:460px;width:100%;display:flex;flex-direction:column;gap:14px}
+.card h1{font-family:var(--display);font-size:34px;margin:0;letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
+.card h1 span{color:var(--amber)}
+.card p{margin:0;line-height:1.55;color:var(--dim);font-size:14.5px}
+label{font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:6px}
+input[type=text]{font:500 15px var(--mono);background:var(--void);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.seg{display:flex;gap:6px} .seg .btn{flex:1}
+.seg .btn[aria-pressed="false"]{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.transit{position:absolute;left:50%;top:56px;transform:translateX(-50%);background:var(--hull);border:1px solid var(--amber);border-radius:99px;padding:8px 16px;font-family:var(--mono);font-size:13px;white-space:nowrap}
+.sheetgrip{display:none}
+@media (max-width:820px){
+  .main{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .console{border-left:0;border-top:1px solid var(--line);max-height:52vh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px)}
+  .sheetgrip{display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0}
+  .stat b{font-size:13px} .gauge{width:80px}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">Galactic <span>Trader</span></div>
+    <div class="grp grp-money" role="group" aria-label="Money">
+      <div class="stat"><small>Cash</small><b id="cash">1,000 CR</b></div>
+      <div class="stat" id="tcstat"><small>Trade credit</small><b id="tc">0 TC</b><small class="sub" id="tclabel">Galactica uses cash</small></div>
+      <div class="stat"><small>Cargo value</small><b id="cval">0 CR</b></div>
+      <div class="stat worth"><small>Net worth</small><b id="worth">1,000 CR</b>
+        <div class="gauge wide" id="wg"><i style="width:0%"></i></div><small class="sub" id="wsub">0.1% of 1,000,000 goal</small></div>
+    </div>
+    <div class="grp" role="group" aria-label="Ship">
+      <div class="stat"><small>Fuel</small><b id="fuel">1,000 ML</b><div class="gauge" id="fg"><i style="width:100%"></i></div></div>
+      <div class="stat"><small>Hold</small><b id="hold">0 / 150</b><div class="gauge" id="hg"><i style="width:0%"></i></div></div>
+    </div>
+    <div class="grp" role="group" aria-label="Time">
+      <div class="stat"><small>Stardate</small><b id="sd">1 / 250</b><div class="gauge" id="tg"><i style="width:0%"></i></div><small class="sub" id="left">249 SD left</small></div>
+    </div>
+  </header>
+  <div class="main">
+    <div class="mapwrap">
+      <canvas id="map" aria-label="3D star map of the Central Galactic System"></canvas>
+      <div class="legend" id="legend"></div>
+      <div class="hint">Drag to rotate · scroll or pinch to zoom · tap a planet to plot a course</div>
+      <div class="transit" id="transit" hidden></div>
+    </div>
+    <aside class="console" id="console">
+      <div class="sheetgrip"></div>
+      <div class="sec" id="here"></div>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="t-market" aria-selected="true">Trade</button>
+        <button class="tab" role="tab" id="t-course" aria-selected="false">Course</button>
+        <button class="tab" role="tab" id="t-fuel" aria-selected="false">Fuel</button>
+        <button class="tab" role="tab" id="t-comp" aria-selected="false">Computer</button>
+        <button class="tab" role="tab" id="t-guide" aria-selected="false">Guide</button>
+      </div>
+      <div class="sec" id="pane"></div>
+    </aside>
+  </div>
+</div>
+
+<div class="overlay" id="intro">
+  <div class="card">
+    <div class="eyebrow">Galactic Saga II · Milestone 2</div>
+    <h1>Galactic <span>Trader</span></h1>
+    <p>The Central Galactic System is conquered, and Emperor Tawala no longer needs his fleet commander. You, Julian du Buque, keep one small ship, 1,000 ML of fuel and 1,000 credits.</p>
+    <p>Buy on Galactica, barter your way across the 20 worlds, and come home to sell. Reach 1,000,000 CR in cash by stardate 250.</p>
+    <label for="seed">Galaxy seed<input type="text" id="seed" maxlength="12" autocomplete="off"></label>
+    <div><div class="eyebrow" style="margin-bottom:6px">Difficulty</div>
+      <div class="seg"><button class="btn" id="d-normal" aria-pressed="true">Normal</button><button class="btn" id="d-easy" aria-pressed="false">Easy</button></div></div>
+    <div class="btnrow"><button class="btn" id="start">Launch new run</button><button class="btn ghost" id="resume" hidden>Resume run</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="endcard" hidden><div class="card" id="endbody"></div></div>
+
+<script>
+(()=>{
+const NAMES=["Galactica","Novena","Ootsie","Moonsweep","Twyrx","Yang-Tzu","Proyc","Bok","Sparta","Viejo","Eventide","Utopia","Zoe","Alhambra","Llythill","Kgotla","Harkon","Javiny","Drassa 2","Farside"];
+const TYPES={cap:{n:"Imperial capital",c:"--t-cap"},agr:{n:"Agrarian",c:"--t-agr"},ind:{n:"Industrial",c:"--t-ind"},min:{n:"Mining",c:"--t-min"},hit:{n:"Hi-Tech",c:"--t-hit"},fro:{n:"Frontier",c:"--t-fro"}};
+const TKEYS=["agr","ind","min","hit","fro"];
+// Base prices are the Galactica prices from the original's opening screen
+const GOODS=[{k:"ten",n:"Tenibles",b:13,m:5},{k:"sil",n:"Silicates",b:80,m:4},{k:"hem",n:"Hempites",b:30,m:3},{k:"fee",n:"Feelies",b:54,m:2},
+             {k:"mic",n:"Microbes",b:275,m:1},{k:"dop",n:"Dopae",b:82,m:2},{k:"pyl",n:"Pylates",b:70,m:3},{k:"vhi",n:"Vhiolans",b:377,m:1}];
+const PROD={agr:{p:["dop","hem"],c:["pyl","vhi"]},min:{p:["sil","ten"],c:["dop","mic"]},ind:{p:["pyl","ten"],c:["sil","hem"]},
+            hit:{p:["vhi","mic"],c:["sil","fee"]},fro:{p:["fee","hem"],c:["vhi","pyl"]}};
+const gname=k=>GOODS.find(g=>g.k===k).n;
+const RUN_SD=250, TANK=1000, HOLD=150, SPEED=6, EFF=1, GOAL=1e6, SPREAD=.92, FUEL_CARGO=.7, KEY="gt-run-m2b";
+// Balance v2: distance premium 0.10 per unit from the nearest producer (was 0.012), markets 4x deeper, fuel ~60% cheaper per unit of distance
+const DPREM=.10, DEPTH=4;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const $=id=>document.getElementById(id);
+
+function rng(seedStr){let h=1779033703^seedStr.length;for(let i=0;i<seedStr.length;i++){h=Math.imul(h^seedStr.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=h>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+
+function genGalaxy(seed){
+  const r=rng(seed), P=[];
+  const pool=Array.from({length:19},(_,i)=>TKEYS[i%5]);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  P.push({name:"Galactica",x:36,y:27,z:6,type:"cap"});
+  const th=r()*Math.PI*2; // Novena sits about 5 units from Galactica, as in the original
+  P.push({name:"Novena",x:Math.round(36+5*Math.cos(th)),y:Math.round(27+5*Math.sin(th)),z:8,type:pool[0]});
+  for(let i=2;i<NAMES.length;i++){
+    let p,tries=0;
+    do{p={name:NAMES[i],x:Math.round(r()*100),y:Math.round(r()*100),z:Math.round(r()*100)};tries++}
+    while(tries<400&&P.some(q=>dist(p,q)<13));
+    p.type=pool[i-1]; P.push(p);
+  }
+  P.forEach(p=>{
+    p.fuelPrice=p.type==="cap"?0.6:+(0.4+r()*1.1).toFixed(2);
+    p.mk=GOODS.map(g=>{
+      const role=p.type==="cap"?"n":PROD[p.type].p.includes(g.k)?"p":PROD[p.type].c.includes(g.k)?"c":"n";
+      const eq=(role==="p"?400:role==="c"?50:150)*DEPTH;
+      return {role,eq,S:p.type==="cap"?eq:eq*(.85+r()*.3),t:1,ph:p.type==="cap"?-0.37:r()*6.283,ds:0,prem:1};
+    });
+  });
+  P.forEach(p=>p.mk.forEach((m,gi)=>{
+    if(m.role==="p")return;
+    m.ds=Math.min(...P.filter(q=>q.mk[gi].role==="p").map(q=>dist(p,q)));
+  }));
+  // Value grows with distance from the nearest producer. Normalized so Galactica keeps the original opening prices.
+  P.forEach(p=>p.mk.forEach((m,gi)=>{m.prem=(1+DPREM*m.ds)/(1+DPREM*P[0].mk[gi].ds)}));
+  return P;
+}
+
+/* ---------- economy ---------- */
+function settle(p){p.mk.forEach(m=>{const dt=S.sd-m.t;if(dt>0){m.S=m.eq+(m.S-m.eq)*Math.pow(.92,dt);m.t=S.sd}})}
+function unitBuy(p,gi,stock){const g=GOODS[gi],m=p.mk[gi];
+  return Math.max(1,Math.round(g.b*Math.pow(150*DEPTH/Math.max(5,stock),.6)*m.prem*(1+.05*Math.sin(S.sd*.37+m.ph))))}
+const unitSell=(p,gi,stock)=>Math.max(1,Math.round(unitBuy(p,gi,stock)*SPREAD));
+const buyPrice=(p,gi)=>unitBuy(p,gi,p.mk[gi].S), sellPrice=(p,gi)=>unitSell(p,gi,p.mk[gi].S);
+function quote(p,gi,q,side){let s=p.mk[gi].S,t=0;for(let i=0;i<q;i++){if(side==="buy"){t+=unitBuy(p,gi,s);s-=1}else{t+=unitSell(p,gi,s);s+=1}}return t}
+function maxBuy(p,gi,funds,space){let s=p.mk[gi].S,t=0,n=0;while(n<space){const u=unitBuy(p,gi,s);if(t+u>funds)break;t+=u;s-=1;n++}return n}
+const units=()=>Object.values(S.cargo).reduce((a,b)=>a+b,0);
+const cargoMass=()=>GOODS.reduce((a,g,gi)=>a+(S.cargo[gi]||0)*g.m,0);
+function memo(pi){const p=S.planets[pi];S.memo[pi]={sd:S.sd,buy:GOODS.map((_,gi)=>buyPrice(p,gi)),sell:GOODS.map((_,gi)=>sellPrice(p,gi))}}
+// Cargo is valued at the last-known Galactica sell price, since only Galactica turns cargo into credits
+function cargoValue(){const m=S.memo[0];return GOODS.reduce((a,g,gi)=>a+(S.cargo[gi]||0)*(m?m.sell[gi]:Math.round(g.b*SPREAD)),0)}
+// Net worth = cash + trade credit held right now + cargo at Galactica prices
+const netWorth=()=>S.cash+S.tc+cargoValue();
+const ageClass=sd=>{const a=S.sd-sd;return a<10?"":a<30?"age1":"age2"};
+
+/* ---------- state ---------- */
+let S=null, sel=null, tab="market", easy=false, anim=null, qsel=1, filt=null;
+const fuelFor=(d,mass)=>Math.ceil(d*(1.5+.015*mass)/EFF);
+const travelFor=d=>Math.max(1,Math.ceil(d/SPEED));
+const here=()=>S.planets[S.at];
+const isCap=()=>here().type==="cap";
+
+function newRun(seed,isEasy){
+  S={seed,easy:isEasy,planets:genGalaxy(seed),at:0,sd:1,cash:1000,fuel:TANK,cargo:{},memo:{},tc:0,trader:"approach",
+     visits:{0:1},log:[{sd:1,t:"Discharged at Galactica. Ship, fuel and 1,000 CR issued."}],over:null};
+  sel=null;tab="market";save();render();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&!s.over?s:null}catch(e){return null}}
+function log(t){S.log.unshift({sd:S.sd,t});if(S.log.length>80)S.log.pop()}
+
+/* ---------- 3D map ---------- */
+const cv=$("map"), ctx=cv.getContext("2d");
+let W=0,H=0,DPR=1,yaw=-0.7,pitch=0.45,zoom=1,stars=[];
+function resize(){const b=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+  const r=rng("bg");stars=Array.from({length:180},()=>({x:r()*W,y:r()*H,a:r()*.6+.15,s:r()<.1?1.6:.9}));draw()}
+function proj(p){
+  let x=p.x-50,y=p.z-50,z=p.y-50;
+  const cy=Math.cos(yaw),sy=Math.sin(yaw);[x,z]=[x*cy-z*sy,x*sy+z*cy];
+  const cp=Math.cos(pitch),sp=Math.sin(pitch);[y,z]=[y*cp-z*sp,y*sp+z*cp];
+  const f=Math.min(W,H)*1.05*zoom,persp=260/(260+z);
+  return {sx:W/2+x*f/120*persp,sy:H/2-y*f/120*persp,depth:z,k:persp};
+}
+function line(a,b,col,w=1,dash){const p=proj(a),q=proj(b);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(p.sx,p.sy);ctx.lineTo(q.sx,q.sy);ctx.stroke();ctx.setLineDash([])}
+function draw(){
+  if(!S||!W)return;
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s=>{ctx.fillStyle=`rgba(200,210,255,${s.a})`;ctx.fillRect(s.x,s.y,s.s,s.s)});
+  const grid=css("--line");
+  for(let i=0;i<=100;i+=20){line({x:i,y:0,z:0},{x:i,y:100,z:0},grid,.6);line({x:0,y:i,z:0},{x:100,y:i,z:0},grid,.6)}
+  [[0,0],[100,0],[0,100],[100,100]].forEach(([x,y])=>line({x,y,z:0},{x,y,z:100},grid,.4,[2,5]));
+  const cur=here();
+  if(sel!==null&&sel!==S.at)line(cur,S.planets[sel],css("--amber"),1.6,[6,6]);
+  const order=S.planets.map((p,i)=>({p,i,pr:proj(p)})).sort((a,b)=>b.pr.depth-a.pr.depth);
+  order.forEach(({p,i,pr})=>{
+    const focus=i===S.at||i===sel, faded=filt&&p.type!==filt&&!focus, lit=filt&&p.type===filt;
+    ctx.globalAlpha=faded?.16:1;
+    const floor=proj({x:p.x,y:p.y,z:0}),col=css(TYPES[p.type].c);
+    ctx.strokeStyle="rgba(143,155,196,.25)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pr.sx,pr.sy);ctx.lineTo(floor.sx,floor.sy);ctx.stroke();
+    ctx.fillStyle="rgba(143,155,196,.35)";ctx.beginPath();ctx.ellipse(floor.sx,floor.sy,2.5,1.2,0,0,7);ctx.fill();
+    const r=(p.type==="cap"?7:5)*pr.k*Math.sqrt(zoom)*(lit?1.35:1);
+    if(lit){ctx.fillStyle=col;ctx.globalAlpha=.18;ctx.beginPath();ctx.arc(pr.sx,pr.sy,r*2.6,0,7);ctx.fill();ctx.globalAlpha=1}
+    if(i===S.at){ctx.strokeStyle=css("--amber");ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(pr.sx,pr.sy,r+7,0,7);ctx.stroke()}
+    if(i===sel&&i!==S.at){ctx.strokeStyle=css("--ink");ctx.lineWidth=1.2;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(pr.sx,pr.sy,r+6,0,7);ctx.stroke();ctx.setLineDash([])}
+    const g=ctx.createRadialGradient(pr.sx-r*.3,pr.sy-r*.3,r*.2,pr.sx,pr.sy,r);g.addColorStop(0,"#fff");g.addColorStop(.35,col);g.addColorStop(1,col);
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(pr.sx,pr.sy,r,0,7);ctx.fill();
+    ctx.font=`500 ${focus||lit?13:11.5}px IBM Plex Sans, sans-serif`;
+    ctx.fillStyle=focus||lit?css("--ink"):"rgba(231,235,247,.62)";
+    ctx.fillText(p.name,pr.sx+r+5,pr.sy+4);
+    ctx.globalAlpha=1;
+    p._s=pr;
+  });
+  if(anim){
+    const a=S.planets[anim.from],b=S.planets[anim.to],t=anim.t;
+    const pr=proj({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t});
+    ctx.fillStyle=css("--amber");ctx.beginPath();ctx.moveTo(pr.sx,pr.sy-7);ctx.lineTo(pr.sx+5,pr.sy+5);ctx.lineTo(pr.sx-5,pr.sy+5);ctx.closePath();ctx.fill();
+  }
+}
+let drag=null,pinch=null,pointers=new Map();
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);drag={x:e.clientX,y:e.clientY,moved:0};
+  if(pointers.size===2){const [a,b]=[...pointers.values()];pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:zoom}}});
+cv.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,e);
+  if(pinch&&pointers.size===2){const [a,b]=[...pointers.values()];zoom=Math.max(.6,Math.min(2.6,pinch.z*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pinch.d));draw();return}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);
+  yaw+=dx*.008;pitch=Math.max(-1.2,Math.min(1.35,pitch+dy*.006));drag.x=e.clientX;drag.y=e.clientY;draw()});
+const up=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinch=null;if(drag&&drag.moved<6&&pointers.size===0)pick(e);if(pointers.size===0)drag=null};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",e=>{pointers.delete(e.pointerId);drag=null;pinch=null});
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.6,Math.min(2.6,zoom*(e.deltaY<0?1.1:.9)));draw()},{passive:false});
+function pick(e){if(anim||!S)return;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=26;
+  S.planets.forEach((p,i)=>{if(!p._s)return;const d=Math.hypot(p._s.sx-x,p._s.sy-y);if(d<bd){bd=d;best=i}});
+  if(best!==null){sel=best;tab=best===S.at?"market":"course";render()}}
+
+/* ---------- legend ---------- */
+function renderLegend(){
+  let cap="";
+  if(filt){const n=S.planets.filter(p=>p.type===filt).length;
+    cap=filt==="cap"?`<div class="lgcap">Galactica <span>· the only world that buys and sells for credits</span></div>`
+      :`<div class="lgcap">${n} ${TYPES[filt].n} worlds <span>· produce</span> ${PROD[filt].p.map(gname).join(", ")} <span>· consume</span> ${PROD[filt].c.map(gname).join(", ")}</div>`}
+  $("legend").innerHTML=Object.entries(TYPES).map(([k,t])=>`<button class="lg" data-t="${k}" aria-pressed="${filt===k}"><i style="background:var(${t.c})"></i>${t.n}</button>`).join("")+cap;
+}
+$("legend").addEventListener("click",e=>{const b=e.target.closest(".lg");if(!b)return;filt=filt===b.dataset.t?null:b.dataset.t;renderLegend();draw()});
+
+/* ---------- UI ---------- */
+function typeChip(p){return `<span class="chip"><i style="background:var(${TYPES[p.type].c})"></i>${TYPES[p.type].n}</span>`}
+function renderTop(){
+  const left=RUN_SD-S.sd;
+  $("sd").textContent=`${S.sd} / ${RUN_SD}`;$("left").textContent=`${Math.max(0,left)} SD left`;$("left").className="sub"+(left<30?" bad":"");
+  const tg=$("tg");tg.firstElementChild.style.width=Math.min(100,S.sd/RUN_SD*100)+"%";tg.classList.toggle("low",left<30);
+  $("cash").textContent=fmt(S.cash)+" CR";
+  const tcs=$("tcstat");
+  if(isCap()){$("tclabel").textContent="Galactica uses cash";$("tc").textContent="—";tcs.className="stat dead";tcs.title="Galactica trades in cash"}
+  else{$("tclabel").textContent=`${here().name} only · spend it here`;$("tc").textContent=fmt(S.tc)+" TC";tcs.className="stat"+(S.tc>0?" live":"");tcs.title="Spend it here before you leave. Unspent credit stays with this trader."}
+  $("cval").textContent=fmt(cargoValue())+" CR";
+  const nw=netWorth();$("worth").textContent=fmt(nw)+" CR";
+  $("wg").firstElementChild.style.width=Math.min(100,nw/GOAL*100)+"%";$("wg").classList.add("cap");
+  $("wsub").textContent=`${(nw/GOAL*100).toFixed(nw<GOAL*.01?2:1)}% of 1,000,000 goal`;
+  $("fuel").textContent=fmt(S.fuel)+" ML";
+  const fg=$("fg");fg.firstElementChild.style.width=(S.fuel/TANK*100)+"%";fg.classList.toggle("low",S.fuel<TANK*.2);
+  $("hold").textContent=`${units()} / ${HOLD}`;$("hold").className=units()>=HOLD?"bad":"";
+  $("hg").firstElementChild.style.width=(units()/HOLD*100)+"%";
+}
+function renderHere(){
+  const p=here(),v=S.visits[S.at]||0;
+  const held=GOODS.map((g,gi)=>({g,gi,q:S.cargo[gi]||0})).filter(o=>o.q>0);
+  $("here").innerHTML=`<div class="eyebrow">Orbiting</div><h2>${p.name}</h2>
+    <div class="coords">( ${p.x} &nbsp;${p.y} &nbsp;${p.z} )</div>${typeChip(p)}
+    ${S.easy&&p.type==="cap"?`<div><div class="eyebrow">Imperial suspicion</div><div class="gauge" style="width:100%"><i style="width:${Math.min(100,v*8)}%;background:var(--warn)"></i></div></div>`:""}
+    <div class="eyebrow">Cargo · mass ${cargoMass()}</div>
+    ${held.length?`<div class="holdlist">${held.map(o=>`<div><span>${o.g.n}</span><span class="n">${o.q} u · ${o.q*o.g.m} mass <button class="linkbtn" data-jet="${o.gi}">jettison</button></span></div>`).join("")}</div>`:`<p class="note">Hold empty.</p>`}`;
+}
+function qtyBar(){return `<div class="qty"><span>Qty</span>${[1,5,10,"Max"].map(q=>`<button class="btn sm" data-q="${q}" aria-pressed="${qsel===q}">${q}</button>`).join("")}</div>`}
+function renderMarket(){
+  const p=here();
+  if(S.trader==="approach")return `<div class="prompt"><div class="eyebrow">Computer Central reporting</div><p>A trader approaches. Shall I admit him?</p>
+    <div class="btnrow"><button class="btn" id="admit">Admit him</button><button class="btn ghost" id="decline">Not now</button></div></div>`;
+  if(S.trader==="away")return `<div class="eyebrow">No trader aboard</div><p class="note">You sent the trader away. You can still call him back before you leave.</p>
+    <button class="btn" id="admit">Invitation to trade</button>`;
+  settle(p);
+  const funds=isCap()?S.cash:S.tc, space=HOLD-units();
+  const rows=GOODS.map((g,gi)=>{
+    const held=S.cargo[gi]||0, b=buyPrice(p,gi), s=sellPrice(p,gi);
+    const nb=Math.min(qsel==="Max"?space:qsel,maxBuy(p,gi,funds,space)), ns=Math.min(qsel==="Max"?held:qsel,held);
+    return `<tr class="${held?"held":""}"><td>${g.n}<small>mass ${g.m}</small></td><td class="n">${fmt(b)}</td><td class="n">${fmt(s)}</td><td class="n">${held||"·"}</td>
+      <td class="act"><button class="btn sm" data-buy="${gi}" data-n="${nb}" ${nb?"":"disabled"} aria-label="Buy ${nb} ${g.n}">Buy</button>
+      <button class="btn sm ghost" data-sell="${gi}" data-n="${ns}" ${ns?"":"disabled"} aria-label="Sell ${ns} ${g.n}">Sell</button></td></tr>`}).join("");
+  return `<div class="eyebrow">${isCap()?"Galactica exchange · credits":"Barter with the "+p.name+" trader"}</div>
+    <div class="purse"><span class="note">${isCap()?"Cash":"Trade credit"}</span><b>${fmt(funds)} ${isCap()?"CR":"TC"}</b></div>
+    ${isCap()?"":`<p class="note">Selling earns trade credit, which only buys this trader's goods. Unspent credit stays with him when you leave.</p>`}
+    ${qtyBar()}
+    <div class="scroll"><table class="mkt"><thead><tr><th>Good</th><th class="n">Buy</th><th class="n">Sell</th><th class="n">Hold</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note">Hold ${units()} / ${HOLD} units. Prices move as you trade and drift back over time.</p>`;
+}
+function renderCourse(){
+  if(sel===null||sel===S.at){
+    const near=S.planets.map((p,i)=>({p,i,d:dist(here(),p)})).filter(o=>o.i!==S.at).sort((a,b)=>a.d-b.d).slice(0,8);
+    return `<div class="eyebrow">Plot a course</div><p class="note">Tap a planet on the map, or pick a nearby world. Fuel shown at your current cargo mass.</p>
+      <table><thead><tr><th>World</th><th class="n">Dist</th><th class="n">Fuel</th><th class="n">SD</th></tr></thead><tbody>
+      ${near.map(o=>`<tr data-i="${o.i}" style="cursor:pointer"><td>${o.p.name}${S.memo[o.i]?"":"<small>no price data</small>"}</td><td class="n">${o.d.toFixed(1)}</td><td class="n">${fmt(fuelFor(o.d,cargoMass()))}</td><td class="n">${travelFor(o.d)}</td></tr>`).join("")}
+      </tbody></table>`;
+  }
+  const p=S.planets[sel],d=dist(here(),p),f=fuelFor(d,cargoMass()),t=travelFor(d),after=S.fuel-f,arr=S.sd+t,ok=after>=0&&arr<=RUN_SD,m=S.memo[sel];
+  let prices=`<p class="note">No price data. You have never traded at ${p.name}.</p>`;
+  if(m){const val=GOODS.reduce((a,g,gi)=>a+(S.cargo[gi]||0)*m.sell[gi],0);
+    prices=`<div class="eyebrow">Last known prices · seen ${S.sd-m.sd} SD ago</div>
+    <table class="${ageClass(m.sd)}"><thead><tr><th>Good</th><th class="n">Buy</th><th class="n">Sell</th></tr></thead><tbody>
+    ${GOODS.map((g,gi)=>`<tr class="${S.cargo[gi]?"held":""}"><td>${g.n}</td><td class="n">${fmt(m.buy[gi])}</td><td class="n">${fmt(m.sell[gi])}</td></tr>`).join("")}</tbody></table>
+    ${units()?`<p class="note">Your hold would fetch about <b class="good">${fmt(val)} ${p.type==="cap"?"CR":"TC"}</b> there at those prices.</p>`:""}`}
+  return `<div class="eyebrow">Course to</div><h2>${p.name}</h2><div class="coords">( ${p.x} &nbsp;${p.y} &nbsp;${p.z} )</div>${typeChip(p)}
+    <dl class="rows">
+      <dt>Distance</dt><dd>${d.toFixed(1)}</dd>
+      <dt>Cargo mass</dt><dd>${cargoMass()}</dd>
+      <dt>Fuel needed</dt><dd>${fmt(f)} ML</dd>
+      <dt>Fuel on arrival</dt><dd class="${after<150?"bad":""}">${after<0?"Short "+fmt(-after):fmt(after)} ML</dd>
+      <dt>Arrival</dt><dd class="${arr>RUN_SD?"bad":""}">Stardate ${arr}</dd>
+    </dl>
+    ${after<0?`<p class="note bad">Not enough fuel. Buy fuel at the cartel or jettison cargo.</p>`:""}
+    ${arr>RUN_SD?`<p class="note bad">You would arrive after the deadline.</p>`:""}
+    ${S.tc>0?`<p class="note bad">You have ${fmt(S.tc)} TC unspent here. It stays with the trader if you leave.</p>`:""}
+    <div class="btnrow"><button class="btn" id="embark" ${ok?"":"disabled"}>Embark · ${t} SD</button><button class="btn ghost" id="clear">Cancel</button></div>
+    ${prices}`;
+}
+const TC_FUEL=1.25; // the cartel takes a trader's credit at a 25% markup over its cash price
+function fuelBlock(label,unit,price,funds,room,pay){
+  const max=Math.min(room,Math.floor(funds/price)),opt=[100,250,500].filter(n=>n<max);
+  return `<div class="eyebrow">${label}</div>
+    <dl class="rows"><dt>Price</dt><dd>${price.toFixed(2)} ${unit} / ML</dd><dt>You have</dt><dd>${fmt(funds)} ${unit}</dd><dt>Fill-up cost</dt><dd>${fmt(Math.ceil(room*price))} ${unit}</dd></dl>
+    <div class="btnrow">${opt.map(n=>`<button class="btn ghost" data-fuel="${n}" data-pay="${pay}">+${n} ML</button>`).join("")}
+    <button class="btn" data-fuel="${max}" data-pay="${pay}" ${max<1?"disabled":""}>${max<1?"Not enough "+(pay==="tc"?"trade credit":"cash"):max===room?"Fill tank · "+fmt(Math.ceil(room*price))+" "+unit:"Buy "+fmt(max)+" ML"}</button></div>`;
+}
+function renderFuel(){
+  const p=here(),room=TANK-S.fuel;
+  settle(p);
+  const held=GOODS.map((g,gi)=>({g,gi,q:S.cargo[gi]||0})).filter(o=>o.q>0);
+  const rate=gi=>Math.max(1,Math.floor(buyPrice(p,gi)*FUEL_CARGO/p.fuelPrice));
+  if(room<1)return `<div class="eyebrow">${p.name} fuel cartel office</div><p class="note">The tank is full · ${fmt(TANK)} ML.</p>`;
+  return `<div class="eyebrow">${p.name} fuel cartel office · tank ${fmt(S.fuel)} / ${fmt(TANK)} ML</div>
+    ${!isCap()&&S.tc>0?fuelBlock("Pay with trade credit · 25% markup","TC",p.fuelPrice*TC_FUEL,S.tc,room,"tc")+`<p class="note">A good way to use up credit you'd otherwise lose when you leave.</p>`:""}
+    ${fuelBlock("Pay with cash","CR",p.fuelPrice,S.cash,room,"cash")}
+    ${held.length?`<div class="eyebrow">Pay with cargo · 70% of local value</div>
+      <table><thead><tr><th>Good</th><th class="n">ML per unit</th><th class="n">Hold</th><th></th></tr></thead><tbody>
+      ${held.map(o=>{const r=rate(o.gi),n=Math.min(o.q,Math.max(1,Math.ceil(room/r)));
+        return `<tr><td>${o.g.n}</td><td class="n">${fmt(r)}</td><td class="n">${o.q}</td><td class="act" style="text-align:right"><button class="btn sm ghost" data-cf="${o.gi}" data-n="${n}">Trade ${n}</button></td></tr>`}).join("")}
+      </tbody></table>`:""}`;
+}
+function renderGuide(){
+  return `<div class="guide" style="display:flex;flex-direction:column;gap:10px">
+  <div class="eyebrow">How to play</div>
+  <h3>Your goal</h3>
+  <p>Reach <b>1,000,000 CR in cash</b> on Galactica before <b>stardate 250</b>. The run ends in victory the moment a sale on Galactica takes your cash past 1,000,000. If you're short, your final net worth is your score. Beat it next time.</p>
+  <h3>Three kinds of value</h3>
+  <ul>
+    <li><b>Cash (CR)</b> is real money. You can only earn it by selling cargo on Galactica. It buys fuel anywhere.</li>
+    <li><b>Trade credit (TC)</b> is what a barter trader gives you for your cargo. It only buys that trader's goods, and anything you don't spend stays with him when you leave.</li>
+    <li><b>Cargo value</b> is what your hold would sell for on Galactica, at the last prices you saw there.</li>
+  </ul>
+  <p class="dim">Net worth adds all three. It only counts toward winning once it's cash on Galactica.</p>
+  <h3>The trading loop</h3>
+  <ol>
+    <li>On Galactica, buy goods that sell for more far away.</li>
+    <li>Fly to a distant world and sell them for trade credit.</li>
+    <li>Spend all of that credit on goods the world produces cheaply. Check the Computer tab for what Galactica paid.</li>
+    <li>Fly home and sell for cash. Repeat with bigger loads.</li>
+  </ol>
+  <h3>Where the profit is</h3>
+  <ul>
+    <li>Each planet type produces two goods cheaply and pays a premium for two others. Tap the type chips on the map to see which.</li>
+    <li>A good gets more valuable the farther you take it from the nearest world that makes it.</li>
+    <li>Big sales push prices down, and they recover over time. Spread your trades around.</li>
+  </ul>
+  <h3>Fuel and travel</h3>
+  <ul>
+    <li>Fuel burned grows with distance and cargo mass. Light, valuable goods like Vhiolans and Microbes travel cheaply.</li>
+    <li>Every fuel cartel takes cash. On barter worlds it also takes that trader's credit at a 25% markup, which is a good way to spend credit before you leave. You can also pay in cargo at 70% of its value.</li>
+    <li>Run out of fuel with nothing to trade and you are stranded, which ends the run.</li>
+  </ul>
+  <h3>Old news</h3>
+  <p>No message travels faster than your ship. You only know the prices on worlds you have traded at, and that information ages. Faded rows in the Computer are stale.</p>
+  <h3>Coming soon</h3>
+  <p class="dim">Shipyard upgrades on Galactica, consortiums that seize routes you run too often, and an Emperor who grows suspicious of your visits.</p>
+  </div>`;
+}
+function renderComp(){
+  const seen=S.planets.map((p,i)=>({p,i})).filter(o=>S.memo[o.i]);
+  return `<div class="eyebrow">Computer Central · trading rates · seed ${S.seed}</div>
+    ${seen.length?`<div class="scroll"><table><thead><tr><th>World</th><th class="n">Age</th>${GOODS.map(g=>`<th class="n">${g.n.slice(0,4)}</th>`).join("")}</tr></thead><tbody>
+    ${seen.map(o=>{const m=S.memo[o.i];return `<tr class="${ageClass(m.sd)}" data-i="${o.i}" style="cursor:pointer"><td>${o.p.name}</td><td class="n">${S.sd-m.sd}</td>${m.buy.map(v=>`<td class="n">${fmt(v)}</td>`).join("")}</tr>`}).join("")}
+    </tbody></table></div><p class="note">Asking prices as of your last trade at each world. Age is in stardates; faded rows are stale.</p>`:`<p class="note">No trading rates recorded yet.</p>`}
+    <div class="eyebrow">Ship's log</div><div class="log">${S.log.map(l=>`<div><b>SD ${l.sd}</b> ${l.t}</div>`).join("")}</div>
+    <button class="btn ghost" id="abandon">Abandon run</button>`;
+}
+function render(){
+  if(!S)return;renderTop();renderHere();renderLegend();
+  ["market","course","fuel","comp","guide"].forEach(k=>$("t-"+k).setAttribute("aria-selected",tab===k));
+  $("pane").innerHTML=tab==="market"?renderMarket():tab==="course"?renderCourse():tab==="fuel"?renderFuel():tab==="comp"?renderComp():renderGuide();
+  draw();
+}
+function trade(side,gi,n){
+  const p=here();settle(p);n=+n;if(!n)return;
+  if(side==="buy"){const c=quote(p,gi,n,"buy");if(isCap())S.cash-=c;else S.tc-=c;p.mk[gi].S-=n;S.cargo[gi]=(S.cargo[gi]||0)+n;log(`Bought ${n} ${GOODS[gi].n} at ${p.name} for ${fmt(c)} ${isCap()?"CR":"TC"}.`)}
+  else{const c=quote(p,gi,n,"sell");if(isCap())S.cash+=c;else S.tc+=c;p.mk[gi].S+=n;S.cargo[gi]-=n;if(!S.cargo[gi])delete S.cargo[gi];log(`Sold ${n} ${GOODS[gi].n} at ${p.name} for ${fmt(c)} ${isCap()?"CR":"TC"}.`)}
+  memo(S.at);
+  if(isCap()&&S.cash>=GOAL){save();return win()}
+  save();render();
+}
+$("pane").addEventListener("click",e=>{
+  const t=e.target.closest("button,tr[data-i]");if(!t)return;
+  if(t.matches("tr[data-i]")){sel=+t.dataset.i;tab="course";render();return}
+  if(t.id==="admit"){S.trader="in";settle(here());memo(S.at);save();render()}
+  if(t.id==="decline"){S.trader="away";save();render()}
+  if(t.dataset.q){qsel=t.dataset.q==="Max"?"Max":+t.dataset.q;render()}
+  if(t.dataset.buy)trade("buy",+t.dataset.buy,t.dataset.n);
+  if(t.dataset.sell)trade("sell",+t.dataset.sell,t.dataset.n);
+  if(t.id==="embark")embark();
+  if(t.id==="clear"){sel=null;render()}
+  if(t.dataset.fuel){const n=+t.dataset.fuel,p=here(),tc=t.dataset.pay==="tc",c=Math.ceil(n*p.fuelPrice*(tc?TC_FUEL:1));
+    if(n>0&&c<=(tc?S.tc:S.cash)){if(tc)S.tc-=c;else S.cash-=c;S.fuel+=n;log(`Bought ${fmt(n)} ML at ${p.name} for ${fmt(c)} ${tc?"TC":"CR"}.`);save();render()}}
+  if(t.dataset.cf){const gi=+t.dataset.cf,n=+t.dataset.n,p=here(),r=Math.max(1,Math.floor(buyPrice(p,gi)*FUEL_CARGO/p.fuelPrice)),ml=Math.min(TANK-S.fuel,n*r);
+    S.cargo[gi]-=n;if(!S.cargo[gi])delete S.cargo[gi];p.mk[gi].S+=n;S.fuel+=ml;log(`Traded ${n} ${GOODS[gi].n} to the fuel cartel for ${fmt(ml)} ML.`);save();render()}
+  if(t.id==="abandon"){if(t.dataset.sure){try{localStorage.removeItem(KEY)}catch(_){}S=null;showIntro()}else{t.dataset.sure=1;t.textContent="Tap again to abandon"}}
+});
+$("here").addEventListener("click",e=>{const t=e.target.closest("[data-jet]");if(!t)return;
+  if(!t.dataset.sure){t.dataset.sure=1;t.textContent="confirm";return}
+  const gi=+t.dataset.jet;log(`Jettisoned ${S.cargo[gi]} ${GOODS[gi].n}.`);delete S.cargo[gi];save();render()});
+["market","course","fuel","comp","guide"].forEach(k=>$("t-"+k).onclick=()=>{tab=k;render()});
+
+function embark(){
+  const from=S.at,to=sel,d=dist(here(),S.planets[to]),f=fuelFor(d,cargoMass()),t=travelFor(d);
+  if(S.tc>0){log(`Left ${fmt(S.tc)} TC unspent with the ${here().name} trader.`);S.tc=0}
+  S.fuel-=f;const startSd=S.sd;anim={from,to,t:0};
+  const tr=$("transit");tr.hidden=false;$("embark").disabled=true;
+  const dur=matchMedia("(prefers-reduced-motion: reduce)").matches?200:1400+t*60,t0=performance.now();
+  (function step(now){const k=Math.min(1,(now-t0)/dur);anim.t=k;S.sd=startSd+Math.round(k*t);
+    tr.textContent=`En route to ${S.planets[to].name} · ETA stardate ${startSd+t}`;renderTop();draw();
+    if(k<1)return requestAnimationFrame(step);
+    anim=null;tr.hidden=true;S.at=to;sel=null;S.visits[to]=(S.visits[to]||0)+1;S.trader="approach";tab="market";
+    log(`Arrived at ${S.planets[to].name}. Burned ${fmt(f)} ML over ${t} SD.`);
+    checkEnd();save();render();
+  })(t0);
+}
+function checkEnd(){
+  if(S.sd>=RUN_SD)return end("The deadline passed",`Stardate ${RUN_SD} arrived with ${fmt(S.cash)} CR in cash.`);
+  const p=here();settle(p);
+  const cargoFuel=GOODS.reduce((a,g,gi)=>a+(S.cargo[gi]||0)*Math.floor(buyPrice(p,gi)*FUEL_CARGO/p.fuelPrice),0);
+  const minF=Math.min(...S.planets.filter((_,i)=>i!==S.at).map(q=>fuelFor(dist(p,q),0)));
+  if(S.fuel+Math.floor(S.cash/p.fuelPrice)+(isCap()?0:Math.floor(S.tc/(p.fuelPrice*TC_FUEL)))+cargoFuel<minF)end("Stranded at "+p.name,"No world is in range, and neither your credits nor your cargo can buy enough fuel to reach one.");
+}
+function end(h,t){S.over=h;save();$("endbody").innerHTML=`<div class="eyebrow">Run over · stardate ${S.sd}</div><h1>${h}</h1><p>${t}</p><button class="btn" id="again">Start a new run</button>`;
+  $("endcard").hidden=false;$("again").onclick=()=>{$("endcard").hidden=true;showIntro()}}
+function win(){const left=RUN_SD-S.sd,score=Math.round(S.cash*(1+.02*left));S.over="won";save();
+  $("endbody").innerHTML=`<div class="eyebrow">Victory · stardate ${S.sd}</div><h1>One million <span>credits</span></h1>
+  <p>Julian du Buque cashed out on Galactica with ${fmt(S.cash)} CR and ${left} SD to spare.</p>
+  <dl class="rows"><dt>Score</dt><dd>${fmt(score)}</dd><dt>Seed</dt><dd>${S.seed}</dd></dl><button class="btn" id="again">Start a new run</button>`;
+  $("endcard").hidden=false;$("again").onclick=()=>{$("endcard").hidden=true;showIntro()}}
+
+function showIntro(){
+  $("intro").hidden=false;const saved=load();$("resume").hidden=!saved;
+  $("seed").value=Math.random().toString(36).slice(2,8).toUpperCase();
+  $("resume").onclick=()=>{S=saved;$("intro").hidden=true;resize();render()};
+}
+$("d-normal").onclick=()=>{easy=false;$("d-normal").setAttribute("aria-pressed","true");$("d-easy").setAttribute("aria-pressed","false")};
+$("d-easy").onclick=()=>{easy=true;$("d-easy").setAttribute("aria-pressed","true");$("d-normal").setAttribute("aria-pressed","false")};
+$("start").onclick=()=>{const s=($("seed").value||"GALAXY").trim().toUpperCase();$("intro").hidden=true;newRun(s,easy);resize()};
+
+window.claude?.hot?.snapshot?.(()=>({S:S&&S.mk===undefined&&S.cargo?S:null}));
+const boot=d=>{if(d&&d.S){S=d.S;$("intro").hidden=true;resize();render()}else showIntro()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+addEventListener("resize",resize);new ResizeObserver(resize).observe(cv);
+document.fonts?.ready.then(draw);
+})();
+</script>
+
+</body></html>

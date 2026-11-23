@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lovable Tearsheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2761;--navy-soft:#E8EAF3;--ink:#1a1d2b;--muted:#5b6070;--line:#dfe2ea;--bg:#ffffff;--card:#f7f8fb;--accent:#3a4aa8;--good:#1f7a4d;--warn:#a8551f;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#9fb0ff;--navy-soft:#1f2542;--ink:#e8eaf2;--muted:#a3a8ba;--line:#2e3350;--bg:#11141f;--card:#181c2b;--accent:#9fb0ff;--good:#6fd3a0;--warn:#f0a36b;}}
+:root[data-theme="dark"]{--navy:#9fb0ff;--navy-soft:#1f2542;--ink:#e8eaf2;--muted:#a3a8ba;--line:#2e3350;--bg:#11141f;--card:#181c2b;--accent:#9fb0ff;--good:#6fd3a0;--warn:#f0a36b;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Google Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:32px 22px 48px}
+header.hero{background:#1E2761;color:#fff;border-radius:14px;padding:28px 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:flex-end}
+.hero h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.5px}
+.hero .sub{opacity:.85;margin-top:4px}
+.hero .meta{font-size:13px;opacity:.8;text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0 6px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:24px;font-weight:700;color:var(--navy)}
+.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+h2{color:var(--navy);font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--navy)}
+p{margin:.4em 0 .8em}
+.summary{background:var(--navy-soft);border-left:4px solid var(--navy);padding:14px 18px;border-radius:8px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#1E2761;color:#fff;text-align:left;padding:9px 12px;font-weight:500}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--card)}
+td:first-child{font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}.hero .meta{text-align:left}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--navy)}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:4px 0}
+.swot .s{border-top:4px solid var(--good)} .swot .w{border-top:4px solid var(--warn)}
+.swot .o{border-top:4px solid var(--accent)} .swot .t{border-top:4px solid #b3261e}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.bar span.lbl{width:92px;color:var(--muted)}
+.bar .fill{height:18px;background:#1E2761;border-radius:4px}
+.bar b{min-width:48px}
+.risk{margin:0 0 10px}
+.risk b{color:var(--navy)}
+.src{font-size:13px;color:var(--muted)}
+.src a{color:var(--accent)}
+.note{font-size:12px;color:var(--muted);margin-top:6px}
+@media print{body{font-size:12px}.wrap{padding:0}header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,.bar .fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{break-after:avoid}.card,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <h1>Lovable</h1>
+    <div class="sub">AI app builder ("vibe coding") · lovable.dev · Stockholm, Sweden</div>
+  </div>
+  <div class="meta">Company Tearsheet · General Overview<br>Prepared by Productivity Advisors · September 2026</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">~$600M</div><div class="l">Projected ARR, end Aug '26</div></div>
+  <div class="kpi"><div class="v">$13.3B</div><div class="l">Valuation (Series C)</div></div>
+  <div class="kpi"><div class="v">~$930M+</div><div class="l">Total raised (A–C)</div></div>
+  <div class="kpi"><div class="v">60M</div><div class="l">Projects hosted</div></div>
+  <div class="kpi"><div class="v">~22x</div><div class="l">Implied ARR multiple</div></div>
+</div>
+
+<h2>Executive Summary</h2>
+<div class="summary">
+Lovable lets anyone describe an app in plain English and get a working, deployable full‑stack web application. Launched publicly in late 2024, it is widely cited as the fastest‑growing software company on record: $1M to $100M ARR in eight months, $500M by June 2026, and a $13.3B valuation in August 2026. The core debate is durability — security of generated apps, retention in a credit‑consumption model, and whether app generation commoditizes as frontier models improve.
+</div>
+
+<h2>Company Overview</h2>
+<div class="tbl"><table>
+<tr><th style="width:30%">Attribute</th><th>Detail</th></tr>
+<tr><td>Legal entity</td><td>Lovable Labs Incorporated (private); UK subsidiary opened in London in 2026</td></tr>
+<tr><td>Founded</td><td>2023 (originated as open‑source GPT Engineer); renamed Lovable and opened to public Dec 2024</td></tr>
+<tr><td>Headquarters</td><td>Stockholm, Sweden; hiring in London, Boston, New York, San Francisco and remote</td></tr>
+<tr><td>Founders / leadership</td><td>Anton Osika (Co‑founder &amp; CEO; previously co‑founded Sana Labs and Depict.ai), Fabian Hedin (Co‑founder)</td></tr>
+<tr><td>Employees</td><td>~300 (third‑party estimates range 146–300); plans to grow ~50% to ~450 during 2026</td></tr>
+<tr><td>Stage</td><td>Series C (Aug 2026)</td></tr>
+<tr><td>Key investors</td><td>Menlo Ventures, CapitalG, Accel, EQT Scaleup Europe Fund, DST Global, Balderton, Tencent, Antler, HubSpot Ventures, Salesforce Ventures</td></tr>
+</table></div>
+
+<h2>Products &amp; Services</h2>
+<div class="grid2">
+  <div class="card"><h3>Core platform</h3><ul>
+    <li><b>Prompt‑to‑app builder</b> — generates full‑stack web apps (React front end, auth, data, AI features) and deploys from the browser.</li>
+    <li><b>Lovable Agent</b> — default mode since mid‑2025; explores the codebase, plans, edits and self‑fixes like a developer.</li>
+    <li><b>Models</b> — in‑house trained model alongside frontier model options.</li>
+  </ul></div>
+  <div class="card"><h3>Backend, workflow &amp; expansion</h3><ul>
+    <li><b>Backend &amp; integrations</b> — native database/hosting plus Supabase, Stripe, GitHub two‑way sync.</li>
+    <li><b>Collaboration</b> — multiplayer workspaces; team plans cover all users on one account.</li>
+    <li><b>Security add‑ons</b> — built‑in pentesting launched Mar 2026 (~$100/test).</li>
+  </ul></div>
+</div>
+<div class="grid2" style="margin-top:14px">
+  <div class="card"><h3>Target customers</h3><p style="margin:0">Non‑technical founders, PMs, designers, agencies and SMBs first; increasingly enterprise teams (named customers include Klarna and HubSpot) for internal tools and prototypes.</p></div>
+  <div class="card"><h3>Business model</h3><p style="margin:0">Freemium, tiered subscriptions (entry ~$25/mo) with message/credit consumption; enterprise contracts. 100K+ paying subscribers by late 2025 on ~8M users.</p></div>
+</div>
+
+<h2>Financial Snapshot</h2>
+<div class="grid2">
+  <div class="card"><h3>ARR trajectory (company‑reported)</h3>
+    <div class="bar"><span class="lbl">Jul 2025</span><div class="fill" style="width:16%"></div><b>$100M</b></div>
+    <div class="bar"><span class="lbl">Nov 2025</span><div class="fill" style="width:32%"></div><b>$200M</b></div>
+    <div class="bar"><span class="lbl">Feb–Mar 2026</span><div class="fill" style="width:64%"></div><b>$400M</b></div>
+    <div class="bar"><span class="lbl">Jun 2026</span><div class="fill" style="width:80%"></div><b>$500M</b></div>
+    <div class="bar"><span class="lbl">Aug 2026 (proj.)</span><div class="fill" style="width:96%"></div><b>~$600M</b></div>
+    <div class="note">ARR = prior month revenue × 12. Figures are self‑reported and unaudited.</div>
+  </div>
+  <div class="card"><h3>Funding history</h3>
+    <div class="tbl"><table>
+      <tr><th>Round</th><th>Date</th><th>Amount</th><th>Valuation</th></tr>
+      <tr><td>Series A</td><td>2025</td><td>$200M</td><td>~$1.8B</td></tr>
+      <tr><td>Series B</td><td>Dec 2025</td><td>$330M</td><td>$6.6B</td></tr>
+      <tr><td>Series C</td><td>Aug 2026</td><td>$400M</td><td>$13.3B</td></tr>
+    </table></div>
+    <div class="note">Series B led by Menlo &amp; CapitalG (~33x ARR). Series C led by Menlo &amp; EQT Scaleup Europe Fund (~22x forward ARR). Menlo's largest bet after Anthropic.</div>
+  </div>
+</div>
+<div class="tbl" style="margin-top:14px"><table>
+<tr><th style="width:30%">Metric</th><th>Value</th></tr>
+<tr><td>Growth</td><td>~2.5x ARR in ~7 months (Nov '25 → Jun '26), roughly 14% MoM compounding</td></tr>
+<tr><td>Efficiency</td><td>~$2M+ ARR per employee</td></tr>
+<tr><td>Usage</td><td>60M projects hosted; ~900M monthly visitors to Lovable‑built apps</td></tr>
+<tr><td>Profitability</td><td>Not disclosed — gross margin exposed to model inference costs</td></tr>
+</table></div>
+
+<h2>SWOT Analysis</h2>
+<div class="grid2 swot">
+  <div class="card s"><h3>Strengths</h3><ul>
+    <li>Category‑leading revenue and brand; fastest ARR ramp on record.</li>
+    <li>Best‑in‑class UX for non‑technical builders; clean, handoff‑friendly code.</li>
+    <li>Deep war chest and strategic investors (Salesforce, HubSpot, Tencent).</li>
+    <li>Lean team with exceptional revenue per head.</li>
+  </ul></div>
+  <div class="card w"><h3>Weaknesses</h3><ul>
+    <li>Repeated security incidents in generated apps and platform.</li>
+    <li>Narrower backend runtime than Replit (web/JS‑centric, no persistent servers or Python).</li>
+    <li>Heavy reliance on third‑party frontier models for quality and cost.</li>
+    <li>Metrics are self‑reported; retention and margins not public.</li>
+  </ul></div>
+  <div class="card o"><h3>Opportunities</h3><ul>
+    <li>Enterprise: governed internal‑tool building for business teams.</li>
+    <li>Moving from "build" to "run a business" — hosting, payments, security, ops.</li>
+    <li>Security products (pentesting) as a new revenue line.</li>
+    <li>Global expansion (US, UK, LatAm, Asia investor base).</li>
+  </ul></div>
+  <div class="card t"><h3>Threats</h3><ul>
+    <li>Well‑funded rivals: Replit ($9B), Vercel v0, Bolt, Base44 (Wix), Cursor.</li>
+    <li>Model providers moving downstream into app building.</li>
+    <li>Commoditization of first‑build experience; competition shifts to price and integrations.</li>
+    <li>Enterprise security bans on "shadow" vibe‑coded apps.</li>
+  </ul></div>
+</div>
+
+<h2>Competitive Positioning</h2>
+<div class="tbl"><table>
+<tr><th>Company</th><th>Positioning</th><th>Scale / Valuation</th><th>vs. Lovable</th></tr>
+<tr><td>Replit</td><td>Cloud IDE + Agent; full backend runtime, 50+ languages</td><td>$9B (Mar 2026); est. $400–500M ARR</td><td>Closest peer; deeper engineering, steeper learning curve</td></tr>
+<tr><td>Bolt.new (StackBlitz)</td><td>Fast browser‑based JS prototyping; mobile via Expo</td><td>Reached $40M ARR in ~5 months</td><td>Faster demos, more framework choice; per‑seat team pricing</td></tr>
+<tr><td>v0 (Vercel)</td><td>Front‑end/UI generation tied to Next.js &amp; Vercel</td><td>Part of Vercel</td><td>Developer‑leaning; strong for teams on Vercel</td></tr>
+<tr><td>Base44 (Wix)</td><td>No‑code app builder for SMBs</td><td>Wix subsidiary</td><td>Distribution via Wix; similar non‑technical audience</td></tr>
+<tr><td>Cursor</td><td>AI code editor for professional developers</td><td>Largest valuation in category</td><td>Different buyer (engineers), but competes for "build software with AI" spend</td></tr>
+</table></div>
+<p>Lovable sits at the non‑technical, design‑fidelity end of the market: it wins on ease of use and finished‑looking output, while Replit wins on backend depth and Cursor owns professional engineers. Independent bakeoffs increasingly describe the initial build as commoditized, so differentiation is shifting to hosting, integrations, security and pricing.</p>
+
+<h2>Key Risks &amp; Concerns</h2>
+<p class="risk"><b>Security &amp; trust.</b> A 2025 scan found 170 of 1,645 Lovable apps with critical row‑level security gaps (CVE‑2025‑48757); in spring 2026 a reported access‑control flaw stayed open ~48 days after a bug report was closed. A major breach could stall enterprise adoption.</p>
+<p class="risk"><b>Metric quality.</b> ARR is annualized monthly revenue in a usage/credit model, which can overstate durability if users churn after a project ships.</p>
+<p class="risk"><b>Valuation.</b> $13.3B requires growth to keep compounding; a slowdown would compress the ~22x multiple quickly.</p>
+<p class="risk"><b>Platform dependency &amp; margins.</b> Inference costs and model‑provider pricing drive gross margin; providers could also compete directly.</p>
+<p class="risk"><b>Execution at scale.</b> Growing headcount ~50% while moving upmarket to enterprise demands governance, compliance and support maturity the company is still building.</p>
+
+<h2>Sources</h2>
+<div class="src">
+<a href="https://techcrunch.com/2026/08/12/lovable-confirms-new-13-3b-valuation-raises-another-400m/">TechCrunch — Series C, Aug 2026</a> ·
+<a href="https://lovable.dev/blog/series-c">Lovable blog — Series C announcement</a> ·
+<a href="https://dealroom.co/news/144597-lovable-raises-400m-at-13-3b-valuation-eyes-600m-revenue-run-rate/">Dealroom — $600M run‑rate, hiring plan</a> ·
+<a href="https://lovable.dev/blog/agent">Lovable blog — $100M ARR &amp; Agent</a> ·
+<a href="https://en.wikipedia.org/wiki/Lovable_(company)">Wikipedia — Lovable</a> ·
+<a href="https://www.arr.club/lovable">ARR Club — enterprise customers</a> ·
+<a href="https://growthindex.startupriders.com/lovable">Startup Riders — pentesting, London office</a> ·
+<a href="https://thenextweb.com/news/lovable-vibe-coding-security-crisis-exposed">The Next Web — 2026 security incidents</a> ·
+<a href="https://tech-insider.org/replit-vs-lovable-vs-bolt-new-2026/">Tech Insider — Replit/Bolt comparison</a> ·
+<a href="https://technically.dev/posts/vibe-coding-tool-comparison">Technically.dev — tool bakeoff</a> ·
+<a href="https://pomegra.io/startups/lovable-raises-400m-at-13-3b-in-series-c-2026-08-31">Pomegra — valuation multiples</a>
+<div class="note">Series A valuation (~$1.8B) and total raised are approximations from press reports. Headcount estimates vary widely by source.</div>
+</div>
+
+</div>
+</body>
+</html>

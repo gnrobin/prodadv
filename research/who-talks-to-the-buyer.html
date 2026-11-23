@@ -1,0 +1,838 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>Who Talks to the Buyer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --ground:#F1F1EE;
+  --surface:#FFFFFF;
+  --surface-2:#E8EAE4;
+  --ink:#191C1B;
+  --muted:#63696A;
+  --faint:#8B918F;
+  --line:#D6D8D1;
+  --line-strong:#B9BDB4;
+  --accent:#2E5C50;
+  --accent-soft:#E0EAE5;
+  --brass:#A96C25;
+  --brass-soft:#F2E6D5;
+  --risk:#9E362F;
+  --caution:#87671A;
+  --good:#2E5C50;
+  --shadow:0 1px 2px rgba(25,28,27,.05), 0 8px 24px -16px rgba(25,28,27,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#111513;
+    --surface:#191E1C;
+    --surface-2:#212825;
+    --ink:#E5E8E4;
+    --muted:#98A09B;
+    --faint:#79817C;
+    --line:#2C3430;
+    --line-strong:#3D4742;
+    --accent:#78B09B;
+    --accent-soft:#1E2C27;
+    --brass:#D5A063;
+    --brass-soft:#2A231A;
+    --risk:#D9756B;
+    --caution:#C6A153;
+    --good:#78B09B;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#111513;
+  --surface:#191E1C;
+  --surface-2:#212825;
+  --ink:#E5E8E4;
+  --muted:#98A09B;
+  --faint:#79817C;
+  --line:#2C3430;
+  --line-strong:#3D4742;
+  --accent:#78B09B;
+  --accent-soft:#1E2C27;
+  --brass:#D5A063;
+  --brass-soft:#2A231A;
+  --risk:#D9756B;
+  --caution:#C6A153;
+  --good:#78B09B;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Public Sans","Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px 100px;}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;text-wrap:balance;margin:0;letter-spacing:-.012em;}
+h1{font-size:clamp(2.1rem,5.2vw,3.35rem);line-height:1.05;}
+h2{font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.15;}
+h3{font-size:1.12rem;line-height:1.25;}
+p{margin:0;}
+.lede{font-size:1.12rem;color:var(--muted);max-width:62ch;}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.68rem;text-transform:uppercase;letter-spacing:.16em;
+  color:var(--faint);font-weight:500;
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+a{color:var(--accent);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px;}
+
+/* ---------- header ---------- */
+header{
+  border-bottom:1px solid var(--line);
+  padding:56px 0 40px;
+  display:flex;flex-direction:column;gap:22px;
+}
+.kicker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.tag{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;
+  text-transform:uppercase;letter-spacing:.1em;
+  border:1px solid var(--line-strong);color:var(--muted);
+  padding:3px 8px;border-radius:2px;
+}
+.hdr-note{
+  display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;
+  border-top:1px solid var(--line);padding-top:18px;
+}
+@media(max-width:720px){.hdr-note{grid-template-columns:1fr;align-items:start;}}
+.stamp{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;color:var(--faint);text-align:right;line-height:1.7;}
+@media(max-width:720px){.stamp{text-align:left;}}
+
+section{padding-top:56px;}
+.sec-head{display:flex;flex-direction:column;gap:9px;margin-bottom:26px;}
+
+/* ---------- the frame / criteria ---------- */
+.frame{
+  background:var(--surface);border:1px solid var(--line);border-radius:4px;
+  padding:24px 26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;
+}
+@media(max-width:720px){.frame{grid-template-columns:1fr;}}
+.frame h3{margin-bottom:8px;}
+.frame p{color:var(--muted);font-size:.95rem;}
+.in-out{display:flex;flex-direction:column;gap:14px;}
+.io-row{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:baseline;}
+.io-label{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;
+  text-transform:uppercase;letter-spacing:.1em;padding-top:3px;
+}
+.io-in{color:var(--accent);}
+.io-out{color:var(--faint);}
+.io-row p{font-size:.93rem;color:var(--muted);}
+.io-row strong{color:var(--ink);font-weight:600;}
+
+/* ---------- positioning plot ---------- */
+.plot-shell{
+  background:var(--surface);border:1px solid var(--line);border-radius:4px;
+  padding:26px 26px 20px;
+}
+.plot{
+  position:relative;width:100%;aspect-ratio:16/10;min-height:320px;
+  border-left:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:25% 25%;
+  background-position:0 100%;
+}
+.dot{
+  position:absolute;transform:translate(-50%,50%);
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  cursor:default;
+}
+.dot .bead{
+  width:15px;height:15px;border-radius:50%;
+  background:var(--surface);border:2.5px solid var(--accent);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.dot.is-anchor .bead{background:var(--brass);border-color:var(--brass);width:19px;height:19px;}
+.dot:hover .bead{transform:scale(1.25);box-shadow:0 0 0 6px var(--accent-soft);}
+.dot .name{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.74rem;font-weight:500;
+  white-space:nowrap;background:var(--surface);padding:1px 5px;border-radius:2px;
+}
+.dot.is-anchor .name{color:var(--brass);font-weight:600;}
+.dot .sub{font-size:.7rem;color:var(--faint);white-space:nowrap;}
+.axis-x,.axis-y{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--faint);
+}
+.axis-x{display:flex;justify-content:space-between;padding:10px 0 0 0;}
+.plot-row{display:grid;grid-template-columns:26px 1fr;gap:12px;}
+.axis-y{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  display:flex;justify-content:space-between;align-items:center;padding:0 0 22px 0;
+}
+.plot-caption{font-size:.9rem;color:var(--muted);margin-top:16px;max-width:70ch;}
+
+/* ---------- lens tabs ---------- */
+.lens{
+  position:sticky;top:0;z-index:20;background:var(--ground);
+  padding:14px 0 12px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+}
+.lens .lens-label{margin-right:6px;}
+.tab{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.74rem;
+  text-transform:uppercase;letter-spacing:.09em;
+  background:transparent;color:var(--muted);
+  border:1px solid var(--line-strong);border-radius:2px;
+  padding:6px 12px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+}
+.tab:hover{color:var(--ink);border-color:var(--ink);}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface);}
+:root[data-theme="dark"] .tab[aria-selected="true"],
+:root:not([data-theme="light"]) .tab[aria-selected="true"]{color:var(--ground);}
+
+/* ---------- matrix ---------- */
+.matrix-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface);margin-top:22px;}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.9rem;}
+thead th{
+  position:sticky;top:0;background:var(--surface-2);
+  text-align:left;padding:13px 16px;vertical-align:bottom;
+  border-bottom:1px solid var(--line-strong);
+  font-family:"Public Sans",sans-serif;font-weight:600;font-size:.95rem;
+}
+thead th .vsub{display:block;font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:400;color:var(--faint);text-transform:uppercase;letter-spacing:.09em;margin-top:3px;}
+thead th:first-child{width:168px;}
+th[scope="row"]{
+  text-align:left;padding:13px 16px;vertical-align:top;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);
+  background:var(--surface);border-right:1px solid var(--line);
+}
+td{padding:13px 16px;vertical-align:top;border-top:1px solid var(--line);color:var(--muted);}
+tbody tr:hover td, tbody tr:hover th[scope="row"]{background:var(--surface-2);}
+td strong{color:var(--ink);font-weight:600;}
+td.anchor{background:linear-gradient(var(--brass-soft),var(--brass-soft));}
+tbody tr:hover td.anchor{background:var(--brass-soft);}
+
+/* ---------- vendor cards ---------- */
+.cards{display:grid;gap:18px;}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:4px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.card-top{
+  display:grid;grid-template-columns:1fr 300px;gap:0;
+  border-bottom:1px solid var(--line);
+}
+@media(max-width:820px){.card-top{grid-template-columns:1fr;}}
+.card-id{padding:22px 24px;display:flex;flex-direction:column;gap:10px;}
+.card-id .row1{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+.pill{
+  font-family:"IBM Plex Mono",monospace;font-size:.65rem;text-transform:uppercase;
+  letter-spacing:.1em;padding:3px 8px;border-radius:2px;font-weight:500;
+}
+.pill.anchor{background:var(--brass-soft);color:var(--brass);}
+.pill.direct{background:var(--accent-soft);color:var(--accent);}
+.card-id .thesis{font-size:.97rem;color:var(--muted);max-width:56ch;}
+.card-stats{
+  border-left:1px solid var(--line);background:var(--surface-2);
+  display:grid;grid-template-columns:1fr 1fr;
+}
+@media(max-width:820px){.card-stats{border-left:none;border-top:1px solid var(--line);}}
+.stat{padding:14px 18px;border-bottom:1px solid var(--line);}
+.stat:nth-child(odd){border-right:1px solid var(--line);}
+.stat:nth-last-child(-n+2){border-bottom:none;}
+.stat .k{font-family:"IBM Plex Mono",monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);display:block;}
+.stat .v{font-family:"IBM Plex Mono",monospace;font-size:1.02rem;font-weight:600;font-variant-numeric:tabular-nums;display:block;margin-top:2px;}
+.card-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+@media(max-width:820px){.card-body{grid-template-columns:1fr;}}
+.col{padding:20px 24px;}
+.col + .col{border-left:1px solid var(--line);}
+@media(max-width:820px){.col + .col{border-left:none;border-top:1px solid var(--line);}}
+.col h4{
+  font-family:"IBM Plex Mono",monospace;font-size:.66rem;text-transform:uppercase;
+  letter-spacing:.11em;color:var(--faint);margin:0 0 11px;font-weight:500;
+}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;}
+ul li{position:relative;padding-left:16px;font-size:.93rem;color:var(--muted);}
+ul li::before{
+  content:"";position:absolute;left:0;top:.62em;
+  width:6px;height:1px;background:var(--line-strong);
+}
+ul li strong{color:var(--ink);font-weight:600;}
+ul.risk li::before{background:var(--risk);height:2px;top:.58em;}
+.logos{
+  padding:14px 24px;border-top:1px solid var(--line);background:var(--surface-2);
+  font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--muted);
+}
+.logos b{color:var(--faint);font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:.64rem;margin-right:8px;}
+
+/* ---------- footing bars ---------- */
+.footing{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+@media(max-width:720px){.footing{grid-template-columns:1fr;}}
+.fcard{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;}
+.fcard .fhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+.verdict{font-family:"IBM Plex Mono",monospace;font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600;}
+.v-strong{color:var(--good);}
+.v-watch{color:var(--caution);}
+.v-risk{color:var(--risk);}
+.bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;display:flex;}
+.bar span{display:block;height:100%;}
+.bar .raised{background:var(--line-strong);}
+.bar .rev{background:var(--accent);}
+.barkey{display:flex;gap:16px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--faint);}
+.barkey i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;font-style:normal;vertical-align:middle;}
+.fcard p{font-size:.92rem;color:var(--muted);}
+
+/* ---------- watchlist ---------- */
+.watch{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line-strong);}
+.witem{
+  display:grid;grid-template-columns:150px 1fr;gap:22px;
+  padding:18px 0;border-bottom:1px solid var(--line);
+}
+@media(max-width:720px){.witem{grid-template-columns:1fr;gap:6px;}}
+.witem .when{font-family:"IBM Plex Mono",monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brass);padding-top:2px;}
+.witem p{font-size:.95rem;color:var(--muted);}
+.witem p strong{color:var(--ink);font-weight:600;}
+
+/* ---------- callout ---------- */
+.callout{
+  border-left:3px solid var(--brass);background:var(--surface);
+  padding:20px 24px;border-radius:0 4px 4px 0;
+  display:flex;flex-direction:column;gap:8px;
+}
+.callout p{font-size:.98rem;color:var(--muted);}
+.callout strong{color:var(--ink);}
+
+/* ---------- sources ---------- */
+.sources{margin-top:14px;font-size:.85rem;color:var(--faint);line-height:1.9;}
+.sources a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px;}
+.sources a:hover{color:var(--accent);text-decoration-color:var(--accent);}
+.caveat{font-size:.85rem;color:var(--faint);max-width:72ch;}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important;}
+}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="kicker">
+    <span class="tag">Vendor scan</span>
+    <span class="tag">Buyer-facing GTM agents</span>
+    <span class="tag">Aug 2026</span>
+  </div>
+  <h1>Who talks to the buyer<br>when no engineer is free</h1>
+  <p class="lede">1mind and its three real comparables — Vivun, Consensus, and Qualified. Decagon and Sierra are not on this list, and the reason why is the most useful thing to settle first.</p>
+  <div class="hdr-note">
+    <p class="caveat">Decagon and Sierra sell post-sale support deflection: they answer a customer who already bought. 1mind sells pre-sale conviction: it persuades someone who hasn't. Different buyer, different budget, different failure mode — a support agent that gets it wrong annoys a customer, a sales agent that gets it wrong loses a deal. Comparing them produces a matrix where nothing lines up.</p>
+    <p class="stamp">Prepared for Greg<br>25 Aug 2026<br>4 vendors · 3 lenses</p>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">The comparison set</span>
+    <h2>What makes a vendor comparable here</h2>
+  </div>
+  <div class="frame">
+    <div>
+      <h3>The job being bought</h3>
+      <p>Every company on this list is sold against the same internal pain: technical pre-sales capacity doesn't scale with pipeline. Sales engineers are expensive, scarce, and spend most of their hours on deals that never close. The pitch is an AI that carries the product conversation with a buyer — on a website, on a live call, or inside the product itself — without a human in the seat.</p>
+    </div>
+    <div class="in-out">
+      <div class="io-row">
+        <span class="io-label io-in">In</span>
+        <p><strong>1mind, Vivun, Consensus, Qualified.</strong> All four put an autonomous agent in front of a prospect during the buying cycle and charge enterprise ACVs for it.</p>
+      </div>
+      <div class="io-row">
+        <span class="io-label io-out">Out</span>
+        <p><strong>Decagon, Sierra, Intercom Fin, Ada</strong> — post-sale support deflection. <strong>11x, Artisan, Regie</strong> — outbound prospecting, a lead-gen motion, not a product conversation. <strong>Gong, Clari</strong> — seller intelligence, no buyer contact.</p>
+      </div>
+      <div class="io-row">
+        <span class="io-label io-out">Flank</span>
+        <p><strong>Navattic, Storylane, Supademo</strong> — self-serve interactive-demo tools now bolting on agents at a fraction of the price. Not enterprise competition today; real price pressure from below.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Positioning</span>
+    <h2>Two different bets on what convinces a buyer</h2>
+  </div>
+  <div class="plot-shell">
+    <div class="plot-row">
+      <div class="axis-y"><span>Drives the real product</span><span>Talks about it</span></div>
+      <div>
+        <div class="plot" id="plot">
+          <div class="dot is-anchor" style="left:80%;bottom:41%;">
+            <span class="name">1mind</span><span class="bead"></span><span class="sub">persona, full funnel</span>
+          </div>
+          <div class="dot" style="left:47%;bottom:52%;">
+            <span class="name">Vivun</span><span class="bead"></span><span class="sub">technical depth</span>
+          </div>
+          <div class="dot" style="left:33%;bottom:84%;">
+            <span class="name">Consensus</span><span class="bead"></span><span class="sub">real product, real data</span>
+          </div>
+          <div class="dot" style="left:14%;bottom:16%;">
+            <span class="name">Qualified</span><span class="bead"></span><span class="sub">inbound capture</span>
+          </div>
+        </div>
+        <div class="axis-x"><span>One surface</span><span>Website → call → in-product → renewal</span></div>
+      </div>
+    </div>
+    <p class="plot-caption">The vertical axis is the live argument in this category. <strong>Persona-first</strong> vendors (1mind, Vivun) put a convincing entity in the conversation that describes the product. <strong>Product-first</strong> vendors (Consensus, and Saleo which it now owns) drive the actual application with realistic data injected into it. Persona wins the first meeting; product-first survives the technical evaluation. Nobody has convincingly done both yet, and whoever does defines the category.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Side by side</span>
+    <h2>The comparison, three ways</h2>
+    <p class="lede">Switch the lens to reorder what matters. 1mind's column is highlighted throughout.</p>
+  </div>
+  <div class="lens" role="tablist" aria-label="Comparison lens">
+    <span class="eyebrow lens-label">Lens</span>
+    <button class="tab" role="tab" id="tab-offering" aria-controls="matrix" aria-selected="true" data-lens="offering">Offering</button>
+    <button class="tab" role="tab" id="tab-traction" aria-controls="matrix" aria-selected="false" data-lens="traction">Traction</button>
+    <button class="tab" role="tab" id="tab-financial" aria-controls="matrix" aria-selected="false" data-lens="financial">Financial footing</button>
+  </div>
+  <div class="matrix-scroll">
+    <table id="matrix" role="tabpanel" aria-labelledby="tab-offering">
+      <thead>
+        <tr>
+          <th scope="col">&nbsp;</th>
+          <th scope="col">1mind<span class="vsub">Anchor · Series A</span></th>
+          <th scope="col">Vivun<span class="vsub">Ava · pivoted</span></th>
+          <th scope="col">Consensus<span class="vsub">+ Saleo, + Peel</span></th>
+          <th scope="col">Qualified<span class="vsub">Piper · Salesforce</span></th>
+        </tr>
+      </thead>
+      <tbody id="mbody"></tbody>
+    </table>
+  </div>
+  <p class="caveat" style="margin-top:14px;">Revenue figures marked <span class="mono">est.</span> come from third-party estimators, not company disclosure, and should be treated as directional. Performance metrics are vendor-reported unless attributed otherwise.</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Vendor detail</span>
+    <h2>What each one actually is</h2>
+  </div>
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-id">
+          <div class="row1"><h3>1mind</h3><span class="pill anchor">Anchor</span></div>
+          <p class="thesis">Photorealistic, voice-enabled "Superhumans" that engage buyers as named characters across the whole lifecycle. Founded by Amanda Kahlow, who built and sold 6sense — which is most of why Battery wrote the check and most of why the logo list is as good as it is this early.</p>
+        </div>
+        <div class="card-stats">
+          <div class="stat"><span class="k">Total raised</span><span class="v">$40M</span></div>
+          <div class="stat"><span class="k">Est. ARR</span><span class="v">~$6M</span></div>
+          <div class="stat"><span class="k">Customers</span><span class="v">45+</span></div>
+          <div class="stat"><span class="k">Entry ACV</span><span class="v">~$100K</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="col">
+          <h4>Range of offering</h4>
+          <ul>
+            <li><strong>Widest surface coverage on this list.</strong> Four products on one architecture: Mindy (website inbound), Ride-Along (live sales calls, launched May 2026), In-Product Guide (onboarding), and a CS Superhuman for QBRs and renewals.</li>
+            <li><strong>Ride-Along is the genuinely novel piece</strong> — the AI joins Zoom, Teams or Meet as a visible, named participant that speaks to the buyer directly, rather than whispering to the rep. It sits silent during discovery, and the AE calls it by name when technical questions land.</li>
+            <li>Runs deterministic orchestration over OpenAI and Gemini, grounded in the customer's own sales material to hold down hallucination.</li>
+            <li>Named the official Drift successor in a March 2026 Salesloft and Clari partnership — the distribution play that explains the logo velocity.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Where to press</h4>
+          <ul class="risk">
+            <li><strong>Six-figure ACV against ~$6M of estimated ARR</strong> means roughly 45 accounts carry the company. Two or three non-renewals is a materially different business.</li>
+            <li><strong>44 employees and 71 open roles</strong> at launch, weighted to AEs. That is a company buying growth ahead of proof, and it burns the Series A fast.</li>
+            <li><strong>One to two months to deploy</strong> — persona workshops, content ingestion, avatar production — before you learn anything. Ride-Along adds four to six weeks and is still early access.</li>
+            <li>Standalone Salesforce connectivity outside the Salesloft relationship is unclear. Ask directly.</li>
+            <li>Avatar realism is a taste question with your buyers, not a spec. It lands very differently in developer-tools sales than in HR or finance.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="logos"><b>Customers</b>HubSpot · LinkedIn · Nutanix · Coupa · ZoomInfo · New Relic · Seismic · ThoughtSpot · Boston Dynamics · Mews · Tealium</div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-id">
+          <div class="row1"><h3>Vivun</h3><span class="pill direct">Closest comp</span></div>
+          <p class="thesis">The only vendor here that was built inside the sales-engineering function before it tried to automate it. Ava is an AI sales engineer that works the technical deal from research through follow-up — and can appear as a video teammate on the call, which is 1mind's home turf.</p>
+        </div>
+        <div class="card-stats">
+          <div class="stat"><span class="k">Total raised</span><span class="v">$131M</span></div>
+          <div class="stat"><span class="k">Ava ARR</span><span class="v">8 figures</span></div>
+          <div class="stat"><span class="k">Peak valuation</span><span class="v">$500M+</span></div>
+          <div class="stat"><span class="k">Trajectory</span><span class="v">Tripling</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="col">
+          <h4>Range of offering</h4>
+          <ul>
+            <li><strong>Covers the seller's workflow, not just the buyer moment.</strong> Pre-call: account research, CRM/email/Slack extraction, stakeholder maps, prep briefs. During: joins live calls to answer product and competitive questions. Post: summaries, follow-ups, value cases, solution documents.</li>
+            <li>A "Sales Reasoning Model" that distinguishes champions from economic buyers and connects patterns across a deal's conversations instead of treating each call in isolation.</li>
+            <li><strong>Overlay, not replacement</strong> — Salesforce, Gong/Chorus, Slack, Google and Microsoft workspace, Clari. Deploys fast because it doesn't ask you to move anything.</li>
+            <li>Enterprise logos with genuinely complex technical cycles: DocuSign, Dayforce, Cloudera, F5, ServiceTitan.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Where to press</h4>
+          <ul class="risk">
+            <li><strong>This is a recovery story, and you should price that in.</strong> $131M raised at $500M+, growth stopped dead in 2023, consecutive missed quarters, then a June 2024 pivot that cut more than half the staff.</li>
+            <li>The preference stack above Ava is crowded with investors who are far underwater. That shapes how a renewal or a re-pricing conversation goes, and how the company behaves if the next round is hard.</li>
+            <li>"Eight figures and tripling" is self-reported and mixes the pivoted product with whatever legacy platform revenue remains. Ask for Ava-only ARR and net revenue retention separately.</li>
+            <li><strong>Lighter on the buyer-facing surface</strong> than 1mind — strong on the call and around it, thin on website capture and in-product.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="logos"><b>Customers</b>DocuSign · Dayforce · Cloudera · F5 · ServiceTitan · Gladly · Coder</div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-id">
+          <div class="row1"><h3>Consensus</h3><span class="pill direct">Healthiest business</span></div>
+          <p class="thesis">The demo-automation incumbent, twelve years old and quietly the best-run business on this page. It bought its way into the agent category in 2026 — Peel in April, Saleo in June — and now sells conversational agents that drive the real product with realistic data injected into it.</p>
+        </div>
+        <div class="card-stats">
+          <div class="stat"><span class="k">Est. ARR</span><span class="v">~$56M</span></div>
+          <div class="stat"><span class="k">Total raised</span><span class="v">~$29M</span></div>
+          <div class="stat"><span class="k">Customers</span><span class="v">~200</span></div>
+          <div class="stat"><span class="k">Avg ACV</span><span class="v">~$281K</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="col">
+          <h4>Range of offering</h4>
+          <ul>
+            <li><strong>Deepest on the demo artifact itself.</strong> Saleo injects tailored data into the live application so the demo is indistinguishable from the prospect's own deployment — the thing persona-led vendors cannot fake under technical scrutiny.</li>
+            <li>Peel adds the conversational layer: static video, documents and decks become interactive experiences that qualify buyers and answer questions in real time.</li>
+            <li><strong>Built for buying committees, not individuals</strong> — the original product was designed around multi-stakeholder demo distribution and intent capture across a committee, which is still its clearest structural edge.</li>
+            <li>#1 in Demo Automation on G2; used by roughly 60% of the largest software companies, including Oracle, Atlassian, SAP and Salesforce.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Where to press</h4>
+          <ul class="risk">
+            <li><strong>Two acquisitions in eight weeks.</strong> Integration risk is the live question — ask what is actually one product today versus three SKUs sold together, and get the unified roadmap in writing.</li>
+            <li>New CEO alongside the M&A. Leadership transition and platform consolidation at the same time is a lot of change to absorb.</li>
+            <li><strong>No live-call participation.</strong> If the requirement is an AI on the Zoom with the buyer, Consensus doesn't do it — it makes the demo self-serve rather than staffing the meeting.</li>
+            <li>Less "AI-native" in feel. That's a marketing gap, not a capability gap, but it matters if you're buying a narrative for an exec audience.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="logos"><b>Customers</b>Oracle · Atlassian · SAP · Salesforce · plus ~200 enterprise accounts</div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-id">
+          <div class="row1"><h3>Qualified</h3><span class="pill direct">Now Salesforce</span></div>
+          <p class="thesis">Piper, the inbound AI SDR — the most mature product in the set on the website surface, and as of April 2026 no longer an independent vendor. Salesforce closed the acquisition and is folding it into Agentforce, which changes what you are buying entirely.</p>
+        </div>
+        <div class="card-stats">
+          <div class="stat"><span class="k">Raised pre-exit</span><span class="v">$163M</span></div>
+          <div class="stat"><span class="k">Outcome</span><span class="v">Acquired</span></div>
+          <div class="stat"><span class="k">Closed</span><span class="v">Apr 2026</span></div>
+          <div class="stat"><span class="k">Price band</span><span class="v">$50–500K</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="col">
+          <h4>Range of offering</h4>
+          <ul>
+            <li><strong>Best-in-class inbound plumbing.</strong> Piper works website chat, video, voice and email, qualifies, writes personalized follow-up, books meetings, and routes to a human inside configured guardrails.</li>
+            <li>17+ native integrations — Salesforce, HubSpot, Marketo, Pardot, Outreach, Salesloft, 6sense, ZoomInfo, LinkedIn Ads. Nothing else here has that depth of martech connectivity.</li>
+            <li>Two to six weeks to deploy, and years of production hardening behind it.</li>
+            <li><strong>Lowest risk as a vendor</strong> on this page by a wide margin. Salesforce is not going to disappear mid-contract.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Where to press</h4>
+          <ul class="risk">
+            <li><strong>No product demonstration and no live-call presence.</strong> It captures and qualifies the buyer; it does not carry a technical conversation. On the job this comparison is about, it is the narrowest of the four.</li>
+            <li><strong>Requires Salesforce or HubSpot.</strong> No Dynamics, Pipedrive or Zoho. That decides it for some shops before anything else.</li>
+            <li>Post-acquisition roadmap risk runs the other way from startup risk: features get absorbed into Agentforce on Salesforce's schedule, standalone pricing gets rebundled, and the team that built it disperses.</li>
+            <li>The acquisition is also the strategic signal for this whole category — see below.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="logos"><b>Status</b>Salesforce Ventures portfolio company → definitive agreement Dec 2025 → closed 1 Apr 2026</div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Financial footing</span>
+    <h2>Capital raised against revenue built</h2>
+    <p class="lede">The bar shows how much has been consumed relative to what the business now produces. Long grey and short green is a company that has to grow into its cap table.</p>
+  </div>
+  <div class="footing">
+
+    <div class="fcard">
+      <div class="fhead"><h3>1mind</h3><span class="verdict v-watch">Early · unproven</span></div>
+      <div class="bar"><span class="raised" style="flex:40"></span><span class="rev" style="flex:6"></span></div>
+      <div class="barkey"><span><i style="background:var(--line-strong)"></i>$40M raised</span><span><i style="background:var(--accent)"></i>~$6M est. ARR</span></div>
+      <p>Nine months past public launch with a fresh $30M Series A from Battery and a founder with a real exit behind her. Runway is fine; proof is not there yet. The first substantial renewal cohort lands late 2026 and that is the number that decides whether this is a category or a demo. Buy it as a bet, not as infrastructure.</p>
+    </div>
+
+    <div class="fcard">
+      <div class="fhead"><h3>Vivun</h3><span class="verdict v-risk">Recovering · overhang</span></div>
+      <div class="bar"><span class="raised" style="flex:131"></span><span class="rev" style="flex:22"></span></div>
+      <div class="barkey"><span><i style="background:var(--line-strong)"></i>$131M raised</span><span><i style="background:var(--accent)"></i>8-figure ARR</span></div>
+      <p>The product is working and the growth rate is real, but the company is carrying a $500M+ valuation, a halved headcount, and investors who need a large outcome to get whole. That overhang shapes behaviour. The upside case is that Ava out-grows the old business in eighteen months; the downside is a distressed sale with your deployment inside it.</p>
+    </div>
+
+    <div class="fcard">
+      <div class="fhead"><h3>Consensus</h3><span class="verdict v-strong">Strong · self-funding</span></div>
+      <div class="bar"><span class="raised" style="flex:29"></span><span class="rev" style="flex:56"></span></div>
+      <div class="barkey"><span><i style="background:var(--line-strong)"></i>~$29M raised</span><span><i style="background:var(--accent)"></i>~$56M est. ARR</span></div>
+      <p>The only company here producing more revenue than it has ever raised — roughly 61% growth in the last measured year, on about $29M of lifetime capital. It is doing the acquiring rather than being acquired, which is the clearest possible statement about its balance sheet. Structurally the safest independent vendor on this list.</p>
+    </div>
+
+    <div class="fcard">
+      <div class="fhead"><h3>Qualified</h3><span class="verdict v-strong">Exited · absorbed</span></div>
+      <div class="bar"><span class="raised" style="flex:60"></span><span class="rev" style="flex:40;background:var(--brass)"></span></div>
+      <div class="barkey"><span><i style="background:var(--line-strong)"></i>$163M raised</span><span><i style="background:var(--brass)"></i>Acquired Apr 2026</span></div>
+      <p>Counterparty risk is effectively zero and roadmap risk is the highest in the set. You are now a Salesforce customer with Salesforce's bundling incentives, Salesforce's pricing cadence, and Salesforce's timeline for when Piper becomes an Agentforce feature rather than a product. That trade is good for some buyers and disqualifying for others.</p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Read on the category</span>
+    <h2>What the Qualified deal tells you</h2>
+  </div>
+  <div class="callout">
+    <p><strong>Salesforce buying the best inbound conversation agent is a boundary marker.</strong> The website-capture layer — chat, qualify, route, book — is being absorbed into the CRM platforms, and standalone vendors selling only that will be competing against a bundled feature within two years. Qualified got out at the right moment.</p>
+    <p>What the platforms cannot easily absorb is the part that requires knowing a specific product deeply enough to demonstrate it under pressure: driving the live application with credible data, answering an architecture question on a call, handling a security objection without a human. That is the defensible ground, and it is exactly where <strong>1mind, Vivun and Consensus are all converging from three different starting points</strong> — persona, seller workflow, and demo artifact respectively.</p>
+    <p>Meanwhile the floor is rising from below. Navattic, Storylane and Supademo are shipping demo agents at usage prices around <span class="mono">$0.50</span> per conversation against 1mind's <span class="mono">$100K</span> entry. They will not win enterprise deals soon, but they will make the six-figure ACV harder to defend in every procurement review from here.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Diligence</span>
+    <h2>What to watch, and what to ask</h2>
+  </div>
+  <div class="watch">
+    <div class="witem">
+      <span class="when">Q4 2026</span>
+      <p><strong>1mind's first real renewal cohort.</strong> The launch customers signed annual contracts around Nov 2025. Ask 1mind directly for gross retention on that cohort — not logo count, not engagement rate. A six-figure ACV product with a two-month implementation either renews near 100% or the model doesn't work.</p>
+    </div>
+    <div class="witem">
+      <span class="when">Ask now</span>
+      <p><strong>Vivun's Ava-only ARR and NRR.</strong> "Eight figures and tripling" blends the pivoted product with legacy platform revenue. Split them. Also ask what happens to your contract in a change-of-control scenario.</p>
+    </div>
+    <div class="witem">
+      <span class="when">Next 2 quarters</span>
+      <p><strong>Whether Consensus ships one platform or three SKUs.</strong> Peel and Saleo were bought eight weeks apart under a new CEO. Get the unified roadmap and the date the agentic layer works against Saleo's injected-data demos as a single flow, not a hand-off.</p>
+    </div>
+    <div class="witem">
+      <span class="when">Watch Dreamforce</span>
+      <p><strong>How Piper gets packaged inside Agentforce.</strong> If it becomes an Agentforce SKU rather than a standalone product, existing Qualified pricing gets renegotiated and the independent-vendor alternatives become more valuable to everyone else on this list.</p>
+    </div>
+    <div class="witem">
+      <span class="when">In every demo</span>
+      <p><strong>Break the agent on a hard technical question.</strong> Bring your own worst objection — the security question, the integration edge case, the competitor comparison — and ask it live. The gap between the scripted demo and that moment is the entire product evaluation, and it is the one thing none of these vendors' case studies will tell you.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">References</span>
+    <h2>Sources</h2>
+  </div>
+  <p class="caveat" style="margin-bottom:12px;">Revenue estimates for 1mind, Vivun and Consensus are third-party estimates rather than audited or disclosed figures. Deal terms for the Qualified, Peel and Saleo acquisitions were not disclosed.</p>
+  <div class="sources">
+    <a href="https://www.prnewswire.com/news-releases/1mind-publicly-launches-with-40-million-to-usher-in-new-era-of-ai-led-sales-with-highly-skilled-persuasive-and-emotionally-intelligent-superhumans-302609156.html">1mind launch announcement, $40M — PR Newswire</a> ·
+    <a href="https://techcrunch.com/2025/11/10/6sense-founder-amanda-kahlow-raises-30-million-for-new-human-replacement-ai-sales-startup-1mind/">Amanda Kahlow raises $30M for 1mind — TechCrunch</a> ·
+    <a href="https://www.1mind.com/blog-articles/ride-along-superhuman-launch">Ride-Along Superhuman launch — 1mind</a> ·
+    <a href="https://theaiagentindex.com/agents/1mind">1mind pricing and deployment review — The AI Agent Index</a> ·
+    <a href="https://getlatka.com/companies/1mind">1mind revenue estimate — Latka</a> ·
+    <a href="https://www.upstartsmedia.com/p/vivun-pivot-ai-sales">Vivun raised $131M and nearly died — Upstarts Media</a> ·
+    <a href="https://www.saastr.com/ai-app-of-the-week-vivun-the-ai-sales-engineer-that-actually-does-the-work/">Vivun's Ava capabilities and ARR — SaaStr</a> ·
+    <a href="https://www.prnewswire.com/news-releases/consensus-acquires-saleo-creating-the-industrys-first-agentic-product-experience-platform-302795244.html">Consensus acquires Saleo — PR Newswire</a> ·
+    <a href="https://finance.yahoo.com/sectors/technology/articles/consensus-enters-definitive-agreement-acquire-133000857.html">Consensus to acquire Peel — Yahoo Finance</a> ·
+    <a href="https://getlatka.com/companies/goconsensus">Consensus revenue, customers and ACV — Latka</a> ·
+    <a href="https://www.qualified.com/newsroom/salesforce-signs-definitive-agreement-to-acquire-qualified">Salesforce to acquire Qualified — Qualified newsroom</a> ·
+    <a href="https://theaiagentindex.com/agents/qualified">Piper capabilities and pricing — The AI Agent Index</a> ·
+    <a href="https://www.qualified.com/newsroom/qualified-announces-95m-series-c-to-transform-pipeline-generation-for-b2b-enterprises">Qualified $95M Series C — Qualified newsroom</a> ·
+    <a href="https://supademo.com/blog/1mind-alternatives">Demo-agent alternatives and usage pricing — Supademo</a>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var V = ["1mind","Vivun","Consensus","Qualified"];
+
+  var DATA = {
+    offering: [
+      ["Core mechanism",
+        "<strong>Photorealistic AI persona</strong> with voice, grounded in your sales content",
+        "<strong>AI sales engineer</strong> working the technical deal, with a video teammate mode",
+        "<strong>Live product demo</strong> with injected data, plus a conversational agent layer",
+        "<strong>Conversational capture</strong> on the website, tied to CRM"],
+      ["Buyer surfaces",
+        "Website · live call · in-product · renewal — <strong>all four</strong>",
+        "Live call, plus heavy seller-side pre and post work",
+        "Demo distribution to a buying committee; video, docs, live app",
+        "Website chat, video, voice, email"],
+      ["Joins live calls",
+        "<strong>Yes</strong> — visible, named, speaks to the buyer (Zoom, Teams, Meet)",
+        "<strong>Yes</strong> — joins calls, answers product and competitive questions",
+        "No — makes the demo self-serve instead",
+        "No"],
+      ["Demo fidelity",
+        "Narrates and presents; slides and guided product walkthrough",
+        "Answers deeply; does not drive the product",
+        "<strong>Highest</strong> — real application, realistic injected data",
+        "None"],
+      ["Post-sale coverage",
+        "<strong>Yes</strong> — onboarding guide and a CS Superhuman for QBRs",
+        "Partial — follow-ups, value cases, solution docs",
+        "Onboarding and enablement use cases",
+        "No"],
+      ["Time to deploy",
+        "<strong>1–2 months</strong> (persona workshop, content, avatar); Ride-Along adds 4–6 weeks",
+        "Fast — overlay on existing stack, no replacement",
+        "Weeks; longer where demo environments need building",
+        "<strong>2–6 weeks</strong>"],
+      ["Key integrations",
+        "Salesloft, Clari, Zoom; standalone Salesforce unclear",
+        "Salesforce, Gong/Chorus, Slack, Google, Microsoft, Clari",
+        "Enterprise demo and content stack; broad G2-leading footprint",
+        "<strong>17+ native</strong> — SFDC, HubSpot, Marketo, Outreach, 6sense, ZoomInfo",
+        ],
+      ["Entry price",
+        "<strong>~$100K/yr</strong>, up to ~$400K; annual only, no trial",
+        "Enterprise, undisclosed",
+        "Enterprise; <strong>~$281K average ACV</strong>",
+        "<strong>~$50K minimum</strong>, to $500K+"]
+    ],
+    traction: [
+      ["Category position",
+        "New entrant defining 'AI-led growth'; loudest narrative",
+        "Presales-native incumbent that rebuilt itself on AI",
+        "<strong>#1 in Demo Automation on G2</strong>, #5 in Sales Software",
+        "Category leader for inbound conversational marketing"],
+      ["Customers",
+        "<strong>45+</strong> — HubSpot, LinkedIn, Nutanix, Coupa, ZoomInfo, New Relic",
+        "DocuSign, Dayforce, Cloudera, F5, ServiceTitan, Gladly",
+        "<strong>~200</strong> — Oracle, Atlassian, SAP, Salesforce",
+        "Large installed base, now inside Salesforce"],
+      ["Market penetration",
+        "Early; concentrated in tech and SaaS",
+        "Enterprise technical-sales teams",
+        "<strong>~60% of the largest software companies</strong>",
+        "Broad B2B, Salesforce and HubSpot shops"],
+      ["Headline proof",
+        "HubSpot's 'Fiona': 88% engagement, 78% more free trials, 25% conversion lift",
+        "Ava ARR tripling year over year, post-pivot",
+        "61% revenue growth in the last measured year",
+        "Validated by acquisition — Salesforce bought the category leader"],
+      ["Momentum signal",
+        "Named <strong>official Drift successor</strong> with Salesloft and Clari, Mar 2026",
+        "Recovered from stalled growth into an eight-figure product",
+        "<strong>Two acquisitions in 2026</strong> — Peel (Apr), Saleo (Jun)",
+        "Deal closed 1 Apr 2026; folding into Agentforce"],
+      ["The soft spot",
+        "Logo list is stronger than the revenue base; renewals untested",
+        "Reference customers span pre- and post-pivot products",
+        "Perceived as demo tooling rather than an AI-native platform",
+        "Product identity dissolves into the platform over time"]
+    ],
+    financial: [
+      ["Total raised",
+        "<strong>$40M</strong> — $30M Series A led by Battery, Nov 2025",
+        "<strong>$131M</strong> at a $500M+ peak valuation",
+        "<strong>~$29M</strong> across six rounds since 2014",
+        "<strong>$163M</strong> — $95M Series C led by Sapphire, 2022"],
+      ["Revenue",
+        "<span class='mono'>est.</span> ~$6M ARR",
+        "Eight figures, tripling (self-reported)",
+        "<span class='mono'>est.</span> ~$56M ARR, up from ~$35M",
+        "Not disclosed; absorbed into Salesforce"],
+      ["Capital efficiency",
+        "Too early to read",
+        "<strong>Poor</strong> — $131M consumed for the current revenue base",
+        "<strong>Excellent</strong> — revenue roughly 2x lifetime capital raised",
+        "Typical venture profile, resolved by exit"],
+      ["Ownership",
+        "Independent, VC-backed, Series A",
+        "Independent, late-stage VC, significant preference stack",
+        "Independent, founder-led, new CEO in seat",
+        "<strong>Salesforce subsidiary</strong>"],
+      ["Headcount signal",
+        "44 staff with <strong>71 open roles</strong> — buying growth ahead of proof",
+        "Cut more than half of staff during the 2024 pivot",
+        "~235 staff, growing through acquisition",
+        "Absorbed into Salesforce org"],
+      ["Counterparty risk",
+        "<strong>Moderate–high.</strong> Well funded but pre-proof and concentrated",
+        "<strong>High.</strong> Valuation overhang and a distressed-sale scenario",
+        "<strong>Low.</strong> Self-funding, acquiring rather than acquired",
+        "<strong>Very low</strong> as a counterparty; high as a roadmap"],
+      ["Net read",
+        "A bet on a proven founder and a novel surface. Pilot it, don't standardise on it.",
+        "Good product, difficult cap table. Get change-of-control terms in writing.",
+        "The steadiest business here. Integration execution is the only real question.",
+        "Safe to buy, but you are buying Salesforce's roadmap, not Qualified's."]
+    ]
+  };
+
+  var body = document.getElementById("mbody");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+
+  function render(lens){
+    var rows = DATA[lens];
+    var html = "";
+    for(var i=0;i<rows.length;i++){
+      var r = rows[i];
+      html += "<tr><th scope='row'>"+r[0]+"</th>";
+      for(var c=1;c<=4;c++){
+        html += "<td"+(c===1?" class='anchor'":"")+">"+(r[c]||"")+"</td>";
+      }
+      html += "</tr>";
+    }
+    body.innerHTML = html;
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      tabs.forEach(function(o){ o.setAttribute("aria-selected", o===t ? "true" : "false"); });
+      document.getElementById("matrix").setAttribute("aria-labelledby", t.id);
+      render(t.dataset.lens);
+    });
+    t.addEventListener("keydown", function(e){
+      var i = tabs.indexOf(t), n = null;
+      if(e.key === "ArrowRight") n = tabs[(i+1)%tabs.length];
+      if(e.key === "ArrowLeft") n = tabs[(i-1+tabs.length)%tabs.length];
+      if(n){ e.preventDefault(); n.focus(); n.click(); }
+    });
+  });
+
+  render("offering");
+})();
+</script>
+
+</body></html>
