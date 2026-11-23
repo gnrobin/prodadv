@@ -112,7 +112,6 @@ footer .wrap{padding-block:18px 28px}
     <div class="eyebrow">Productivity Advisors · AI-Ready GTM Self-Assessment</div>
     <h1>The RevOps Loop Scorecard</h1>
     <p>Score your GTM org on the four parts of the loop. <strong>Governance</strong> gives you trustworthy numbers, the <strong>context layer</strong> makes them useful, <strong>systems</strong> deliver them to people, and <strong>rhythm</strong> turns them into decisions. Agents will speed up whatever you already have, good or bad.</p>
-    <p class="credit">Framework by Lonny Sternberg, VP RevOps at Veriforce, from his conversation with Janis on the Weflow podcast. Scorecard and recommendations by Productivity Advisors.</p>
   </div>
 </header>
 
@@ -148,13 +147,12 @@ footer .wrap{padding-block:18px 28px}
   <div class="cta">
     <div>
       <h3>Want a second set of eyes on your loop?</h3>
-      <p>Productivity Advisors runs a short review of your Salesforce org and GTM rhythm against this framework and hands back a prioritized fix list. Send your results to <span class="mail">greg@productivityadvisors.com</span>.</p>
+      <p>Productivity Advisors runs a short review of your Salesforce org and GTM rhythm against this framework and hands back a prioritized fix list. Get in touch at <a href="https://productivityadvisors.com">productivityadvisors.com</a>.</p>
     </div>
-    <button id="copyMail" type="button">Copy email address</button>
   </div>
 </section>
 
-<footer><div class="wrap">RevOps Loop framework © Lonny Sternberg, shared on the Weflow podcast hosted by Janis. Assessment, scoring and recommendations © 2026 Productivity Advisors. Answers stay in your browser.</div></footer>
+<footer><div class="wrap">Assessment, scoring and recommendations © 2026 Productivity Advisors. Answers stay in your browser.</div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -338,13 +336,12 @@ function summary(){
     t+=`${i+1}. ${st.name}: ${scores[i]==null?"not scored":scores[i]+"%"}\n`;
     const a=ans[st.id]||[];st.qs.forEach((q,qi)=>{if(a[qi]!=null&&a[qi]<2)t+=`   - Gap: ${q[0]} (${SCALE[a[qi]]})\n`});
   });
-  return t+"\nFramework: Lonny Sternberg (Veriforce), via the Weflow podcast. Scorecard: Productivity Advisors.";
+  return t+"\nScorecard: Productivity Advisors.";
 }
 
 document.getElementById("clear").onclick=()=>{ans={};save();syncInputs();render();document.getElementById("sampleNote").hidden=true;toast("Answers cleared")};
 document.getElementById("sampleBtn").onclick=()=>{ans=JSON.parse(JSON.stringify(SAMPLE));save();syncInputs();render();document.getElementById("sampleNote").hidden=false;toast("Sample loaded")};
 document.getElementById("copy").onclick=()=>copyText(summary(),"Results copied");
-document.getElementById("copyMail").onclick=()=>copyText("greg@productivityadvisors.com","Email address copied");
 
 buildStages();
 const isSample=load();
